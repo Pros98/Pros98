@@ -1,6 +1,8 @@
 <div align="center">
 
-# P.A — Fondateur de P.A Nation
+<img src="assets/avatar-prosper.png" width="160" alt="Emblème de Prosper (P.A) — pilote Alien Command">
+
+# Prosper (P.A) — Fondateur de P.A Nation
 
 **Entrepreneur · Concepteur d'applications · Créateur de contenus éducatifs**
 *Think beyond. Create differently. Build your legacy.*
@@ -11,11 +13,15 @@
 
 ## À propos
 
-Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise (MBA)**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
+Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise (MBA)**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
 
 - 🌍 Projets Canada ↔ Afrique de l'Ouest
 - 🔐 Approche *security by design* : confidentialité, données minimales, code vérifié
 - 🗣️ Français (courant) · English (intermediate)
+
+## Feuille de route
+
+Les prochaines étapes sont suivies publiquement dans les [Issues](https://github.com/Pros98/Pros98/issues) et le tableau [Projects](https://github.com/Pros98?tab=projects). Voir aussi [ROADMAP.md](ROADMAP.md).
 
 ## Projets en vedette
 
