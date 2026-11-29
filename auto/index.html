@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fiche véhicule — Achat, estimation et bénéfice | P.A Nation</title>
+<style>
+:root{--bg:#07070a;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#9a927f;--ok:#7fc99a;--bad:#e06a5a;--warn:#e0a84a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(212,175,55,.08),transparent 60%),var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 60px}
+a{color:var(--gold2)}
+h1{color:var(--gold);letter-spacing:.12em;font-size:26px;margin:6px 0 4px}
+h2{color:var(--gold2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 18px}
+.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:20px;padding:2px 10px;font-size:11px;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#14141b,#0d0d12);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+input,select,textarea{background:#0a0a0e;border:1px solid #2f2a1c;border-radius:8px;color:var(--txt);padding:8px 10px;font:inherit;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+.full{grid-column:1/-1}
+.sticky{position:sticky;top:16px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #221f15;font-size:14px}
+.kv b{color:var(--txt);font-variant-numeric:tabular-nums}
+.big{font-size:28px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)!important}.neg{color:var(--bad)!important}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px;border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:8px 12px}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:600}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+footer{color:var(--mut);font-size:12px;margin-top:20px}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}input,select,textarea{border-color:#ccc;color:#000;background:#fff}.btns,.noprint{display:none}h1,h2,.big{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge noprint">EXEMPLE · CHIFFRES FICTIFS · CALCUL LOCAL</span>
+<h1>FICHE VÉHICULE</h1>
+<p class="sub">Achat, estimation de revente et bénéfice réel d'un véhicule. Tout se calcule dans votre navigateur : rien n'est envoyé sur Internet. Remplacez les valeurs d'exemple par les vôtres.</p>
+
+<div class="layout">
+<form id="f" autocomplete="off" onsubmit="return false">
+ <div class="card"><h2>1 · Le véhicule</h2><div class="grid">
+  <label>Marque<input name="marque" value="Marque X"></label>
+  <label>Modèle<input name="modele" value="VUS de luxe"></label>
+  <label>Année<input name="annee" type="number" value="2021"></label>
+  <label>Version / finition<input name="version" value="Platinum"></label>
+  <label>Kilométrage (km)<input name="km" type="number" value="78000"></label>
+  <label>Couleur<input name="couleur" value="Noir"></label>
+  <label>Carburant<select name="carb"><option>Essence</option><option>Hybride</option><option>Électrique</option><option>Diesel</option></select></label>
+  <label>Transmission<select name="trans"><option>Automatique</option><option>Manuelle</option></select></label>
+  <label>Traction<select name="trac"><option>4x4 / AWD</option><option>Traction</option><option>Propulsion</option></select></label>
+  <label>NIV / VIN (gardé local)<input name="vin" placeholder="17 caractères"></label>
+  <label>État général<select name="etat"><option>Excellent</option><option selected>Très bon</option><option>Bon</option><option>À réparer</option></select></label>
+  <label>Nombre de propriétaires<input name="prop" type="number" value="1"></label>
+  <label>Accidents déclarés<select name="acc"><option>Aucun</option><option>Mineur</option><option>Majeur</option><option>Inconnu</option></select></label>
+  <label>Rapport d'historique vérifié<select name="hist"><option>Oui</option><option selected>À faire</option></select></label>
+  <label>Prêt / lien à vérifier (RDPRM)<select name="lien"><option>Aucun lien</option><option selected>À vérifier</option><option>Lien existant</option></select></label>
+  <label>Rappels du fabricant<select name="rappel"><option>Aucun</option><option selected>À vérifier</option><option>Rappel ouvert</option></select></label>
+  <label>Pneus<select name="pneus"><option>Neufs</option><option selected>Bons</option><option>À changer</option></select></label>
+  <label>Clés fournies<input name="cles" type="number" value="2"></label>
+  <label class="full">Options et détails<textarea name="details" rows="2">Toit ouvrant, sièges chauffants, caméra 360°, 7 places</textarea></label>
+ </div></div>
+
+ <div class="card"><h2>2 · Achat</h2><div class="grid">
+  <label>Date d'achat<input name="dateAchat" type="date"></label>
+  <label>Source<select name="source"><option>Particulier</option><option>Concessionnaire</option><option>Encan</option><option>Échange</option></select></label>
+  <label>Prix d'achat ($)<input name="prixAchat" type="number" value="38000"></label>
+  <label>Taxes à l'achat (%)<input name="taxeAchat" type="number" step="0.001" value="0"></label>
+  <label>Frais d'encan / courtage ($)<input name="encan" type="number" value="0"></label>
+  <label>Transport jusqu'à vous ($)<input name="transport" type="number" value="250"></label>
+ </div><p class="note">Taxes : le taux et le calcul dépendent de la province, du vendeur et de votre statut d'entreprise. Vérifiez avec Revenu Québec, l'ARC ou votre comptable. Si vous récupérez les taxes (CTI/RTI), mettez 0 ici.</p></div>
+
+ <div class="card"><h2>3 · Remise en état et frais</h2><div class="grid">
+  <label>Inspection mécanique ($)<input name="inspection" type="number" value="180"></label>
+  <label>Réparations ($)<input name="reparations" type="number" value="1200"></label>
+  <label>Pneus / freins ($)<input name="pneusFrais" type="number" value="0"></label>
+  <label>Esthétique / lavage ($)<input name="esthetique" type="number" value="300"></label>
+  <label>Immatriculation / SAAQ ($)<input name="immat" type="number" value="0"></label>
+  <label>Assurance pendant le stock ($/mois)<input name="assurance" type="number" value="120"></label>
+  <label>Intérêts du financement ($/mois)<input name="interets" type="number" value="0"></label>
+  <label>Stationnement ($/mois)<input name="parking" type="number" value="0"></label>
+  <label>Publicité / annonces ($)<input name="pub" type="number" value="100"></label>
+  <label>Commission / vendeur ($)<input name="commission" type="number" value="0"></label>
+  <label>Garantie offerte ($)<input name="garantie" type="number" value="0"></label>
+  <label>Autres frais ($)<input name="autres" type="number" value="0"></label>
+ </div></div>
+
+ <div class="card"><h2>4 · Export (facultatif)</h2><div class="grid">
+  <label>Destination<input name="dest" placeholder="ex. Abidjan"></label>
+  <label>Transport maritime ($)<input name="maritime" type="number" value="0"></label>
+  <label>Dédouanement / taxes import ($)<input name="douane" type="number" value="0"></label>
+  <label>Documents / certificats ($)<input name="docs" type="number" value="0"></label>
+ </div></div>
+
+ <div class="card"><h2>5 · Estimation et vente</h2><div class="grid">
+  <label>Estimation basse ($)<input name="estBas" type="number" value="43000"></label>
+  <label>Estimation probable ($)<input name="estProb" type="number" value="45500"></label>
+  <label>Estimation haute ($)<input name="estHaut" type="number" value="47500"></label>
+  <label>Prix affiché ($)<input name="prixAffiche" type="number" value="46900"></label>
+  <label>Prix de vente réel ($)<input name="prixVente" type="number" placeholder="vide = estimation probable"></label>
+  <label>Date de vente<input name="dateVente" type="date"></label>
+  <label>Jours en stock prévus<input name="jours" type="number" value="30"></label>
+  <label>Marge visée (%)<input name="margeCible" type="number" step="0.1" value="8"></label>
+  <label>Sources de l'estimation<input name="sourcesEst" placeholder="ex. 3 annonces comparables"></label>
+ </div></div>
+</form>
+
+<aside class="sticky">
+ <div class="card">
+  <h2>Résultat</h2>
+  <div id="titre" style="font-weight:600;margin-bottom:8px"></div>
+  <div class="kv"><span>Coût d'achat</span><b id="rAchat"></b></div>
+  <div class="kv"><span>Remise en état</span><b id="rRemise"></b></div>
+  <div class="kv"><span>Frais de détention (<span id="rJ"></span> j)</span><b id="rDet"></b></div>
+  <div class="kv"><span>Vente et export</span><b id="rVente"></b></div>
+  <div class="kv"><span><b>Coût de revient total</b></span><b id="rCout"></b></div>
+  <div class="kv"><span>Prix de vente retenu</span><b id="rPrix"></b></div>
+  <div style="margin-top:12px;color:var(--mut);font-size:12px;letter-spacing:.1em">BÉNÉFICE BRUT ESTIMÉ</div>
+  <div class="big" id="rBen"></div>
+  <div class="kv"><span>Marge sur le prix de vente</span><b id="rMarge"></b></div>
+  <div class="kv"><span>Rendement sur le coût</span><b id="rROI"></b></div>
+  <div class="kv"><span>Bénéfice par jour en stock</span><b id="rJour"></b></div>
+  <div class="kv"><span>Prix minimum sans perte</span><b id="rSeuil"></b></div>
+  <div class="kv"><span>Prix pour la marge visée</span><b id="rCible"></b></div>
+  <div class="kv"><span>Fourchette selon estimations</span><b id="rFourch"></b></div>
+  <div class="kv"><span>Prix d'achat par km au compteur</span><b id="rKm"></b></div>
+  <div class="verdict" id="verdict"></div>
+  <div id="alertes" class="note"></div>
+  <div class="btns"><button class="gold" type="button" id="print">Imprimer / PDF</button><button type="button" id="csv">Exporter CSV</button><button type="button" id="reset">Valeurs d'exemple</button></div>
+  <p class="note">Bénéfice <b>brut</b>, avant impôts sur le revenu et frais généraux de l'entreprise. Ce n'est pas un avis fiscal ou financier.</p>
+ </div>
+</aside>
+</div>
+<footer>© 2026 Prosper — P.A Nation. Tous droits réservés. · <a href="../chauffeur/">Exemple chauffeur privé</a> · <a href="https://github.com/Pros98">GitHub</a></footer>
+</div>
+<script>
+"use strict";
+const f=document.getElementById("f"),$=id=>document.getElementById(id);
+const DEF=new FormData(f);
+const n=k=>{const v=parseFloat(f.elements[k]?.value);return isFinite(v)?v:0};
+const s=k=>(f.elements[k]?.value||"").trim();
+const $$=v=>(v<0?"−":"")+Math.abs(v).toLocaleString("fr-CA",{maximumFractionDigits:0})+" $";
+const pct=v=>isFinite(v)?v.toLocaleString("fr-CA",{maximumFractionDigits:1})+" %":"—";
+function calc(){
+ const achat=n("prixAchat")*(1+n("taxeAchat")/100)+n("encan")+n("transport");
+ const remise=n("inspection")+n("reparations")+n("pneusFrais")+n("esthetique")+n("immat");
+ const j=Math.max(0,n("jours")),det=(n("assurance")+n("interets")+n("parking"))*j/30;
+ const vente=n("pub")+n("commission")+n("garantie")+n("autres")+n("maritime")+n("douane")+n("docs");
+ const cout=achat+remise+det+vente;
+ const prix=s("prixVente")?n("prixVente"):n("estProb");
+ const ben=prix-cout,marge=prix?ben/prix*100:NaN,roi=cout?ben/cout*100:NaN;
+ const mc=n("margeCible")/100,cible=mc<1?cout/(1-mc):NaN;
+ $("titre").textContent=[s("annee"),s("marque"),s("modele"),s("version")].filter(Boolean).join(" ")+(n("km")?" · "+n("km").toLocaleString("fr-CA")+" km":"");
+ $("rAchat").textContent=$$(achat);$("rRemise").textContent=$$(remise);$("rJ").textContent=j;$("rDet").textContent=$$(det);$("rVente").textContent=$$(vente);
+ $("rCout").textContent=$$(cout);$("rPrix").textContent=$$(prix)+(s("prixVente")?" (réel)":" (estimé)");
+ const b=$("rBen");b.textContent=$$(ben);b.className="big "+(ben>=0?"pos":"neg");
+ $("rMarge").textContent=pct(marge);$("rROI").textContent=pct(roi);$("rJour").textContent=j?$$(ben/j):"—";
+ $("rSeuil").textContent=$$(cout);$("rCible").textContent=isFinite(cible)?$$(Math.ceil(cible/100)*100):"—";
+ $("rFourch").textContent=$$(n("estBas")-cout)+" à "+$$(n("estHaut")-cout);
+ $("rKm").textContent=n("km")?(n("prixAchat")/n("km")).toLocaleString("fr-CA",{maximumFractionDigits:2})+" $/km":"—";
+ const v=$("verdict");
+ if(ben<0){v.textContent="⛔ Perte prévue : ne pas acheter à ce prix, ou renégocier.";v.style.borderColor="var(--bad)"}
+ else if(marge<n("margeCible")){v.textContent="⚠️ Bénéfice positif mais sous la marge visée. Négocier l'achat ou réduire les frais.";v.style.borderColor="var(--warn)"}
+ else{v.textContent="✅ Objectif de marge atteint selon ces hypothèses. Vérifier l'historique avant d'acheter.";v.style.borderColor="var(--ok)"}
+ const a=[];if(s("hist")!=="Oui")a.push("Historique du véhicule non vérifié.");if(s("lien")!=="Aucun lien")a.push("Vérifier qu'aucun prêt n'est inscrit sur le véhicule (RDPRM au Québec).");if(s("rappel")!=="Aucun")a.push("Vérifier les rappels du fabricant.");if(s("acc")==="Majeur"||s("acc")==="Inconnu")a.push("Accident majeur ou inconnu : la valeur de revente peut baisser.");if(n("estHaut")<n("estBas"))a.push("Estimation haute inférieure à la basse.");
+ $("alertes").innerHTML=a.length?"<b>À vérifier :</b><br>• "+a.map(x=>x.replace(/[<>&]/g,"")).join("<br>• "):"";
+}
+f.addEventListener("input",calc);
+$("print").onclick=()=>print();
+$("reset").onclick=()=>{for(const [k,v] of DEF)if(f.elements[k])f.elements[k].value=v;calc()};
+$("csv").onclick=()=>{const rows=[["Champ","Valeur"]];for(const el of f.elements)if(el.name)rows.push([el.closest("label")?.childNodes[0].textContent.trim()||el.name,el.value]);
+ ["rCout","rPrix","rBen","rMarge","rROI","rSeuil","rCible"].forEach(id=>rows.push([$(id).closest(".kv")?.querySelector("span").textContent||"Bénéfice brut",$(id).textContent]));
+ const csv="﻿"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="fiche-vehicule.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+calc();
+</script>
+</body>
+</html>

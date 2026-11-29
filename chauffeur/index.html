@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Exemple — Prix d'une course de chauffeur privé | P.A Nation</title>
+<style>
+:root{--bg:#07070a;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#9a927f;--ok:#7fc99a;--bad:#e06a5a;--warn:#e0a84a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(212,175,55,.08),transparent 60%),var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 60px}
+a{color:var(--gold2)}
+h1{color:var(--gold);letter-spacing:.12em;font-size:26px;margin:6px 0 4px}
+h2{color:var(--gold2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 18px}
+.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:20px;padding:2px 10px;font-size:11px;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#14141b,#0d0d12);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+input,select,textarea{background:#0a0a0e;border:1px solid #2f2a1c;border-radius:8px;color:var(--txt);padding:8px 10px;font:inherit;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.full{grid-column:1/-1}
+.sticky{position:sticky;top:16px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #221f15;font-size:14px}
+.kv b{font-variant-numeric:tabular-nums}
+.big{font-size:30px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+textarea#msg{min-height:150px;font-size:13px}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:8px 12px}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+footer{color:var(--mut);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">EXEMPLE · ENTREPRISE ET CHIFFRES FICTIFS</span>
+<h1>CHAUFFEUR PRIVÉ — PRIX D'UNE COURSE</h1>
+<p class="sub">Calcul d'un prix à partir des vrais coûts : carburant, usure, assurance, temps du chauffeur et marge. Les montants affichés sont des exemples à remplacer par vos propres chiffres.</p>
+
+<div class="layout">
+<form id="f" autocomplete="off" onsubmit="return false">
+ <div class="card"><h2>1 · La course</h2><div class="grid">
+  <label>Type de service<select name="type"><option>Transfert aéroport</option><option>Mise à disposition (à l'heure)</option><option>Longue distance</option><option>Événement / mariage</option></select></label>
+  <label>Date et heure<input name="quand" type="datetime-local"></label>
+  <label>Passagers<input name="pax" type="number" value="2" min="1"></label>
+  <label>Départ<input name="dep" value="Centre-ville"></label>
+  <label>Destination<input name="arr" value="Aéroport"></label>
+  <label>Bagages<input name="bag" type="number" value="3"></label>
+  <label>Distance en charge (km)<input name="km" type="number" value="22"></label>
+  <label>Distance à vide aller-retour (km)<input name="kmVide" type="number" value="20"></label>
+  <label>Durée totale mobilisée (h)<input name="h" type="number" step="0.25" value="1.25"></label>
+  <label>Attente incluse (min)<input name="att" type="number" value="30"></label>
+  <label>Péages / stationnement ($)<input name="peage" type="number" value="8"></label>
+  <label>Supplément nuit / urgence (%)<input name="supp" type="number" value="0"></label>
+  <label class="full">Demandes spéciales<input name="spec" value="Eau, siège enfant non requis"></label>
+ </div></div>
+
+ <div class="card"><h2>2 · Coûts du véhicule et du chauffeur</h2><div class="grid">
+  <label>Consommation (L/100 km)<input name="conso" type="number" step="0.1" value="14"></label>
+  <label>Prix du carburant ($/L)<input name="litre" type="number" step="0.01" value="1.65"></label>
+  <label>Entretien et pneus ($/km)<input name="entretien" type="number" step="0.01" value="0.12"></label>
+  <label>Dépréciation ($/km)<input name="deprec" type="number" step="0.01" value="0.25"></label>
+  <label>Coûts fixes mensuels ($)<input name="fixes" type="number" value="1800"></label>
+  <label>Heures facturées par mois<input name="hMois" type="number" value="100"></label>
+  <label>Rémunération chauffeur ($/h)<input name="chauffeur" type="number" value="30"></label>
+  <label>Frais de paiement (%)<input name="fraisPaie" type="number" step="0.1" value="2.9"></label>
+  <label>Marge visée (%)<input name="marge" type="number" value="25"></label>
+  <label>Tarif minimum ($)<input name="min" type="number" value="95"></label>
+  <label>TPS (%)<input name="tps" type="number" step="0.001" value="5"></label>
+  <label>TVQ (%)<input name="tvq" type="number" step="0.001" value="9.975"></label>
+ </div><p class="note">Coûts fixes : assurance commerciale, permis, paiement du véhicule, téléphone, site Web… Les taux de taxes, l'obligation de les percevoir et les permis requis dépendent de votre situation : vérifiez auprès de Revenu Québec, de la SAAQ, de la Commission des transports du Québec et de votre assureur.</p></div>
+</form>
+
+<aside class="sticky">
+ <div class="card">
+  <h2>Prix recommandé</h2>
+  <div class="kv"><span>Carburant</span><b id="cCarb"></b></div>
+  <div class="kv"><span>Usure et dépréciation</span><b id="cUsure"></b></div>
+  <div class="kv"><span>Part des coûts fixes</span><b id="cFixe"></b></div>
+  <div class="kv"><span>Temps du chauffeur</span><b id="cChauf"></b></div>
+  <div class="kv"><span>Péages / stationnement</span><b id="cPeage"></b></div>
+  <div class="kv"><span><b>Coût réel de la course</b></span><b id="cTot"></b></div>
+  <div style="margin-top:12px;color:var(--mut);font-size:12px;letter-spacing:.1em">PRIX AVANT TAXES</div>
+  <div class="big" id="pHT"></div>
+  <div class="kv"><span>Taxes</span><b id="pTax"></b></div>
+  <div class="kv"><span><b>Total client</b></span><b id="pTTC"></b></div>
+  <div class="kv"><span>Bénéfice après frais de paiement</span><b id="pBen"></b></div>
+  <div class="kv"><span>Revenu par heure mobilisée</span><b id="pH"></b></div>
+  <div class="kv"><span>Coût par km total</span><b id="pKm"></b></div>
+  <p class="note" id="minNote"></p>
+ </div>
+ <div class="card">
+  <h2>Message au client (exemple)</h2>
+  <textarea id="msg" readonly></textarea>
+  <div class="btns"><button class="gold" type="button" id="copy">Copier le message</button></div>
+ </div>
+</aside>
+</div>
+<footer>© 2026 Prosper — P.A Nation. Tous droits réservés. Exemple pédagogique : ni grille officielle ni avis fiscal. · <a href="../auto/">Fiche véhicule</a> · <a href="https://github.com/Pros98">GitHub</a></footer>
+</div>
+<script>
+"use strict";
+const f=document.getElementById("f"),$=id=>document.getElementById(id);
+const n=k=>{const v=parseFloat(f.elements[k]?.value);return isFinite(v)?v:0};
+const s=k=>(f.elements[k]?.value||"").trim();
+const $$=v=>v.toLocaleString("fr-CA",{minimumFractionDigits:2,maximumFractionDigits:2})+" $";
+function calc(){
+ const km=n("km")+n("kmVide"),h=n("h");
+ const carb=km*n("conso")/100*n("litre"),usure=km*(n("entretien")+n("deprec"));
+ const fixe=n("hMois")>0?n("fixes")/n("hMois")*h:0,chauf=n("chauffeur")*h,peage=n("peage");
+ const cout=carb+usure+fixe+chauf+peage;
+ let ht=cout*(1+n("marge")/100)*(1+n("supp")/100);
+ const minApplied=ht<n("min");ht=Math.max(ht,n("min"));ht=Math.ceil(ht/5)*5;
+ const tax=ht*(n("tps")+n("tvq"))/100,ttc=ht+tax,ben=ht-cout-ttc*n("fraisPaie")/100;
+ $("cCarb").textContent=$$(carb);$("cUsure").textContent=$$(usure);$("cFixe").textContent=$$(fixe);$("cChauf").textContent=$$(chauf);$("cPeage").textContent=$$(peage);$("cTot").textContent=$$(cout);
+ $("pHT").textContent=$$(ht);$("pTax").textContent=$$(tax);$("pTTC").textContent=$$(ttc);
+ const b=$("pBen");b.textContent=$$(ben);b.className=ben>=0?"pos":"neg";
+ $("pH").textContent=h?$$(ht/h)+"/h":"—";$("pKm").textContent=km?$$(cout/km)+"/km":"—";
+ $("minNote").textContent=minApplied?"Le tarif minimum s'applique à cette course.":"Prix arrondi aux 5 $ supérieurs.";
+ const q=s("quand")?new Date(s("quand")).toLocaleString("fr-CA",{dateStyle:"full",timeStyle:"short"}):"[date et heure]";
+ $("msg").value=`Bonjour,\n\nMerci pour votre demande. Voici notre proposition :\n\n• Service : ${s("type")}\n• Trajet : ${s("dep")} → ${s("arr")}\n• Date : ${q}\n• Passagers : ${n("pax")} · Bagages : ${n("bag")}\n• Attente incluse : ${n("att")} min\n\nPrix : ${$$(ht)} avant taxes, soit ${$$(ttc)} taxes incluses.\nVéhicule de luxe, chauffeur professionnel, aide aux bagages et eau à bord.\n\nPour confirmer, répondez simplement à ce message.\nAu plaisir de vous accueillir à bord.`;
+}
+f.addEventListener("input",calc);
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("copy").textContent="Copié ✓"}catch(e){$("msg").select();$("copy").textContent="Sélectionné : Cmd+C"}setTimeout(()=>$("copy").textContent="Copier le message",1800)};
+calc();
+</script>
+</body>
+</html>
