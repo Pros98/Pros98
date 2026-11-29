@@ -13,7 +13,7 @@
 
 ## À propos
 
-Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise (MBA)**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
+Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
 
 - 🌍 Projets Canada ↔ Afrique de l'Ouest
 - 🔐 Approche *security by design* : confidentialité, données minimales, code vérifié
