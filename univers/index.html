@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>P.A Universe</title>
+<meta name="description" content="Le travail de P.A Nation : applications, sécurité, jeux, musique, entreprises. FR · EN · ES · 中文 · 日本語">
+<meta property="og:title" content="P.A Universe — P.A Nation">
+<meta property="og:description" content="Applications · Sécurité · Jeux · Musique · Entreprises">
+<meta property="og:url" content="https://pros98.github.io/Pros98/univers/">
+<meta property="og:image" content="https://pros98.github.io/Pros98/assets/og-univers.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident founder, mission-control calm
+   IDEA: an orbital star chart — each part of the work is a planet around the P.A core
+   PICTURE: live SVG orbit system with the emblem at the centre
+   COLOUR/TYPE: deep space black, P.A gold, one cold cyan signal; Orbitron titles, Inter text
+   LAYOUT: orbit hero, real counters, mission panels by sector, roadmap, contact */
+:root{--bg:#05060a;--panel:#0d0f16;--line:#232634;--ink:#eef0f5;--mut:#9aa0b2;--gold:#d8b45a;--gold2:#f1d98f;--cy:#5fd4e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",Arial,"PingFang SC","Hiragino Sans",sans-serif;overflow-x:clip}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.top,.band,footer{position:relative;z-index:1}
+.top{position:sticky;top:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(5,6,10,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.08em;color:var(--gold2);text-decoration:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--mut);text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:8px}
+.nav a:hover{color:var(--ink);background:#141722}
+.langs{display:flex;gap:4px}
+.langs button{min-height:34px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 9px;font:inherit;font-size:13px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold2);color:#05060a;border-color:var(--gold2);font-weight:600}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(86vh,760px)}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:0 0 10px;letter-spacing:.02em;text-wrap:balance}
+h1 span{display:block;color:var(--gold2)}
+.role{color:var(--mut);font-size:17px;margin:0 0 20px}
+blockquote{margin:0 0 26px;padding:12px 16px;border-left:2px solid var(--gold);background:rgba(255,255,255,.03);border-radius:0 12px 12px 0}
+blockquote p{margin:0;font-style:italic}
+blockquote cite{display:block;font-style:normal;color:var(--mut);font-size:13.5px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(13,15,22,.8)}
+.kpi b{display:block;font-family:Orbitron,sans-serif;font-size:clamp(24px,3vw,32px);color:var(--gold2)}
+.kpi span{font-size:13px;color:var(--mut)}
+.fig{position:relative;aspect-ratio:1/1;width:100%;max-width:620px;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig img{position:absolute;left:50%;top:50%;width:24%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 60px rgba(216,180,90,.35)}
+.spin{transform-origin:300px 300px;animation:spin var(--d) linear infinite}
+.spin .lab{animation:spin var(--d) linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet{cursor:pointer}
+.planet text{font:600 15px Inter,sans-serif;fill:var(--ink)}
+h2{font-family:Orbitron,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:.02em}
+.lead{color:var(--mut);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(18,21,31,.92),rgba(10,12,18,.92));color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.7}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:16px 0 0 0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.card h3{margin:0;font-size:17.5px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.st{align-self:flex-start;font-size:12.5px;padding:3px 9px;border-radius:20px;border:1px solid}
+.live{color:var(--cy);border-color:rgba(95,212,232,.5)}
+.demo{color:var(--gold2);border-color:rgba(216,180,90,.5)}
+.prep{color:var(--mut);border-color:var(--line)}
+.go{margin-top:auto;color:var(--gold2);font-size:14px;font-weight:500}
+.sec{border-top:1px solid var(--line)}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:30px;padding:8px 16px}
+.soc a:hover{border-color:var(--gold)}
+footer{text-align:center;color:var(--mut);font-size:13.5px;padding:30px 16px 46px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.fig{order:-1;max-width:440px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
+@media(prefers-reduced-motion:reduce){.spin,.spin .lab{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#top">P.A UNIVERSE</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#security" data-t="n_sec">Sécurité</a><a href="#games" data-t="n_games">Jeux</a><a href="#tools" data-t="n_tools">Outils</a><a href="#music" data-t="n_music">Musique</a><a href="#business" data-t="n_biz">Entreprises</a><a href="#next" data-t="n_next">À venir</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Langue · Language">
+    <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="ja" lang="ja">日本語</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div>
+    <h1>P.A<span>Nation</span></h1>
+    <p class="role" data-t="role">Applications, cybersécurité, jeux et musique</p>
+    <blockquote><p data-t="quote">« Apprenti codeur, comme apprenti sorcier. »</p><cite data-t="cite">— P.A, avec un clin d’œil</cite></blockquote>
+    <div class="kpis">
+      <div class="kpi"><b>5</b><span data-t="k_tools">outils publiés</span></div>
+      <div class="kpi"><b>3</b><span data-t="k_games">jeux et séries</span></div>
+      <div class="kpi"><b>1</b><span data-t="k_music">titre distribué</span></div>
+      <div class="kpi"><b>2</b><span data-t="k_biz">entreprises</span></div>
+    </div>
+  </div>
+  <div class="fig" aria-label="Carte orbitale des projets">
+    <svg viewBox="0 0 600 600" role="img" aria-hidden="true" id="orbit"></svg>
+    <img src="../assets/emblem-pa.png" alt="Emblème P.A">
+  </div>
+</section>
+
+<div id="sections"></div>
+
+<section class="band sec">
+  <h2 data-t="h_contact">Me suivre</h2>
+  <p class="lead" data-t="l_contact">Les nouveautés sont publiées ici en premier.</p>
+  <div class="soc">
+    <a href="https://www.linkedin.com/in/koffi-prosper-adjoumani-281762319" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/p.a_off/" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61586472291799" rel="noopener">Facebook · P.A Nation</a>
+    <a href="https://github.com/Pros98" rel="noopener">GitHub</a>
+    <a href="../hub/" data-t="all_links">Tous mes liens</a>
+  </div>
+</section>
+</main>
+<footer>Think beyond · Create differently · Build your legacy<br>© 2026 P.A Nation<br><small style="font-size:12px;opacity:.7">Prosper</small></footer>
+
+<script>
+{
+const UI={
+fr:{role:"Applications, cybersécurité, jeux et musique",quote:"« Apprenti codeur, comme apprenti sorcier. »",cite:"— P.A, avec un clin d’œil",k_tools:"outils publiés",k_games:"jeux et séries",k_music:"titre distribué",k_biz:"entreprises",n_sec:"Sécurité",n_games:"Jeux",n_tools:"Outils",n_music:"Musique",n_biz:"Entreprises",n_next:"À venir",h_contact:"Me suivre",l_contact:"Les nouveautés sont publiées ici en premier.",all_links:"Tous mes liens",open:"Ouvrir",code:"Voir le code",live:"En ligne",demo:"Démo",prep:"En préparation",edu:"Formation"},
+en:{role:"Apps, cybersecurity, games and music",quote:"“Apprentice coder, like the sorcerer’s apprentice.”",cite:"— P.A, with a wink",k_tools:"published tools",k_games:"games and series",k_music:"released track",k_biz:"businesses",n_sec:"Security",n_games:"Games",n_tools:"Tools",n_music:"Music",n_biz:"Business",n_next:"Next",h_contact:"Follow me",l_contact:"New work is published here first.",all_links:"All my links",open:"Open",code:"View code",live:"Live",demo:"Demo",prep:"In progress",edu:"Education"},
+es:{role:"Aplicaciones, ciberseguridad, juegos y música",quote:"«Aprendiz de programador, como aprendiz de brujo».",cite:"— P.A, con un guiño",k_tools:"herramientas publicadas",k_games:"juegos y series",k_music:"tema publicado",k_biz:"empresas",n_sec:"Seguridad",n_games:"Juegos",n_tools:"Herramientas",n_music:"Música",n_biz:"Empresas",n_next:"Próximamente",h_contact:"Sígueme",l_contact:"Las novedades se publican aquí primero.",all_links:"Todos mis enlaces",open:"Abrir",code:"Ver el código",live:"En línea",demo:"Demo",prep:"En preparación",edu:"Formación"},
+zh:{role:"应用、网络安全、游戏与音乐",quote:"“学徒程序员，就像魔法师的学徒。”",cite:"— P.A（幽默一句）",k_tools:"个已发布工具",k_games:"个游戏与系列",k_music:"首已发行歌曲",k_biz:"家企业",n_sec:"安全",n_games:"游戏",n_tools:"工具",n_music:"音乐",n_biz:"企业",n_next:"即将推出",h_contact:"关注我",l_contact:"新作品会最先在这里发布。",all_links:"我的全部链接",open:"打开",code:"查看代码",live:"已上线",demo:"演示",prep:"筹备中",edu:"学历"},
+ja:{role:"アプリ、サイバーセキュリティ、ゲーム、音楽",quote:"「見習いプログラマー、まるで魔法使いの弟子。」",cite:"— P.A（ちょっとしたユーモア）",k_tools:"公開ツール",k_games:"ゲームとシリーズ",k_music:"配信中の楽曲",k_biz:"事業",n_sec:"セキュリティ",n_games:"ゲーム",n_tools:"ツール",n_music:"音楽",n_biz:"事業",n_next:"今後",h_contact:"フォローする",l_contact:"新しい作品はまずここで公開します。",all_links:"すべてのリンク",open:"開く",code:"コードを見る",live:"公開中",demo:"デモ",prep:"準備中",edu:"学歴"}};
+// [fr,en,es,zh,ja]
+const S=[
+{id:"security",h:["Sécurité","Security","Seguridad","安全","セキュリティ"],l:["Des outils qui protègent, conçus et testés par moi.","Tools that protect people, built and tested by me.","Herramientas que protegen, creadas y probadas por mí.","保护用户的工具，由我设计并测试。","人を守るツール。自分で設計し、テストしました。"],items:[
+ {u:"../sentinelle/",app:1,s:"live",t:"P.A Sentinelle",d:["Détecte les arnaques et les liens piégés dans un message. 100 % hors ligne, 11 tests automatiques.","Spots scams and trap links in a message. Fully offline, 11 automated tests.","Detecta estafas y enlaces trampa en un mensaje. 100 % sin conexión, 11 pruebas automáticas.","识别信息中的诈骗和陷阱链接。完全离线，11 项自动测试。","メッセージ内の詐欺や危険なリンクを検出。完全オフライン、自動テスト11件。"]},
+ {u:"https://github.com/Pros98/Pros98/tree/main/tools/pa-password-audit",code:1,s:"live",t:"P.A Password Audit",d:["Évalue la solidité d’un mot de passe et en génère des sûrs. Hors ligne, saisie masquée.","Rates password strength and generates strong ones. Offline, hidden input.","Evalúa la solidez de una contraseña y genera contraseñas seguras. Sin conexión.","评估密码强度并生成安全密码。离线运行，输入隐藏。","パスワードの強度を評価し、安全なパスワードを生成。オフライン動作。"]}]},
+{id:"games",h:["Jeux et enfants","Games and kids","Juegos y niños","游戏与儿童","ゲームと子ども"],l:["L’univers Zuno : apprendre en jouant, en français et en anglais.","The Zuno universe: learning through play, in French and English.","El universo Zuno: aprender jugando, en francés e inglés.","Zuno 世界：边玩边学，支持法语和英语。","Zuno の世界：遊びながら学ぶ。フランス語と英語に対応。"],items:[
+ {u:"../zuno-jeu/",app:1,s:"live",t:"Zuno — La pluie de graines",d:["Jeu des couleurs pour les 4 à 8 ans.","Colour game for ages 4 to 8.","Juego de colores para niños de 4 a 8 años.","适合 4 至 8 岁儿童的颜色游戏。","4〜8歳向けの色あそびゲーム。"]},
+ {u:"../zuno/",app:1,s:"demo",t:"Zuno — Épisode 1",d:["Série animée interactive : le jour, la nuit et l’amitié.","Interactive animated series: day, night and friendship.","Serie animada interactiva: el día, la noche y la amistad.","互动动画：白天、黑夜与友谊。","インタラクティブアニメ：昼と夜、そして友情。"]},
+ {u:"https://aprosper889-cmd.github.io/alien-pilot/",s:"live",t:"Alien Pilot",d:["Pilote ton vaisseau et attrape les étoiles d’or.","Fly your ship and catch the gold stars.","Pilota tu nave y atrapa las estrellas doradas.","驾驶飞船，收集金色星星。","宇宙船を操縦して金の星を集めよう。"]}]},
+{id:"tools",h:["Outils d’entreprise","Business tools","Herramientas de negocio","商业工具","ビジネスツール"],l:["Ce que j’utilise pour piloter mes activités.","What I use to run my businesses.","Lo que uso para dirigir mis actividades.","我用来管理业务的工具。","事業を動かすために使っているツール。"],items:[
+ {u:"../alien-command/",s:"demo",t:"Alien Command",d:["Mon centre de commandement : missions, validations, suivi.","My command centre: missions, approvals, tracking.","Mi centro de mando: misiones, validaciones y seguimiento.","我的指挥中心：任务、审批与跟踪。","私のコマンドセンター：ミッション、承認、進捗管理。"]},
+ {u:"../auto/",s:"demo",t:"Fiche véhicule",d:["Prix d’achat, estimation et bénéfice d’une voiture.","Purchase price, estimate and profit for a car.","Precio de compra, estimación y beneficio de un coche.","汽车的购入价、估价与利润。","車の購入価格・査定・利益を計算。"]},
+ {u:"../chauffeur/",s:"demo",t:"Chauffeur privé",d:["Calcul du prix d’une course (exemple).","Ride price calculator (example).","Cálculo del precio de un viaje (ejemplo).","行程价格计算（示例）。","乗車料金の計算（例）。"]}]},
+{id:"music",h:["Musique","Music","Música","音乐","音楽"],l:["P.A, mon nom d’artiste.","P.A, my artist name.","P.A, mi nombre artístico.","P.A 是我的艺名。","P.A はアーティスト名です。"],items:[
+ {u:"https://social.tunecore.com/linkShare?linkid=Vwj0JiTVLkjlrkhAIBhoHQ",s:"live",t:"« Noche » — P.A",d:["Disponible sur toutes les plateformes depuis juillet 2025.","On every platform since July 2025.","En todas las plataformas desde julio de 2025.","2025 年 7 月起在各大平台上线。","2025年7月からすべての配信サービスで公開中。"]}]},
+{id:"business",h:["Entreprises et parcours","Business and background","Empresas y trayectoria","企业与经历","事業と経歴"],l:["P.A Nation est immatriculée au Québec depuis mars 2026.","P.A Nation has been registered in Québec since March 2026.","P.A Nation está registrada en Quebec desde marzo de 2026.","P.A Nation 自 2026 年 3 月起在魁北克注册。","P.A Nation は2026年3月からケベック州に登録されています。"],items:[
+ {u:"https://www.facebook.com/profile.php?id=61586472291799",s:"live",t:"P.A Nation — Automobile",d:["Vente de véhicules à Abidjan, Côte d’Ivoire.","Vehicle sales in Abidjan, Côte d’Ivoire.","Venta de vehículos en Abiyán, Costa de Marfil.","在科特迪瓦阿比让销售车辆。","コートジボワール・アビジャンでの車両販売。"]},
+ {u:"https://p-ashop-store.myshopify.com",s:"live",t:"P.A Shop",d:["Des livres pour toutes les générations.","Books for every generation.","Libros para todas las generaciones.","献给每一代人的书籍。","すべての世代のための本。"]},
+ {s:"edu",t:"HarvardX · UMD · GPE EDHEC",d:["Droit des contrats (HarvardX, 2025) · Marketing des produits innovants (UMD, 2024) · Licence pro Marketing Management (GPE EDHEC Abidjan, 2020).","Contract Law (HarvardX, 2025) · Marketing Innovative Products (UMD, 2024) · Professional Bachelor in Marketing Management (GPE EDHEC Abidjan, 2020).","Derecho de contratos (HarvardX, 2025) · Marketing de productos innovadores (UMD, 2024) · Licenciatura profesional en Marketing (GPE EDHEC Abiyán, 2020).","合同法（HarvardX，2025）· 创新产品营销（UMD，2024）· 市场营销管理专业学士（GPE EDHEC 阿比让，2020）。","契約法（HarvardX、2025）· 革新的製品のマーケティング（UMD、2024）· マーケティング・マネジメント職業学士（GPE EDHEC アビジャン、2020）。"]}]},
+{id:"next",h:["À venir","Coming next","Próximamente","即将推出","今後のプロジェクト"],l:["Les prochaines missions, en préparation.","The next missions, in progress.","Las próximas misiones, en preparación.","下一阶段的任务，正在筹备。","次のミッション、準備中です。"],items:[
+ {s:"prep",t:["Plateforme multiservices Afrique","Africa multi-service platform","Plataforma multiservicio África","非洲多元服务平台","アフリカ多目的サービスプラットフォーム"],d:["Immobilier, automobile, énergie, emploi et agriculture sur un seul site, en commençant par la Côte d’Ivoire.","Real estate, cars, energy, jobs and farming on one site, starting with Côte d’Ivoire.","Inmobiliaria, automóviles, energía, empleo y agricultura en un solo sitio, empezando por Costa de Marfil.","房地产、汽车、能源、就业和农业一站式平台，首先面向科特迪瓦。","不動産・自動車・エネルギー・雇用・農業を一つのサイトで。まずコートジボワールから。"]},
+ {s:"prep",t:["Chaîne YouTube Zuno","Zuno YouTube channel","Canal de YouTube Zuno","Zuno YouTube 频道","Zuno YouTube チャンネル"],d:["Des épisodes éducatifs originaux pour les enfants.","Original educational episodes for children.","Episodios educativos originales para niños.","原创儿童教育节目。","子ども向けのオリジナル教育エピソード。"]},
+ {s:"prep",t:["Trois livres","Three books","Tres libros","三本书","3冊の本"],d:["L’éveil de conscience · Hépysceptique · Discernement, la vraie histoire.","L’éveil de conscience · Hépysceptique · Discernement, la vraie histoire.","L’éveil de conscience · Hépysceptique · Discernement, la vraie histoire.","L’éveil de conscience · Hépysceptique · Discernement, la vraie histoire。","L’éveil de conscience · Hépysceptique · Discernement, la vraie histoire。"]}]}];
+const K=["fr","en","es","zh","ja"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pickT=(v,i)=>Array.isArray(v)?v[i]:v;
+let L="fr";
+function render(){
+ const i=K.indexOf(L),u=UI[L],app=L==="fr"?"fr":"en";
+ document.getElementById("sections").innerHTML=S.map(s=>`<section class="band sec" id="${s.id}"><h2>${esc(s.h[i])}</h2><p class="lead">${esc(s.l[i])}</p><div class="grid">${s.items.map(it=>{
+  const st=it.s==="edu"?u.edu:u[it.s];const inner=`<span class="st ${it.s==="edu"?"prep":it.s}">${esc(st)}</span><h3>${esc(pickT(it.t,i))}</h3><p>${esc(it.d[i])}</p>${it.u?`<span class="go">${esc(it.code?u.code:u.open)} →</span>`:""}`;
+  if(!it.u)return `<div class="card">${inner}</div>`;
+  const href=it.app?it.u+"?lang="+app:it.u;const ext=/^https?:/.test(it.u)?' rel="noopener"':"";
+  return `<a class="card" href="${esc(href)}"${ext}>${inner}</a>`}).join("")}</div></section>`).join("");
+ orbit(i);
+}
+const NL={security:"n_sec",games:"n_games",tools:"n_tools",music:"n_music",business:"n_biz",next:"n_next"};
+function orbit(i){
+ const P=[["security",165,48,"#5fd4e8",0],["games",165,48,"#f1d98f",180],["tools",225,60,"#d8b45a",60],["music",225,60,"#f1d98f",240],["business",285,72,"#5fd4e8",120],["next",285,72,"#9aa0b2",300]];
+ const ring=[[165,48],[225,60],[285,72]];
+ const g=P.map(([id,r,d,c,a])=>{const s=S.find(x=>x.id===id);const rad=a*Math.PI/180,x=300+r*Math.cos(rad),y=300+r*Math.sin(rad);
+  return `<g class="spin" style="--d:${d}s"><a href="#${id}" class="planet"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" fill="${c}" opacity=".95"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="24" fill="none" stroke="${c}" opacity=".35"/><g class="lab"><text x="${x.toFixed(1)}" y="${(y+42).toFixed(1)}" text-anchor="middle">${esc(UI[L][NL[id]])}</text></g></a></g>`}).join("");
+ document.getElementById("orbit").innerHTML=`<defs><radialGradient id="core"><stop offset="0" stop-color="#d8b45a" stop-opacity=".35"/><stop offset="1" stop-color="#d8b45a" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="150" fill="url(#core)"/>${ring.map(([r])=>`<circle cx="300" cy="300" r="${r}" fill="none" stroke="#2c3040" stroke-dasharray="3 7"/>`).join("")}${g}`;
+}
+function setLang(l){L=l;document.documentElement.lang=l==="zh"?"zh-Hans":l;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=UI[l][e.dataset.t];if(v)e.textContent=v});
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ render();try{localStorage.setItem("pa-lang",l)}catch(e){}}
+function pick(){let q="";try{q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase()}catch(e){}
+ if(K.includes(q))return q;try{const s=localStorage.getItem("pa-lang");if(K.includes(s))return s}catch(e){}
+ const n=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").slice(0,2).toLowerCase();return K.includes(n)?n:"en"}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+setLang(pick());
+// starfield
+const cv=document.getElementById("stars"),cx=cv.getContext("2d");let st=[];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;st=Array.from({length:Math.min(220,Math.round(innerWidth*innerHeight/7000))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,v:Math.random()*.25+.05,g:Math.random()<.12}))}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);for(const s of st){cx.fillStyle=s.g?"rgba(241,217,143,.85)":"rgba(220,226,240,.7)";cx.beginPath();cx.arc(s.x,s.y,s.r*devicePixelRatio,0,7);cx.fill();if(!still){s.y+=s.v*devicePixelRatio;if(s.y>cv.height){s.y=0;s.x=Math.random()*cv.width}}}if(!still)requestAnimationFrame(draw)}
+const ro=new ResizeObserver(()=>{size();if(still)draw()});ro.observe(document.body);size();draw();
+}
+</script>
+</body>
+</html>

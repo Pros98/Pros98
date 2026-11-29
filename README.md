@@ -10,7 +10,7 @@
 > *« Apprenti codeur, comme apprenti sorcier. »*<br>
 > <sub>— Prosper, avec un clin d’œil · © 2026 Prosper, tous droits réservés</sub>
 
-🔗 **[Tous mes liens · All my links](https://pros98.github.io/Pros98/hub/)** — FR · EN · ES · 中文 · 日本語
+🪐 **[P.A Universe — tout mon travail](https://pros98.github.io/Pros98/univers/)** · 🔗 **[Tous mes liens · All my links](https://pros98.github.io/Pros98/hub/)** — FR · EN · ES · 中文 · 日本語
 
 </div>
 
