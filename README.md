@@ -1,0 +1,45 @@
+<div align="center">
+
+# P.A — Fondateur de P.A Nation
+
+**Entrepreneur · Concepteur d'applications · Créateur de contenus éducatifs**
+*Think beyond. Create differently. Build your legacy.*
+
+</div>
+
+---
+
+## À propos
+
+Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise (MBA)**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
+
+- 🌍 Projets Canada ↔ Afrique de l'Ouest
+- 🔐 Approche *security by design* : confidentialité, données minimales, code vérifié
+- 🗣️ Français (courant) · English (intermediate)
+
+## Projets en vedette
+
+| Projet | Description | Essai |
+|---|---|---|
+| **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | [`zuno/`](zuno/) |
+| **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
+| **Plateforme multiservices Afrique** | Immobilier, automobile, eau et énergie, formation et emploi, agriculture et logistique — Côte d'Ivoire d'abord. | *En conception* |
+
+## Formation et certificats
+
+- **MBA** — Master en administration des affaires
+- **Licence professionnelle en Marketing Management** — GPE EDHEC Abidjan, 2020, *mention Bien*
+- **Marketing des produits innovants** — University of Maryland via edX, 2024
+- **Droit des contrats** — HarvardX via edX, 2025
+
+## Compétences
+
+`Python` · `HTML / CSS / JavaScript (Canvas)` · `Sécurité applicative` · `Gestion de projet` · `Marketing produit` · `Droit des contrats` · `Canva` · `CapCut`
+
+## Sécurité
+
+Chaque dépôt applique : aucune donnée personnelle collectée, dépendances minimales, politique de sécurité du contenu (CSP) sur les pages web, tests automatisés à chaque modification. Voir [SECURITY.md](SECURITY.md).
+
+---
+
+<sub>© 2026 P.A Nation. Contenus créatifs (dont Zuno et ses personnages) : tous droits réservés — voir [LICENSE](LICENSE). Outil Python : licence MIT.</sub>
