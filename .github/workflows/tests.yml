@@ -21,3 +21,14 @@ jobs:
       - name: Tests P.A Password Audit
         working-directory: tools/pa-password-audit
         run: python -m unittest -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests P.A Sentinelle (Python + parité JavaScript)
+        working-directory: tools/pa-sentinelle
+        run: python -m unittest discover -s tests -t . -v
+      - name: Page web publiée à jour
+        working-directory: tools/pa-sentinelle
+        run: |
+          python build_web.py /tmp/sentinelle.html
+          diff -q /tmp/sentinelle.html ../../sentinelle/index.html

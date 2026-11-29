@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="P.A Sentinelle : détecteur d'arnaques et de liens piégés, 100 % hors ligne. Conçu par Prosper (P.A Nation).">
+<title>P.A Sentinelle — Détecteur d'arnaques hors ligne</title>
+<style>
+:root{--bg:#07070a;--panel:#111117;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#9a927f;--ok:#7fc99a;--warn:#e0a84a;--bad:#e5604f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,rgba(212,175,55,.10),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(212,175,55,.05),transparent 60%),var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.shield{width:54px;height:54px;flex:none}
+h1{margin:0;font-size:24px;letter-spacing:.2em;color:var(--gold)}
+.tag{color:var(--mut);font-size:13px;letter-spacing:.06em}
+.lang{margin-left:auto;display:flex;gap:6px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:8px 13px;font-size:14px}
+button:hover{border-color:var(--gold)}
+button.on,button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:700}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.privacy{margin:16px 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(127,201,154,.06);color:#bfe6cc;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#14141b,#0c0c11);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+textarea{width:100%;min-height:190px;resize:vertical;background:#0a0a0e;border:1px solid #2f2a1c;border-radius:12px;color:var(--txt);padding:12px;font:inherit;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ex{font-size:12px;padding:6px 10px;color:var(--mut)}
+.gauge{display:flex;align-items:center;gap:18px}
+.ring{width:118px;height:118px;flex:none}
+.verdict{font-size:26px;font-weight:800;letter-spacing:.08em}
+.f-low{color:var(--ok)}.f-mid{color:var(--warn)}.f-high{color:var(--bad)}
+ul.find{list-style:none;padding:0;margin:8px 0 0}
+ul.find li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #221f15;font-size:14px}
+.w{flex:none;min-width:38px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700}
+.det{display:block;color:var(--mut);font-size:12px;word-break:break-all}
+.link{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.link .u{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all;color:var(--txt)}
+.pill{display:inline-block;font-size:11px;border-radius:20px;padding:1px 9px;border:1px solid currentColor;margin-left:6px}
+.advice li{margin:6px 0}
+.empty{color:var(--mut);font-size:14px}
+.how{margin-top:18px}
+.how p{color:var(--mut);margin:6px 0}
+footer{color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>
+    <path d="M32 4 56 14v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#0d0d12" stroke="url(#g)" stroke-width="2.6"/>
+    <circle cx="32" cy="30" r="10" fill="none" stroke="url(#g)" stroke-width="2.4"/><circle cx="32" cy="30" r="3.6" fill="url(#g)"/>
+    <path d="M18 30c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z" fill="none" stroke="url(#g)" stroke-width="1.6"/></svg>
+  <div><h1>P.A SENTINELLE</h1><div class="tag" data-t="tag">Détecteur d'arnaques et de liens piégés · par Prosper</div></div>
+  <div class="lang"><button id="bFr" class="on" type="button">FR</button><button id="bEn" type="button">EN</button></div>
+</header>
+<div class="privacy" data-t="privacy">🔒 100 % hors ligne : votre texte est analysé dans ce navigateur. Aucun lien n'est ouvert, rien n'est envoyé sur Internet.</div>
+
+<div class="grid">
+ <section class="card">
+  <h2 data-t="in">Message ou lien à vérifier</h2>
+  <label class="sr" for="inp">Message</label>
+  <textarea id="inp" spellcheck="false" placeholder="Collez ici un SMS, un courriel, un message WhatsApp ou un lien…"></textarea>
+  <div class="row"><button class="gold" id="go" type="button" data-t="go">Analyser</button><button id="clr" type="button" data-t="clr">Effacer</button></div>
+  <div class="row"><span class="tag" data-t="try">Essayer un exemple fictif :</span>
+   <button class="ex" type="button" data-ex="0">Colis</button><button class="ex" type="button" data-ex="1">Shopify</button><button class="ex" type="button" data-ex="2">Banque</button><button class="ex" type="button" data-ex="3">Lien sosie</button><button class="ex" type="button" data-ex="4">Normal</button></div>
+ </section>
+
+ <section class="card" aria-live="polite" id="out">
+  <h2 data-t="res">Résultat</h2>
+  <p class="empty" data-t="empty">Le verdict apparaîtra ici, avec chaque raison expliquée.</p>
+ </section>
+</div>
+
+<section class="card how">
+ <h2 data-t="howT">Comment il juge</h2>
+ <p data-t="how1">Les liens : faux sosies de marques (lettres cyrilliques, « paypa1 », « rnicrosoft »), marque cachée au début du lien, « @ » trompeur, adresses IP, extensions à risque, liens raccourcis ou redirections, programmes déguisés.</p>
+ <p data-t="how2">Le message : pression du temps, demande de code ou de mot de passe, paiement par carte-cadeau ou crypto, faux service client, gains trop beaux, demande de secret. Les combinaisons typiques d'arnaque font monter le score.</p>
+ <p data-t="how3">Un score faible veut dire « aucun signal fort », jamais « sûr ». En cas de doute, contactez l'organisation par son numéro officiel.</p>
+</section>
+
+<footer>
+ P.A Sentinelle v<span id="ver"></span> · Moteur Python + JavaScript, mêmes règles, mêmes tests · Code sous licence MIT ·
+ © 2026 Prosper — P.A Nation. « Apprenti codeur, comme apprenti sorcier. » 😂<br>
+ <span data-t="disc">Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque ni le Centre antifraude du Canada.</span>
+</footer>
+</div>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+"use strict";
+(function(){
+const $=s=>document.querySelector(s);
+const T={fr:{tag:"Détecteur d'arnaques et de liens piégés · par Prosper",privacy:"🔒 100 % hors ligne : votre texte est analysé dans ce navigateur. Aucun lien n'est ouvert, rien n'est envoyé sur Internet.",in:"Message ou lien à vérifier",go:"Analyser",clr:"Effacer",try:"Essayer un exemple fictif :",res:"Résultat",empty:"Le verdict apparaîtra ici, avec chaque raison expliquée.",howT:"Comment il juge",how1:"Les liens : faux sosies de marques (lettres cyrilliques, « paypa1 », « rnicrosoft »), marque cachée au début du lien, « @ » trompeur, adresses IP, extensions à risque, liens raccourcis ou redirections, programmes déguisés.",how2:"Le message : pression du temps, demande de code ou de mot de passe, paiement par carte-cadeau ou crypto, faux service client, gains trop beaux, demande de secret. Les combinaisons typiques d'arnaque font monter le score.",how3:"Un score faible veut dire « aucun signal fort », jamais « sûr ». En cas de doute, contactez l'organisation par son numéro officiel.",disc:"Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque ni le Centre antifraude du Canada.",ph:"Collez ici un SMS, un courriel, un message WhatsApp ou un lien…",lv:{faible:"FAIBLE",prudence:"PRUDENCE",danger:"DANGER"},sig:"Signaux dans le message",links:"Liens trouvés",adv:"Que faire",none:"Aucun signal particulier.",imp:"imite",copy:"Copier le rapport",copied:"Copié ✓",real:"site réel"},
+ en:{tag:"Scam and trap-link detector · by Prosper",privacy:"🔒 100% offline: your text is analysed in this browser. No link is opened, nothing is sent to the Internet.",in:"Message or link to check",go:"Analyse",clr:"Clear",try:"Try a fictional example:",res:"Result",empty:"The verdict will appear here, with every reason explained.",howT:"How it judges",how1:"Links: brand look-alikes (Cyrillic letters, « paypa1 », « rnicrosoft »), brand hidden at the start of the link, misleading « @ », IP addresses, risky extensions, shortened links or redirects, disguised programs.",how2:"The message: time pressure, requests for codes or passwords, gift-card or crypto payment, fake customer service, too-good-to-be-true wins, requests for secrecy. Typical scam combinations raise the score.",how3:"A low score means « no strong signal », never « safe ». When in doubt, contact the organisation through its official number.",disc:"Decision-support tool, no guarantee: it does not replace your bank or the Canadian Anti-Fraud Centre.",ph:"Paste an SMS, email, WhatsApp message or link here…",lv:{faible:"LOW",prudence:"CAUTION",danger:"DANGER"},sig:"Signals in the message",links:"Links found",adv:"What to do",none:"No particular signal.",imp:"imitates",copy:"Copy report",copied:"Copied ✓",real:"real site"}};
+const EX=[
+ "URGENT Postes Canada : votre colis est en attente. Payez les frais de 2,99 $ dans les 24h : https://postescanada-livraison.info/colis?id=88",
+ "Shopify Support: Your store will be suspended. Verify your account at shopify-billing-update.com and send me the code you receive by SMS.",
+ "Bonjour, ici le service Desjardins. Activité inhabituelle sur votre compte. Confirmez votre NIP ici : desjardlns-securite.com/connexion",
+ "https://xn--pypal-4ve.com/signin",
+ "Salut Prosper, on se voit demain à 14h pour le transfert à l'aéroport ? Merci !"];
+let L="fr",last=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cls=l=>l==="danger"?"f-high":l==="prudence"?"f-mid":"f-low";
+const col=l=>l==="danger"?"#e5604f":l==="prudence"?"#e0a84a":"#7fc99a";
+function ring(score,level){const r=50,c=2*Math.PI*r,o=c*(1-score/100);return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${score}/100"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#1d1b14" stroke-width="10"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col(level)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="26" font-weight="800" fill="#ece6d6">${score}</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#9a927f">/100</text></svg>`}
+function li(f){return `<li><span class="w">+${f.weight}</span><span>${esc(L==="fr"?f.fr:f.en)}${f.detail?`<span class="det">${esc(f.detail)}</span>`:""}</span></li>`}
+function render(){
+ const t=T[L],r=last,out=$("#out");
+ if(!r){out.innerHTML=`<h2>${t.res}</h2><p class="empty">${t.empty}</p>`;return}
+ let h=`<h2>${t.res}</h2><div class="gauge">${ring(r.score,r.level)}<div><div class="verdict ${cls(r.level)}">${t.lv[r.level]}</div><div class="tag">${r.urls.length} ${L==="fr"?"lien(s)":"link(s)"} · ${r.signals.length} ${L==="fr"?"signal(aux)":"signal(s)"}</div></div></div>`;
+ h+=`<h2 style="margin-top:16px">${t.sig}</h2>`+(r.signals.length?`<ul class="find">${r.signals.map(li).join("")}</ul>`:`<p class="empty">${t.none}</p>`);
+ if(r.urls.length){h+=`<h2 style="margin-top:16px">${t.links}</h2>`+r.urls.map(u=>`<div class="link"><div class="u">${esc(u.url)}</div><div class="tag">${t.real} : <b style="color:var(--txt)">${esc(u.registered_domain||u.host)}</b><span class="pill ${cls(u.level)}">${t.lv[u.level]} · ${u.score}</span>${u.impersonates?`<span class="pill f-high">${t.imp} ${esc(u.impersonates)}</span>`:""}</div>${u.findings.length?`<ul class="find">${u.findings.map(li).join("")}</ul>`:""}</div>`).join("")}
+ h+=`<h2 style="margin-top:16px">${t.adv}</h2><ul class="advice">${(L==="fr"?r.advice_fr:r.advice_en).map(a=>`<li>${esc(a)}</li>`).join("")}</ul><div class="row"><button type="button" id="cp">${t.copy}</button></div>`;
+ out.innerHTML=h;
+ $("#cp").onclick=async()=>{const txt=[`P.A Sentinelle — ${t.lv[r.level]} ${r.score}/100`,...r.signals.map(s=>`+${s.weight} ${L==="fr"?s.fr:s.en} [${s.detail}]`),...r.urls.map(u=>`${u.url} → ${u.registered_domain} (${u.score})`),...(L==="fr"?r.advice_fr:r.advice_en).map(a=>"• "+a)].join("\n");
+  try{await navigator.clipboard.writeText(txt);$("#cp").textContent=t.copied}catch(e){}};
+}
+function run(){const v=$("#inp").value;if(!v.trim()){last=null;render();return}last=Sentinelle.analyzeMessage(v);render()}
+function lang(l){L=l;document.documentElement.lang=l;$("#bFr").classList.toggle("on",l==="fr");$("#bEn").classList.toggle("on",l==="en");
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(T[l][k]&&typeof T[l][k]==="string")e.textContent=T[l][k]});$("#inp").placeholder=T[l].ph;render()}
+$("#go").onclick=run;$("#clr").onclick=()=>{$("#inp").value="";last=null;render();$("#inp").focus()};
+$("#inp").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run()});
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#inp").value=EX[+b.dataset.ex];run()});
+$("#bFr").onclick=()=>lang("fr");$("#bEn").onclick=()=>lang("en");
+$("#ver").textContent=Sentinelle.version;
+})();
+</script>
+</body>
+</html>

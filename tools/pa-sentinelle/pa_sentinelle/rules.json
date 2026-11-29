@@ -1,0 +1,510 @@
+{
+ "version": "1.0.0",
+ "protected_brands": {
+  "shopify": [
+   "shopify.com",
+   "myshopify.com",
+   "shop.app"
+  ],
+  "interac": [
+   "interac.ca"
+  ],
+  "paypal": [
+   "paypal.com",
+   "paypal.ca"
+  ],
+  "apple": [
+   "apple.com",
+   "icloud.com"
+  ],
+  "google": [
+   "google.com",
+   "google.ca",
+   "gmail.com",
+   "youtube.com"
+  ],
+  "microsoft": [
+   "microsoft.com",
+   "live.com",
+   "outlook.com",
+   "office.com"
+  ],
+  "amazon": [
+   "amazon.com",
+   "amazon.ca"
+  ],
+  "netflix": [
+   "netflix.com"
+  ],
+  "instagram": [
+   "instagram.com"
+  ],
+  "facebook": [
+   "facebook.com",
+   "fb.com",
+   "meta.com"
+  ],
+  "whatsapp": [
+   "whatsapp.com"
+  ],
+  "github": [
+   "github.com",
+   "github.io"
+  ],
+  "uber": [
+   "uber.com"
+  ],
+  "postescanada": [
+   "canadapost-postescanada.ca",
+   "canadapost.ca",
+   "postescanada.ca"
+  ],
+  "desjardins": [
+   "desjardins.com"
+  ],
+  "rbc": [
+   "rbc.com",
+   "rbcroyalbank.com"
+  ],
+  "td": [
+   "td.com",
+   "tdcanadatrust.com"
+  ],
+  "bmo": [
+   "bmo.com"
+  ],
+  "scotiabank": [
+   "scotiabank.com"
+  ],
+  "banquenationale": [
+   "bnc.ca"
+  ],
+  "revenuquebec": [
+   "revenuquebec.ca"
+  ],
+  "canada": [
+   "canada.ca",
+   "gc.ca"
+  ],
+  "saaq": [
+   "saaq.gouv.qc.ca"
+  ],
+  "spotify": [
+   "spotify.com"
+  ],
+  "tunecore": [
+   "tunecore.com"
+  ],
+  "socan": [
+   "socan.com"
+  ],
+  "orange": [
+   "orange.ci",
+   "orange.fr"
+  ],
+  "mtn": [
+   "mtn.ci",
+   "mtn.com"
+  ],
+  "wave": [
+   "wave.com"
+  ]
+ },
+ "multi_part_suffixes": [
+  "co.uk",
+  "com.au",
+  "co.za",
+  "com.br",
+  "co.jp",
+  "com.mx",
+  "gouv.qc.ca",
+  "gc.ca",
+  "qc.ca",
+  "on.ca",
+  "co.ci",
+  "or.ci",
+  "gouv.ci",
+  "github.io",
+  "myshopify.com",
+  "pages.dev",
+  "netlify.app",
+  "vercel.app",
+  "web.app",
+  "firebaseapp.com",
+  "herokuapp.com",
+  "glitch.me",
+  "000webhostapp.com",
+  "blogspot.com",
+  "weebly.com",
+  "wixsite.com"
+ ],
+ "free_hosting_suffixes": [
+  "pages.dev",
+  "netlify.app",
+  "vercel.app",
+  "web.app",
+  "firebaseapp.com",
+  "herokuapp.com",
+  "glitch.me",
+  "000webhostapp.com",
+  "weebly.com",
+  "wixsite.com",
+  "blogspot.com",
+  "github.io",
+  "ngrok.io",
+  "ngrok-free.app",
+  "trycloudflare.com",
+  "duckdns.org",
+  "workers.dev",
+  "r2.dev"
+ ],
+ "risky_tlds": [
+  "zip",
+  "mov",
+  "xyz",
+  "top",
+  "click",
+  "country",
+  "gq",
+  "tk",
+  "ml",
+  "cf",
+  "ga",
+  "work",
+  "support",
+  "rest",
+  "cam",
+  "icu",
+  "buzz",
+  "monster",
+  "cfd",
+  "sbs",
+  "lol",
+  "quest",
+  "beauty",
+  "hair",
+  "bond",
+  "live",
+  "shop",
+  "site",
+  "online",
+  "info"
+ ],
+ "shorteners": [
+  "bit.ly",
+  "tinyurl.com",
+  "t.co",
+  "goo.gl",
+  "ow.ly",
+  "is.gd",
+  "buff.ly",
+  "cutt.ly",
+  "rebrand.ly",
+  "shorturl.at",
+  "rb.gy",
+  "t.ly",
+  "s.id",
+  "tiny.cc",
+  "lnkd.in",
+  "qrco.de"
+ ],
+ "lure_words": [
+  "login",
+  "signin",
+  "sign-in",
+  "verify",
+  "verification",
+  "secure",
+  "security",
+  "account",
+  "update",
+  "unlock",
+  "suspended",
+  "confirm",
+  "billing",
+  "payment",
+  "refund",
+  "wallet",
+  "support",
+  "auth",
+  "password",
+  "connexion",
+  "compte",
+  "securite",
+  "verifier",
+  "remboursement",
+  "facture",
+  "livraison",
+  "colis",
+  "delivery",
+  "parcel"
+ ],
+ "confusables": {
+  "а": "a",
+  "е": "e",
+  "о": "o",
+  "р": "p",
+  "с": "c",
+  "у": "y",
+  "х": "x",
+  "і": "i",
+  "ј": "j",
+  "ѕ": "s",
+  "һ": "h",
+  "ԁ": "d",
+  "ԛ": "q",
+  "ԝ": "w",
+  "ɡ": "g",
+  "ⅼ": "l",
+  "ӏ": "l",
+  "α": "a",
+  "ο": "o",
+  "ν": "v",
+  "ρ": "p",
+  "τ": "t",
+  "ι": "i",
+  "κ": "k",
+  "μ": "u",
+  "υ": "u",
+  "χ": "x",
+  "ａ": "a",
+  "ｂ": "b",
+  "ｃ": "c",
+  "ｄ": "d",
+  "ｅ": "e",
+  "ｏ": "o",
+  "ｐ": "p",
+  "ｓ": "s",
+  "0": "o",
+  "1": "l",
+  "3": "e",
+  "5": "s",
+  "7": "t",
+  "$": "s",
+  "@": "a"
+ },
+ "multi_char_confusables": {
+  "rn": "m",
+  "vv": "w",
+  "cl": "d"
+ },
+ "message_signals": {
+  "urgency": {
+   "weight": 12,
+   "label_fr": "Pression du temps",
+   "label_en": "Time pressure",
+   "patterns": [
+    "urgent",
+    "immédiatement",
+    "immediatement",
+    "dans les 24 ?h",
+    "dans les 48 ?h",
+    "dernier avis",
+    "dernière chance",
+    "derniere chance",
+    "sinon votre compte",
+    "sera suspendu",
+    "sera bloqué",
+    "sera bloque",
+    "expire aujourd",
+    "act now",
+    "immediately",
+    "within 24 ?hours",
+    "final notice",
+    "last chance",
+    "account will be (suspended|locked|closed)",
+    "right away"
+   ]
+  },
+  "credentials": {
+   "weight": 25,
+   "label_fr": "Demande de mot de passe ou de code",
+   "label_en": "Asks for a password or code",
+   "patterns": [
+    "mot de passe",
+    "code de (vérification|verification|sécurité|securite|confirmation)",
+    "code (reçu|recu) par sms",
+    "\\bnip\\b",
+    "\\bpin\\b",
+    "password",
+    "verification code",
+    "one[- ]time (code|password)",
+    "\\botp\\b",
+    "2fa code",
+    "envoyez[- ]moi le code",
+    "send me the code",
+    "identifiants",
+    "login details"
+   ]
+  },
+  "payment": {
+   "weight": 22,
+   "label_fr": "Paiement inhabituel demandé",
+   "label_en": "Unusual payment requested",
+   "patterns": [
+    "carte[s]? cadeau",
+    "gift ?card",
+    "itunes card",
+    "google play card",
+    "bitcoin",
+    "\\bcrypto",
+    "\\busdt\\b",
+    "western union",
+    "moneygram",
+    "virement (interac|bancaire) (à|a) ",
+    "e-?transfer to",
+    "frais de (dédouanement|dedouanement|douane)",
+    "customs fee",
+    "delivery fee",
+    "pay(er|ez) (des |les )?frais",
+    "pay (a|the) (small )?fee",
+    "orange money",
+    "mtn momo"
+   ]
+  },
+  "authority": {
+   "weight": 10,
+   "label_fr": "Se fait passer pour une organisation",
+   "label_en": "Claims to be an organisation",
+   "patterns": [
+    "revenu québec",
+    "revenu quebec",
+    "\\barc\\b",
+    "\\bcra\\b",
+    "agence du revenu",
+    "canada revenue",
+    "postes canada",
+    "canada post",
+    "service client",
+    "équipe de sécurité",
+    "equipe de securite",
+    "security team",
+    "support shopify",
+    "shopify support",
+    "votre banque",
+    "your bank",
+    "police",
+    "gendarmerie",
+    "\\bgrc\\b",
+    "\\brcmp\\b",
+    "interac",
+    "desjardins",
+    "paypal",
+    "apple support",
+    "microsoft support"
+   ]
+  },
+  "too_good": {
+   "weight": 12,
+   "label_fr": "Gain trop beau pour être vrai",
+   "label_en": "Too good to be true",
+   "patterns": [
+    "vous avez gagné",
+    "vous avez gagne",
+    "félicitations",
+    "felicitations",
+    "you('ve| have) won",
+    "congratulations",
+    "prize",
+    "lot gagnant",
+    "remboursement en attente",
+    "refund (is )?pending",
+    "investissement garanti",
+    "guaranteed (return|profit)",
+    "doublez votre argent",
+    "double your money",
+    "argent facile"
+   ]
+  },
+  "secrecy": {
+   "weight": 10,
+   "label_fr": "Demande de secret ou de changer de canal",
+   "label_en": "Asks for secrecy or to switch channel",
+   "patterns": [
+    "ne (le )?dites (à|a) personne",
+    "garde[rz]? (ça|ca) pour (toi|vous)",
+    "don'?t tell anyone",
+    "keep this (between us|confidential)",
+    "écrivez[- ]moi sur whatsapp",
+    "ecrivez[- ]moi sur whatsapp",
+    "contact me on (whatsapp|telegram)",
+    "telegram",
+    "ajoute[sz]?[- ]moi sur whatsapp"
+   ]
+  },
+  "account_problem": {
+   "weight": 10,
+   "label_fr": "Prétend un problème sur votre compte ou colis",
+   "label_en": "Claims a problem with your account or parcel",
+   "patterns": [
+    "activité inhabituelle",
+    "activite inhabituelle",
+    "unusual (sign[- ]in )?activity",
+    "colis (est )?(en attente|bloqué|bloque|retenu)",
+    "parcel (is )?(on hold|held)",
+    "package could not be delivered",
+    "adresse incomplète",
+    "adresse incomplete",
+    "paiement (a échoué|a echoue|refusé|refuse)",
+    "payment (failed|declined)",
+    "mettre à jour vos informations",
+    "mettre a jour vos informations",
+    "update your (billing|payment) (details|information)",
+    "boutique (sera )?(suspendue|fermée|fermee)",
+    "store (will be )?(suspended|closed)"
+   ]
+  },
+  "wrong_number": {
+   "weight": 6,
+   "label_fr": "Approche « mauvais numéro » (arnaque sentimentale ou crypto)",
+   "label_en": "« Wrong number » opener (romance or crypto scam)",
+   "patterns": [
+    "désolé,? mauvais numéro",
+    "desole,? mauvais numero",
+    "sorry,? wrong number",
+    "is this (still )?\\w+'s number",
+    "c'est bien le numéro de",
+    "c'est bien le numero de"
+   ]
+  }
+ },
+ "weights": {
+  "punycode": 25,
+  "mixed_script": 30,
+  "confusable_brand": 55,
+  "typosquat": 40,
+  "brand_in_subdomain": 40,
+  "brand_in_path": 15,
+  "ip_host": 30,
+  "userinfo_at": 35,
+  "risky_tld": 12,
+  "shortener": 15,
+  "free_hosting": 15,
+  "no_https": 10,
+  "nonstandard_port": 12,
+  "many_subdomains": 10,
+  "long_url": 6,
+  "lure_words": 8,
+  "encoded_chars": 8,
+  "embedded_url": 15,
+  "data_or_js_scheme": 50,
+  "double_extension": 30,
+  "many_hyphens": 8,
+  "brand_in_domain": 35,
+  "brand_other_tld": 20
+ },
+ "thresholds": {
+  "caution": 25,
+  "danger": 50
+ },
+ "common_word_brands": [
+  "canada",
+  "orange",
+  "wave",
+  "live",
+  "office",
+  "meta",
+  "outlook"
+ ],
+ "bonus_combo": 20
+}
