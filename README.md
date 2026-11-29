@@ -10,6 +10,8 @@
 > 🧙‍♂️ *« Apprenti codeur, comme apprenti sorcier. »* 😂<br>
 > <sub>— Prosper · © 2026 Prosper, tous droits réservés (les rires aussi)</sub>
 
+🔗 **[Tous mes liens](https://pros98.github.io/Pros98/liens/)**
+
 </div>
 
 ---
