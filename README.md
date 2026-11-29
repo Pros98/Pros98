@@ -7,6 +7,9 @@
 **Entrepreneur · Concepteur d'applications · Créateur de contenus éducatifs**
 *Think beyond. Create differently. Build your legacy.*
 
+> 🧙‍♂️ *« Apprenti codeur, comme apprenti sorcier. »* 😂<br>
+> <sub>— Prosper · © 2026 Prosper, tous droits réservés (les rires aussi)</sub>
+
 </div>
 
 ---
