@@ -9,6 +9,6 @@ Zuno, petit extraterrestre curieux venu d'Ayanaa, atterrit dans la savane et dé
 - Politique de sécurité du contenu (CSP) stricte : la page ne peut contacter aucun serveur hormis les polices Google
 - Voix provisoires (synthèse vocale de l'appareil) ; voix finales à enregistrer par des comédiens
 
-**Essai :** ouvrez `index.html` dans un navigateur, ou la version en ligne (GitHub Pages).
+**Essai en ligne :** https://pros98.github.io/Pros98/zuno/
 
 © 2026 P.A Nation — **Tous droits réservés.** Personnages, histoire, textes et graphismes protégés ; toute réutilisation est interdite sans autorisation écrite.

@@ -21,7 +21,7 @@ Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre
 
 | Projet | Description | Essai |
 |---|---|---|
-| **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | [`zuno/`](zuno/) |
+| **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
 | **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
 | **Plateforme multiservices Afrique** | Immobilier, automobile, eau et énergie, formation et emploi, agriculture et logistique — Côte d'Ivoire d'abord. | *En conception* |
 
