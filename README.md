@@ -21,6 +21,7 @@ Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre
 
 | Projet | Description | Essai |
 |---|---|---|
+| **Alien Command** | Mon centre de commandement personnel noir et or : priorités, validations de missions, orbite des projets, registre sans mots de passe. Conçu et dirigé par moi, codé avec un assistant IA (Claude). Vitrine publique avec données fictives. | ▶ [**Voir la vitrine**](https://pros98.github.io/Pros98/alien-command/) |
 | **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
 | **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
 | **Plateforme multiservices Afrique** | Immobilier, automobile, eau et énergie, formation et emploi, agriculture et logistique — Côte d'Ivoire d'abord. | *En conception* |
@@ -42,4 +43,4 @@ Chaque dépôt applique : aucune donnée personnelle collectée, dépendances mi
 
 ---
 
-<sub>© 2026 P.A Nation. Contenus créatifs (dont Zuno et ses personnages) : tous droits réservés — voir [LICENSE](LICENSE). Outil Python : licence MIT.</sub>
+<sub>© 2026 P.A Nation. Contenus créatifs (dont Zuno, ses personnages et Alien Command) : tous droits réservés — voir [LICENSE](LICENSE). Outil Python : licence MIT.</sub>

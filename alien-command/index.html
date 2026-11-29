@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="© 2026 P.A Nation — Tous droits réservés">
+<meta name="description" content="Alien Command — centre de commandement personnel noir et or conçu par P.A (P.A Nation). Version vitrine avec données fictives.">
+<title>ALIEN COMMAND — Vitrine | P.A Nation</title>
+<style>
+:root{--bg:#07070a;--panel:#121218;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#9a927f;--ok:#7fc99a;--warn:#e0a84a;--bad:#e06a5a;--r:14px;
+--f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font-family:var(--f);font-size:15px;line-height:1.55;
+background:radial-gradient(1200px 700px at 80% -10%,rgba(212,175,55,.09),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(212,175,55,.05),transparent 60%),var(--bg)}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(7,7,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{color:var(--gold);letter-spacing:.2em;font-size:13px}
+.brand small{display:block;color:var(--mut);font-size:10px;letter-spacing:.14em}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:13px}
+header nav a{color:var(--mut);text-decoration:none}header nav a:hover{color:var(--gold2)}
+@media(max-width:720px){header nav{display:none}}
+.demo-badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:20px;padding:2px 10px;font-size:11px;letter-spacing:.08em}
+.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+h1{font-size:44px;letter-spacing:.14em;color:var(--gold);margin:14px 0 6px;font-weight:600;line-height:1.1}
+.tag{color:var(--gold2);letter-spacing:.24em;font-size:12px}
+.lead{color:var(--mut);font-size:17px;max-width:540px}
+h2{font-size:15px;letter-spacing:.14em;color:var(--gold2);margin:0 0 6px;font-weight:600;text-transform:uppercase}
+section{padding:46px 0;border-top:1px solid #15140f}
+.sub{color:var(--mut);margin:0 0 22px;max-width:720px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#14141b,#0d0d12);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--txt)}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.ico{font-size:20px;color:var(--gold);margin-bottom:8px}
+.kpi .v{font-size:28px;color:var(--gold);font-weight:600}.kpi .l{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+canvas{width:100%;display:block;border-radius:var(--r);border:1px solid var(--line);background:#050507}
+.mission{display:flex;flex-direction:column;gap:8px}
+.mission .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pill{font-size:11px;border-radius:20px;padding:2px 9px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.bad{border-color:var(--bad);color:var(--bad)}.pill.warn{border-color:var(--warn);color:var(--warn)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+button{font-family:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:7px 11px;font-size:13px}
+button:hover{border-color:var(--gold)}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:600}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut);max-height:150px;overflow:auto;margin:0;padding:12px;background:#0a0a0e;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);color:var(--gold);font-weight:600;font-size:18px;border:1px solid var(--line);border-radius:12px;height:44px;display:grid;place-items:center}
+.step h3{margin:2px 0 4px;font-size:15px}.step p{margin:0;color:var(--mut)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}.stack span{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--gold2)}
+.note{border-left:2px solid var(--warn);padding:10px 14px;background:rgba(224,168,74,.06);color:var(--mut);border-radius:0 10px 10px 0;font-size:14px}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77a"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient>
+<symbol id="emb" viewBox="0 0 64 64"><path d="M32 4 56 14v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="none" stroke="url(#gg)" stroke-width="2.5"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="url(#gg)">P.A</text></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg width="34" height="34" aria-hidden="true"><use href="#emb"/></svg><span><b>ALIEN COMMAND</b><small>P.A NATION</small></span></a>
+  <nav aria-label="Sections"><a href="#modules">Modules</a><a href="#demo">Démo</a><a href="#orbite">Orbite</a><a href="#conception">Conception</a><a href="#securite">Sécurité</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <span class="demo-badge">VERSION VITRINE · DONNÉES FICTIVES</span>
+    <h1>ALIEN<br>COMMAND</h1>
+    <div class="tag">THINK BEYOND · CREATE DIFFERENTLY · BUILD YOUR LEGACY</div>
+    <p class="lead">Mon centre de commandement personnel : une seule page noire et or qui réunit mes priorités, mes validations, mes projets et mes preuves de travail, directement sur mon ordinateur.</p>
+    <p class="lead" style="font-size:14px">Ici, vous voyez le design et le fonctionnement. Les vrais projets, chiffres et documents restent privés, sur ma machine.</p>
+  </div>
+  <canvas id="heroCv" height="320" aria-label="Animation décorative : emblème P.A en orbite"></canvas>
+</div>
+
+<section id="modules">
+  <h2>Modules</h2>
+  <p class="sub">Huit vues, toutes accessibles au clavier (touches 1 à 8 dans la version privée).</p>
+  <div class="grid g4">
+    <div class="card"><div class="ico">◆</div><h3>Command</h3><p>Trois priorités maximum, indicateurs clés, briefing du jour et coffre d'idées.</p></div>
+    <div class="card"><div class="ico">✓</div><h3>Alien Control</h3><p>Cartes de mission à approuver, refuser, modifier ou reporter, avec coût total et risques.</p></div>
+    <div class="card"><div class="ico">◎</div><h3>Orbite 3D</h3><p>Les projets en orbite autour de l'emblème : taille selon la priorité, couleur selon le statut.</p></div>
+    <div class="card"><div class="ico">♪</div><h3>Partition d'Or</h3><p>Chaque tâche est une note : on voit d'un coup d'œil ce qui est joué, en attente ou bloqué.</p></div>
+    <div class="card"><div class="ico">⬢</div><h3>Vision</h3><p>Carte des secteurs d'un projet de plateforme, avec avancement par secteur.</p></div>
+    <div class="card"><div class="ico">▲</div><h3>Patrimoine</h3><p>Bilan saisi à la main, paliers et écart à l'objectif. Aucun chiffre inventé.</p></div>
+    <div class="card"><div class="ico">▦</div><h3>Registre</h3><p>Applications et comptes : à quoi ils servent, et où se trouve le mot de passe. Jamais le mot de passe lui-même.</p></div>
+    <div class="card"><div class="ico">⌕</div><h3>Index général</h3><p>Recherche instantanée dans la bibliothèque de dossiers, avec liens directs.</p></div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Démo — Alien Control</h2>
+  <p class="sub">Essayez : chaque décision est inscrite au journal. Tout reste dans votre navigateur et disparaît en rechargeant la page. Rien n'est envoyé nulle part.</p>
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card kpi"><div class="v" id="kA">0</div><div class="l">Approuvées</div></div>
+    <div class="card kpi"><div class="v" id="kW">0</div><div class="l">En attente</div></div>
+    <div class="card kpi"><div class="v" id="kR">0</div><div class="l">Refusées / reportées</div></div>
+    <div class="card kpi"><div class="v" id="kC">0 $</div><div class="l">Budget approuvé (fictif)</div></div>
+  </div>
+  <div class="grid g3" id="missions"></div>
+  <h2 style="margin-top:22px">Journal</h2>
+  <pre class="log" id="log" aria-live="polite">Aucune décision pour l'instant.</pre>
+</section>
+
+<section id="orbite">
+  <h2>Orbite</h2>
+  <p class="sub">Version simplifiée de la vue 3D. Les noms sont des exemples génériques.</p>
+  <canvas id="orbCv" height="380" aria-label="Animation : six domaines d'exemple en orbite"></canvas>
+</section>
+
+<section id="conception">
+  <h2>Comment je l'ai conçu</h2>
+  <p class="sub">J'ai pensé, dessiné et dirigé ce projet. Le code a été écrit avec un assistant IA (Claude d'Anthropic), étape par étape, sous ma direction et avec mes validations.</p>
+  <div class="steps">
+    <div class="step"><div><h3>Une charte avant le code</h3><p>J'ai d'abord écrit ma propre charte de travail : priorités, niveaux d'autorisation, règle « zéro erreur », aucune dépense sans mon accord. Le logiciel applique ces règles.</p></div></div>
+    <div class="step"><div><h3>Une identité visuelle</h3><p>Noir et or, emblème P.A, ambiance futuriste mais lisible. Les animations sont un bonus : l'interface reste utilisable sans elles.</p></div></div>
+    <div class="step"><div><h3>Inventaire en lecture seule</h3><p>Avant de toucher à quoi que ce soit, l'assistant a seulement lu et listé mes dossiers. Aucun fichier déplacé ou supprimé sans validation et sauvegarde.</p></div></div>
+    <div class="step"><div><h3>Une seule page, sans serveur</h3><p>Tout tient dans un fichier HTML, avec du CSS et du JavaScript sans bibliothèque externe. Il s'ouvre hors ligne et les données restent sur le Mac.</p></div></div>
+    <div class="step"><div><h3>Tester avant de livrer</h3><p>Chaque version est ouverte dans un navigateur automatisé et vérifiée (affichage, boutons, erreurs) avant d'arriver sur mon ordinateur. Chaque changement est inscrit au journal du centre.</p></div></div>
+    <div class="step"><div><h3>Une vitrine séparée</h3><p>Cette page publique a été écrite à part, avec des données fictives, pour montrer le travail sans exposer mes projets.</p></div></div>
+  </div>
+  <h2 style="margin-top:28px">Technologies</h2>
+  <div class="stack"><span>HTML5</span><span>CSS (grilles, dégradés)</span><span>JavaScript sans dépendance</span><span>Canvas 2D</span><span>localStorage</span><span>Tests automatisés de navigateur</span><span>GitHub Pages</span><span>Claude (assistant IA)</span></div>
+</section>
+
+<section id="securite">
+  <h2>Sécurité par conception</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Local d'abord</h3><p>Aucun serveur, aucun compte, aucune donnée envoyée sur Internet par la version privée.</p></div>
+    <div class="card"><h3>Pas de secrets</h3><p>Un filtre refuse l'enregistrement de tout ce qui ressemble à un mot de passe ou une clé. Le registre indique seulement où se trouve un mot de passe.</p></div>
+    <div class="card"><h3>Le propriétaire décide</h3><p>Une carte approuvée dans l'interface n'engage aucun paiement. Le silence n'est jamais un accord.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">Cette page applique une politique de sécurité stricte : elle ne charge aucun script externe et ne peut contacter aucun serveur.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 P.A Nation — Tous droits réservés. Le design, le concept et le code d'Alien Command ne sont pas sous licence libre.<br>
+  Version vitrine : toutes les missions, montants et noms affichés sont fictifs. · <a href="https://github.com/Pros98">Profil GitHub</a> · <a href="../zuno/">Zuno — Épisode 1</a>
+</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=[
+ {id:"D-01",p:"Boutique en ligne (exemple)",t:"Refaire les photos de 12 produits",cost:180,risk:"Faible",reco:"Approuver"},
+ {id:"D-02",p:"Sécurité",t:"Vérifier la sauvegarde complète de l'ordinateur",cost:0,risk:"Élevé si rien n'est vérifié",reco:"Approuver"},
+ {id:"D-03",p:"Marketing (exemple)",t:"Tester une publicité de 7 jours",cost:70,risk:"Budget perdu si mal ciblé",reco:"Modifier"},
+ {id:"D-04",p:"Création (exemple)",t:"Commander une pochette d'album",cost:250,risk:"Délais du prestataire",reco:"Rechercher une meilleure offre"},
+ {id:"D-05",p:"Organisation",t:"Classer 40 fichiers dans la bibliothèque",cost:0,risk:"Liens récents cassés",reco:"Approuver après sauvegarde"},
+ {id:"D-06",p:"Logiciels (exemple)",t:"Abonnement à un outil de montage",cost:15,risk:"Dépense récurrente",reco:"Reporter"}
+];
+const st={};M.forEach(m=>st[m.id]="En attente");
+const log=[];
+function render(){
+ $("#missions").innerHTML=M.map(m=>{const s=st[m.id];const c=s==="Approuvée"?"ok":s==="Refusée"?"bad":s==="Reportée"?"warn":"";
+ return `<div class="card mission"><div class="row"><span class="pill">${esc(m.id)} · ${esc(m.p)}</span><span class="pill ${c}">${esc(s)}</span></div>
+ <h3>${esc(m.t)}</h3><p>Coût total : <b style="color:var(--gold2)">${m.cost?m.cost+" $ (fictif)":"0 $"}</b><br>Risque : ${esc(m.risk)}<br>Recommandation : ${esc(m.reco)}</p>
+ <div class="btns"><button class="gold" data-a="Approuvée" data-id="${m.id}">Approuver</button><button data-a="Refusée" data-id="${m.id}">Refuser</button><button data-a="Reportée" data-id="${m.id}">Reporter</button>${s!=="En attente"?`<button data-a="En attente" data-id="${m.id}">Annuler</button>`:""}</div></div>`}).join("");
+ const v=Object.values(st);
+ $("#kA").textContent=v.filter(x=>x==="Approuvée").length;
+ $("#kW").textContent=v.filter(x=>x==="En attente").length;
+ $("#kR").textContent=v.filter(x=>x==="Refusée"||x==="Reportée").length;
+ $("#kC").textContent=M.filter(m=>st[m.id]==="Approuvée").reduce((a,m)=>a+m.cost,0)+" $";
+ $("#log").textContent=log.length?log.join("\n"):"Aucune décision pour l'instant.";
+}
+$("#missions").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+ if(st[id]===a)return;st[id]=a;const t=new Date().toLocaleTimeString("fr-CA",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ log.unshift(`${t}  ${id}  → ${a}`);render()});
+render();
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setup(cv){const d=Math.min(devicePixelRatio||1,2);const w=cv.clientWidth,h=+cv.getAttribute("height");cv.width=w*d;cv.height=h*d;cv.style.height=h+"px";const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);return{x,w,h}}
+const stars=Array.from({length:120},()=>[Math.random(),Math.random(),Math.random()*1.2+.2]);
+function bg(c){c.x.fillStyle="#050507";c.x.fillRect(0,0,c.w,c.h);c.x.fillStyle="rgba(236,230,214,.5)";stars.forEach(s=>{c.x.fillRect(s[0]*c.w,s[1]*c.h,s[2],s[2])})}
+function emblem(c,cx,cy,r,t){const x=c.x;const g=x.createRadialGradient(cx,cy,0,cx,cy,r*2.4);g.addColorStop(0,"rgba(212,175,55,.35)");g.addColorStop(1,"rgba(212,175,55,0)");x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*2.4,0,7);x.fill();
+ x.strokeStyle="#d4af37";x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.fillStyle="#f3d77a";x.font=`700 ${r*.7}px Georgia,serif`;x.textAlign="center";x.textBaseline="middle";x.fillText("P.A",cx,cy+1)}
+const ORB=[["Direction","#d4af37",1],["Commerce","#7fc99a",.8],["Création","#c38be0",.75],["Recherche","#6fa8dc",.7],["Sécurité","#e0a84a",.9],["Finances","#e06a5a",.65]];
+let h0,o0;
+function draw(ts){const t=reduce?0:ts/1000;
+ const h=h0;bg(h);const cx=h.w/2,cy=h.h/2;
+ for(let i=0;i<3;i++){h.x.strokeStyle=`rgba(212,175,55,${.25-i*.06})`;h.x.beginPath();h.x.ellipse(cx,cy,60+i*42,(60+i*42)*.38,-.3,0,7);h.x.stroke();
+  const a=t*(.6-i*.15)+i*2;h.x.fillStyle="#f3d77a";h.x.beginPath();h.x.arc(cx+Math.cos(a)*(60+i*42)*Math.cos(-.3)-Math.sin(a)*(60+i*42)*.38*Math.sin(-.3),cy+Math.cos(a)*(60+i*42)*Math.sin(-.3)+Math.sin(a)*(60+i*42)*.38*Math.cos(-.3),3.5-i*.6,0,7);h.x.fill()}
+ emblem(h,cx,cy,34,t);
+ const o=o0;bg(o);const ox=o.w/2,oy=o.h/2,R=Math.min(o.w*.42,260);
+ const pts=ORB.map((p,i)=>{const a=t*.25+i*Math.PI*2/ORB.length;const z=Math.sin(a);return{p,x:ox+Math.cos(a)*R,y:oy+z*R*.32,z}}).sort((a,b)=>a.z-b.z);
+ o.x.strokeStyle="rgba(212,175,55,.25)";o.x.beginPath();o.x.ellipse(ox,oy,R,R*.32,0,0,7);o.x.stroke();
+ pts.filter(q=>q.z<0).forEach(q=>planet(o,q));emblem(o,ox,oy,40,t);pts.filter(q=>q.z>=0).forEach(q=>planet(o,q));
+ if(!reduce)requestAnimationFrame(draw)}
+function planet(o,q){const s=(10+q.p[2]*10)*(.75+.25*(q.z+1));o.x.globalAlpha=.55+.45*(q.z+1)/2;o.x.fillStyle=q.p[1];o.x.beginPath();o.x.arc(q.x,q.y,s,0,7);o.x.fill();
+ o.x.fillStyle="#ece6d6";o.x.font="12px -apple-system,Helvetica,Arial";o.x.textAlign="center";o.x.fillText(q.p[0],q.x,q.y+s+14);o.x.globalAlpha=1}
+function init(){h0=setup($("#heroCv"));o0=setup($("#orbCv"));draw(0)}
+addEventListener("resize",()=>{h0=setup($("#heroCv"));o0=setup($("#orbCv"));if(reduce)draw(0)});
+init();
+</script>
+</body>
+</html>
