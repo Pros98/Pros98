@@ -13,7 +13,7 @@
 
 ## À propos
 
-Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise (MBA)**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
+Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçois et pilote des projets numériques entre le Canada et l'Afrique : une plateforme multiservices pour la Côte d'Ivoire, une série animée éducative pour enfants et des outils pratiques orientés sécurité. Mon profil associe **gestion d'entreprise**, **marketing de l'innovation** et **droit des contrats**, ce qui me permet de construire des produits utiles, solides et conformes.
 
 - 🌍 Projets Canada ↔ Afrique de l'Ouest
 - 🔐 Approche *security by design* : confidentialité, données minimales, code vérifié
@@ -27,6 +27,7 @@ Les prochaines étapes sont suivies publiquement dans les [Issues](https://githu
 
 | Projet | Description | Essai |
 |---|---|---|
+| **P.A Shop** | Ma librairie en ligne : livres pour toutes les générations (spiritualité, développement personnel, réussite, éducation). Boutique Shopify. | 🛒 [**Visiter la boutique**](https://p-ashop-store.myshopify.com) |
 | **Zuno — La pluie de graines** | Mini-jeu coloré tiré de Zuno : attraper les graines de la bonne couleur pour rallumer l'arbre. Bilingue FR/EN, formes pour chaque couleur, sans pub ni collecte. | ▶ [**Jouer**](https://pros98.github.io/Pros98/zuno-jeu/) |
 | **Alien Command** | Mon centre de commandement personnel noir et or : priorités, validations de missions, orbite des projets, registre sans mots de passe. Conçu et dirigé par moi, codé avec un assistant IA (Claude). Vitrine publique avec données fictives. | ▶ [**Voir la vitrine**](https://pros98.github.io/Pros98/alien-command/) |
 | **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
@@ -37,7 +38,6 @@ Les prochaines étapes sont suivies publiquement dans les [Issues](https://githu
 
 ## Formation et certificats
 
-- **MBA** — Master en administration des affaires
 - **Licence professionnelle en Marketing Management** — GPE EDHEC Abidjan, 2020, *mention Bien*
 - **Marketing des produits innovants** — University of Maryland via edX, 2024
 - **Droit des contrats** — HarvardX via edX, 2025
