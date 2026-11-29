@@ -7,10 +7,10 @@
 **Entrepreneur · Concepteur d'applications · Créateur de contenus éducatifs**
 *Think beyond. Create differently. Build your legacy.*
 
-> 🧙‍♂️ *« Apprenti codeur, comme apprenti sorcier. »* 😂<br>
-> <sub>— Prosper · © 2026 Prosper, tous droits réservés (les rires aussi)</sub>
+> *« Apprenti codeur, comme apprenti sorcier. »*<br>
+> <sub>— Prosper, avec un clin d’œil · © 2026 Prosper, tous droits réservés</sub>
 
-🔗 **[Tous mes liens](https://pros98.github.io/Pros98/liens/)**
+🔗 **[Tous mes liens · All my links](https://pros98.github.io/Pros98/hub/)** — FR · EN · ES · 中文 · 日本語
 
 </div>
 

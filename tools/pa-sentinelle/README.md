@@ -5,7 +5,7 @@ On colle un SMS, un courriel, un message WhatsApp ou un lien. Sentinelle donne u
 
 ▶ **[Essayer en ligne](https://pros98.github.io/Pros98/sentinelle/)** : l'analyse se fait dans le navigateur, rien n'est envoyé.
 
-> 🧙‍♂️ *« Apprenti codeur, comme apprenti sorcier. »* 😂 — Prosper
+> *« Apprenti codeur, comme apprenti sorcier. »* — Prosper, avec un clin d’œil
 
 ## Pourquoi
 

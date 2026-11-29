@@ -62,7 +62,7 @@ const COLORS=[
  {id:"jaune",fr:"JAUNES",en:"YELLOW",nfr:"jaune",nen:"yellow",c:"#facc15",shape:"star"},
  {id:"violet",fr:"VIOLETTES",en:"PURPLE",nfr:"violette",nen:"purple",c:"#a855f7",shape:"moon"},
  {id:"orange",fr:"ORANGE",en:"ORANGE",nfr:"orange",nen:"orange",c:"#fb923c",shape:"circle"}];
-let L="fr";
+let L=(function(){try{var q=new URLSearchParams(location.search).get("lang")||"";q=q.toLowerCase().slice(0,2);if(q==="fr")return "fr";if(q)return "en";return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){return "fr"}})();
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);
  document.getElementById("lang").textContent=L==="fr"?"EN":"FR";
  document.getElementById("legend").innerHTML=COLORS.map(k=>`<span style="background:${k.c};${k.id==="jaune"?"color:#5a4500":""}">${L==="fr"?k.nfr:k.nen}</span>`).join("")}

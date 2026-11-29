@@ -85,7 +85,7 @@ footer{color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
 
 <footer>
  P.A Sentinelle v<span id="ver"></span> · Moteur Python + JavaScript, mêmes règles, mêmes tests · Code sous licence MIT ·
- © 2026 Prosper — P.A Nation. « Apprenti codeur, comme apprenti sorcier. » 😂<br>
+ © 2026 Prosper — P.A Nation. « Apprenti codeur, comme apprenti sorcier. » — avec un clin d’œil<br>
  <span data-t="disc">Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque ni le Centre antifraude du Canada.</span>
 </footer>
 </div>
@@ -455,7 +455,7 @@ function lang(l){L=l;document.documentElement.lang=l;$("#bFr").classList.toggle(
 $("#go").onclick=run;$("#clr").onclick=()=>{$("#inp").value="";last=null;render();$("#inp").focus()};
 $("#inp").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run()});
 document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#inp").value=EX[+b.dataset.ex];run()});
-$("#bFr").onclick=()=>lang("fr");$("#bEn").onclick=()=>lang("en");
+$("#bFr").onclick=()=>lang("fr");$("#bEn").onclick=()=>lang("en");{const _l=(function(){try{var q=new URLSearchParams(location.search).get("lang")||"";q=q.toLowerCase().slice(0,2);if(q==="fr")return "fr";if(q)return "en";return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){return "fr"}})();if(_l!=="fr")lang(_l)}
 $("#ver").textContent=Sentinelle.version;
 })();
 </script>
