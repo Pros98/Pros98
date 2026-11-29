@@ -27,6 +27,7 @@ Les prochaines étapes sont suivies publiquement dans les [Issues](https://githu
 
 | Projet | Description | Essai |
 |---|---|---|
+| **Zuno — La pluie de graines** | Mini-jeu coloré tiré de Zuno : attraper les graines de la bonne couleur pour rallumer l'arbre. Bilingue FR/EN, formes pour chaque couleur, sans pub ni collecte. | ▶ [**Jouer**](https://pros98.github.io/Pros98/zuno-jeu/) |
 | **Alien Command** | Mon centre de commandement personnel noir et or : priorités, validations de missions, orbite des projets, registre sans mots de passe. Conçu et dirigé par moi, codé avec un assistant IA (Claude). Vitrine publique avec données fictives. | ▶ [**Voir la vitrine**](https://pros98.github.io/Pros98/alien-command/) |
 | **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
 | **Fiche véhicule** | Achat, estimation, frais, export et bénéfice d'un véhicule : marge, rendement, prix minimum, prix pour la marge visée, alertes (historique, prêt, rappels). Imprimable et exportable. | ▶ [**Ouvrir**](https://pros98.github.io/Pros98/auto/) |
