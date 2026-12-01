@@ -24,7 +24,7 @@ const T = {
     lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
     opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'Le Grand Maître'],
     story: ["Le petit malin d'Amanvi : il joue vite, parfois trop vite.", "La reine des graines de Goumère : elle compte tout, tout le temps.", "Le plus fort de Sorobango : il ne laisse rien au hasard.", "La Tantie du marché de Tabagne : elle négocie chaque graine.", "Le sage de Sandégué : patient comme le baobab.", "La stratège d'Assuéfry : elle prépare ses prises trois coups à l'avance.", "Le poète de Transua : calme, précis, élégant.", "Le champion des fêtes de Kouassi-Datékro.", "La gardienne des récoltes de Koun-Fao : elle ne perd jamais une graine.", "Le grand penseur de Tanda : il voit loin.", "Le maître de Bondoukou : très peu l'ont battu.", "La légende du Gontougo. Bonne chance !"],
-    challenge: 'Défi', legend: 'Personnages imaginaires : les plus forts joueurs de chaque village.',
+    greet: 'Bonjour, viens jouer avec moi !', challenge: 'Défi', legend: 'Personnages imaginaires : les plus forts joueurs de chaque village.',
     friend: 'Ton ami', onlineT: 'En ligne avec un ami', create: 'Créer une partie', join: 'Rejoindre', codeL: 'Code à 6 chiffres', yourCode: 'Ton code de partie', waiting: "En attente de ton ami… Donne-lui ce code.", share: 'Partager le lien', copied: 'Lien copié', connecting: 'Connexion…', connected: 'Ami connecté ! La partie commence.', lost: "Ton ami s'est déconnecté.", badCode: 'Code introuvable ou partie déjà pleine.', netErr: 'Connexion impossible pour le moment. Vérifie Internet et réessaie.', friendTurn: 'Au tour de ton ami', youWin: 'Tu gagnes ! 🎉', friendWins: 'Ton ami gagne', cancel: 'Annuler', onlineNote: 'Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.',
     welcome: 'Bienvenue à', hint: 'Conseil', hintT: "Conseil de l'ancien", tapAgain: 'Touche encore pour jouer', lands: 'Dernière graine', willCap: 'Prise : +',
     opts: 'Réglages', preview: 'Aperçu du coup', on: 'Oui', off: 'Non', amb: 'Ambiance', auto: 'Auto', day: 'Jour', night: 'Nuit', freePlace: 'Bondoukou',
@@ -49,7 +49,7 @@ const T = {
     lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
     opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'The Grand Master'],
     story: ["The little trickster of Amanvi: he plays fast, sometimes too fast.", "The seed queen of Goumère: she counts everything, all the time.", "The strongest player in Sorobango: he leaves nothing to chance.", "The market Tantie of Tabagne: she bargains for every seed.", "The sage of Sandégué: patient as the baobab.", "The strategist of Assuéfry: she plans her captures three moves ahead.", "The poet of Transua: calm, precise, elegant.", "The festival champion of Kouassi-Datékro.", "The harvest keeper of Koun-Fao: she never loses a seed.", "The great thinker of Tanda: he sees far ahead.", "The master of Bondoukou: very few have beaten him.", "The legend of Gontougo. Good luck!"],
-    challenge: 'Challenge', legend: 'Imaginary characters: the strongest players of each village.',
+    greet: 'Hello, come and play with me!', challenge: 'Challenge', legend: 'Imaginary characters: the strongest players of each village.',
     friend: 'Your friend', onlineT: 'Online with a friend', create: 'Create a game', join: 'Join', codeL: '6-digit code', yourCode: 'Your game code', waiting: 'Waiting for your friend… Give them this code.', share: 'Share link', copied: 'Link copied', connecting: 'Connecting…', connected: 'Friend connected! The game starts.', lost: 'Your friend disconnected.', badCode: 'Code not found or game already full.', netErr: 'Unable to connect right now. Check your internet and try again.', friendTurn: "Your friend's turn", youWin: 'You win! 🎉', friendWins: 'Your friend wins', cancel: 'Cancel', onlineNote: 'Direct connection between your two devices. No personal data, no account.',
     welcome: 'Welcome to', hint: 'Hint', hintT: "Elder's advice", tapAgain: 'Tap again to play', lands: 'Last seed', willCap: 'Capture: +',
     opts: 'Settings', preview: 'Move preview', on: 'On', off: 'Off', amb: 'Mood', auto: 'Auto', day: 'Day', night: 'Night', freePlace: 'Bondoukou',
@@ -62,6 +62,8 @@ const T = {
       'First to 25 seeds wins. If nobody can feed the other, each keeps the seeds on their side.']
   }
 };
+/* Accueil en koulango : à remplir avec la phrase exacte fournie par le créateur (aucune traduction inventée). */
+const GREET_KOULANGO = '';
 const DEPTH = [0, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8];
 const LAST = DEPTH.length - 1;
 let L = (() => {
@@ -781,6 +783,7 @@ try { const j = (new URLSearchParams(location.search).get('join') || '').replace
 function buildLevels() {
   const box = $('levels'), x = t(); box.innerHTML = '';
   $('legend').textContent = x.legend;
+  $('greetK').textContent = GREET_KOULANGO; $('greetK').hidden = !GREET_KOULANGO; $('greetT').textContent = x.greet;
   x.lv.forEach((name, k) => {
     const b = document.createElement('button'); b.type = 'button';
     const open = k <= progress; b.disabled = !open; b.classList.toggle('done', k < progress);
