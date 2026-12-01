@@ -9,7 +9,7 @@ On colle un SMS, un courriel, un message WhatsApp ou un lien. Sentinelle donne u
 
 ## Nouveautés v2 (décembre 2026)
 
-- **4 moteurs locaux** : message ou lien, **numéro de téléphone** (indicatifs, numéros surtaxés 900, sans frais, plan ivoirien à 10 chiffres), **entreprise ou fournisseur** (courriel gratuit, domaine qui ne correspond pas, sosies, changement de coordonnées bancaires) et **« J'ai un problème »** (plans d'action : lien cliqué, mot de passe donné, argent envoyé, fournisseur qui change de banque, compte piraté, chantage).
+- **5 moteurs locaux** : message ou lien, **en-têtes de courriel** (SPF, DKIM, DMARC, nom affiché qui imite une marque, réponse détournée), **numéro de téléphone** (indicatifs, numéros surtaxés 900, sans frais, plan ivoirien à 10 chiffres), **entreprise ou fournisseur** (courriel gratuit, domaine qui ne correspond pas, sosies, changement de coordonnées bancaires) et **« J'ai un problème »** (plans d'action : lien cliqué, mot de passe donné, argent envoyé, fournisseur qui change de banque, compte piraté, chantage).
 - **Contre-vérification multi-moteurs** en un clic : Google Safe Browsing, VirusTotal, URLVoid, ScamAdviser, WHOIS (ICANN), Google, Bing, DuckDuckGo, Google Maps, Registre des entreprises du Québec, Corporations Canada. Rien n'est envoyé tant que l'utilisateur ne clique pas.
 - Nouveau signal partagé Python + JavaScript : **changement de coordonnées bancaires** (fraude au fournisseur), et détection élargie des demandes de confidentialité.
 - Rapport copiable et imprimable (PDF), avis de l'utilisateur gardé sur l'appareil, guide d'utilisation, cas d'usage particuliers et entreprises, exemple complet, modèle d'entreprise envisagé, présentation du créateur.

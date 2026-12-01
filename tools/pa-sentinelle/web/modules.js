@@ -84,6 +84,36 @@ var SentinelleX = (function () {
     return { name: inp.name || "", site: site, email: mail, emailFree: FREE.indexOf(mail) >= 0, findings: f, urls: urlReps, score: cap(score), level: LEVEL(score) };
   }
 
+
+  /* ---------- Moteur « en-têtes de courriel » (usurpation, SPF/DKIM/DMARC) ---------- */
+  var BRANDS = { "desjardins": ["desjardins.com"], "paypal": ["paypal.com", "paypal.ca"], "shopify": ["shopify.com"], "apple": ["apple.com", "icloud.com"], "microsoft": ["microsoft.com", "outlook.com", "office.com"], "amazon": ["amazon.ca", "amazon.com", "amazon.fr"], "netflix": ["netflix.com"], "banque nationale": ["bnc.ca"], "rbc": ["rbc.com"], "td": ["td.com"], "bmo": ["bmo.com"], "scotia": ["scotiabank.com"], "interac": ["interac.ca"], "postes canada": ["postescanada.ca", "canadapost.ca"], "canada post": ["canadapost.ca", "postescanada.ca"], "revenu québec": ["revenuquebec.ca"], "orange": ["orange.ci", "orange.com", "orange.fr"], "mtn": ["mtn.ci", "mtn.com"], "wave": ["wave.com"] };
+  function unfold(raw) { return String(raw || "").slice(0, 20000).replace(/\r/g, "").replace(/\n[ \t]+/g, " "); }
+  function hdr(t, name) { var m = t.match(new RegExp("^" + name + ":\\s*(.*)$", "im")); return m ? m[1].trim() : ""; }
+  function addrOf(v) { var m = v.match(/<([^>]+)>/); var a = (m ? m[1] : v).trim().replace(/^mailto:/i, ""); return /@/.test(a) ? a.toLowerCase() : ""; }
+  function nameOf(v) { var m = v.match(/^\s*"?([^"<]*)"?\s*</); return m ? m[1].trim() : ""; }
+  function regDom(d) { try { return (typeof Sentinelle !== "undefined" && d) ? (Sentinelle.analyzeUrl(d).registered_domain || d) : d; } catch (e) { return d; } }
+  function analyzeHeaders(raw) {
+    var t = unfold(raw), f = [], score = 0, add = function (w, fr, en, det) { score += w; f.push({ weight: w, fr: fr, en: en, detail: det || "" }); };
+    var fromV = hdr(t, "From"), from = addrOf(fromV); if (!from) return null;
+    var disp = nameOf(fromV), fromDom = from.split("@")[1], fromReg = regDom(fromDom);
+    var rt = addrOf(hdr(t, "Reply-To")), rp = addrOf(hdr(t, "Return-Path")), auth = (t.match(/^(Authentication-Results|ARC-Authentication-Results):.*$/gim) || []).join(" ").toLowerCase(), rspf = hdr(t, "Received-SPF").toLowerCase();
+    var spf = (auth.match(/spf=(\w+)/) || [])[1] || (rspf.match(/^(\w+)/) || [])[1] || "", dkim = (auth.match(/dkim=(\w+)/) || [])[1] || "", dmarc = (auth.match(/dmarc=(\w+)/) || [])[1] || "";
+    if (spf === "fail") add(25, "SPF échoue : le serveur d'envoi n'est pas autorisé par ce domaine.", "SPF fails: the sending server is not authorised by this domain.", "spf=" + spf);
+    else if (spf === "softfail") add(15, "SPF « softfail » : envoi douteux pour ce domaine.", "SPF softfail: doubtful sender for this domain.", "spf=" + spf);
+    if (dkim === "fail") add(20, "Signature DKIM invalide : le message a pu être modifié ou falsifié.", "Invalid DKIM signature: the message may be altered or forged.", "dkim=" + dkim);
+    if (dmarc === "fail") add(30, "DMARC échoue : le domaine affiché n'a pas autorisé ce message.", "DMARC fails: the displayed domain did not authorise this message.", "dmarc=" + dmarc);
+    if (!spf && !dkim && !dmarc) add(0, "Aucun résultat SPF/DKIM/DMARC trouvé : collez les en-têtes complets (« Afficher l'original »).", "No SPF/DKIM/DMARC results found: paste the full headers (« Show original »).");
+    if (rt && regDom(rt.split("@")[1]) !== fromReg) add(25, "La réponse partira vers une autre adresse que l'expéditeur affiché.", "Replies will go to a different address than the displayed sender.", from + " → " + rt);
+    if (rp && regDom(rp.split("@")[1]) !== fromReg) add(8, "Adresse de retour différente (fréquent avec les envois de masse, à vérifier).", "Different return path (common with bulk senders, worth checking).", rp);
+    var dl = disp.toLowerCase();
+    Object.keys(BRANDS).forEach(function (b) {
+      if (new RegExp("(^|[^a-zà-ÿ])" + b + "([^a-zà-ÿ]|$)").test(dl) && BRANDS[b].indexOf(fromReg) < 0) add(35, "Le nom affiché (« " + disp + " ») imite une marque, mais l'adresse ne vient pas de son domaine officiel.", "The display name (« " + disp + " ») imitates a brand, but the address is not from its official domain.", from);
+    });
+    if (FREE.indexOf(fromDom) >= 0 && disp && /service|support|banque|bank|sécurité|security|équipe|team|admin|compta|facturation|billing/i.test(disp)) add(25, "Se présente comme un service officiel depuis une adresse gratuite.", "Presents itself as an official service from a free address.", disp + " <" + from + ">");
+    if (typeof Sentinelle !== "undefined") { var u = Sentinelle.analyzeUrl(fromDom); if (u.score > 0) add(Math.round(u.score * 0.6), "Analyse du domaine de l'expéditeur « " + fromDom + " »" + (u.impersonates ? " : imite " + u.impersonates : ""), "Sender domain « " + fromDom + " » analysis" + (u.impersonates ? ": imitates " + u.impersonates : ""), u.findings.map(function (x) { return x.fr; }).slice(0, 2).join(" · ")); }
+    return { from: from, display: disp, replyTo: rt, returnPath: rp, spf: spf || "—", dkim: dkim || "—", dmarc: dmarc || "—", findings: f, score: cap(score), level: LEVEL(score) };
+  }
+
   /* ---------- Contre-vérification : plusieurs moteurs ---------- */
   var E = encodeURIComponent;
   function engines(kind, v) {
@@ -124,5 +154,5 @@ var SentinelleX = (function () {
     threat: { fr: ["Ne payez pas et ne répondez plus.", "Gardez les preuves (captures avec date, nom du compte, liens).", "Bloquez et signalez le compte sur la plateforme.", "Signalez à la police. Si une personne mineure est concernée, prévenez un adulte de confiance et la police."],
       en: ["Don't pay and stop replying.", "Keep evidence (dated screenshots, account name, links).", "Block and report the account on the platform.", "Report to the police. If a minor is involved, tell a trusted adult and the police."] }
   };
-  return { analyzePhone: analyzePhone, analyzeBusiness: analyzeBusiness, engines: engines, situations: SIT, CAFC: CAFC, domOf: domOf, FLAGS: FLAGS };
+  return { analyzePhone: analyzePhone, analyzeBusiness: analyzeBusiness, analyzeHeaders: analyzeHeaders, engines: engines, situations: SIT, CAFC: CAFC, domOf: domOf, FLAGS: FLAGS };
 })();
