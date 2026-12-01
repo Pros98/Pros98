@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://pros98.github.io; script-src 'self' 'unsafe-inline' https://pros98.github.io; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#05050a">
+<title>Alien Pilot 3D — P.A Nation</title>
+<meta name="description" content="Alien Pilot 3D : pilote la soucoupe P.A à travers 10 missions spatiales. Attrape les étoiles d'or, évite les astéroïdes, bouclier et ralenti. Gratuit, sans pub. FR / EN.">
+<meta property="og:title" content="Alien Pilot 3D — P.A Nation"><meta property="og:description" content="10 missions spatiales en 3D. Gratuit, sans pub.">
+<link rel="icon" href="data:,">
+<style>
+:root{--gold:#f3d77a;--gold2:#d4af37;--ink:#ece6d6;--mut:#a59d88}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#05050a;color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #3a3320;background:rgba(14,14,20,.78);border-radius:14px;min-height:44px;padding:8px 16px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.main{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#111;border:0;font-weight:800}
+#hud{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 0;display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3}
+#hud>*{pointer-events:auto}
+.pill{background:rgba(14,14,20,.72);border:1px solid #3a3320;border-radius:999px;padding:6px 12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{color:var(--gold)}
+.sp{flex:1}
+#bar{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 50px);width:min(420px,70vw);height:8px;border-radius:4px;background:rgba(255,255,255,.12);z-index:3;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+#pw{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 64px);z-index:3;font-weight:800;color:#8fe3ff;text-shadow:0 2px 10px #000}
+#ui{position:fixed;inset:0;display:grid;place-items:center;z-index:5;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(5,5,10,.2),rgba(5,5,10,.75))}
+#ui[hidden]{display:none}
+.card{background:rgba(12,12,18,.92);border:1px solid #3a3320;border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+h1{margin:0;color:var(--gold);letter-spacing:.2em;font-size:28px}
+.card p{color:var(--mut);margin:8px 0}
+.stars{font-size:34px;color:var(--gold);letter-spacing:6px}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.lv button{padding:6px 0;min-height:54px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.lv small{font-size:11px;color:var(--gold);font-weight:400}
+.lv button:disabled{opacity:.4}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.foot{font-size:12px;color:var(--mut);margin-top:12px}.foot a{color:var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div class="pill">🛸 <b id="mis">1</b>/10</div><div class="pill">⭐ <b id="sc">0</b><span id="goal"></span></div><div class="pill" id="lv">❤️❤️❤️</div><div class="sp"></div><button id="lang" type="button">EN</button><button id="pause" type="button" aria-label="Pause">⏸</button></div>
+<div id="bar"><i id="barI"></i></div><div id="pw"></div>
+<div id="ui"><div class="card" id="card"></div></div>
+<script type="module">
+import * as THREE from '../assets/vendor/three/three.module.js';
+const $ = (id) => document.getElementById(id), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const T = {
+  fr: { tag: 'Pilote la soucoupe P.A à travers 10 missions spatiales', how: 'Souris, doigt ou flèches ← → ↑ ↓ · attrape les ⭐ · évite les ☄️ · 🛡️ bouclier · ⏳ ralenti', go: 'Décoller', mission: 'Mission', next: 'Mission suivante', retry: 'Réessayer', menu: 'Missions', win: 'Mission réussie !', lose: 'Soucoupe touchée…', loseP: 'Les astéroïdes ont eu raison de toi. Réessaie !', fail: 'Pas assez d\'étoiles', all: 'Toutes les missions sont réussies ! Tu es un vrai pilote P.A 👽', need: 'Attrape au moins', stars: 'étoiles', shield: '🛡️ Bouclier', slow: '⏳ Ralenti', paused: 'Pause', resume: 'Reprendre', free: 'Gratuit · sans pub · sans compte', more: 'Mes autres créations',
+    names: ['Décollage', 'Ceinture d\'astéroïdes', 'Pluie d\'étoiles', 'Comètes', 'Nébuleuse', 'Champ dense', 'Vitesse lumière', 'Anneaux de Saturne', 'Tempête cosmique', 'Retour à la Terre'] },
+  en: { tag: 'Fly the P.A saucer through 10 space missions', how: 'Mouse, finger or arrows ← → ↑ ↓ · catch the ⭐ · dodge the ☄️ · 🛡️ shield · ⏳ slow-mo', go: 'Take off', mission: 'Mission', next: 'Next mission', retry: 'Retry', menu: 'Missions', win: 'Mission complete!', lose: 'Saucer hit…', loseP: 'The asteroids got you. Try again!', fail: 'Not enough stars', all: 'Every mission complete! You are a true P.A pilot 👽', need: 'Catch at least', stars: 'stars', shield: '🛡️ Shield', slow: '⏳ Slow-mo', paused: 'Paused', resume: 'Resume', free: 'Free · no ads · no account', more: 'More of my creations',
+    names: ['Lift-off', 'Asteroid belt', 'Star shower', 'Comets', 'Nebula', 'Dense field', 'Light speed', 'Saturn rings', 'Cosmic storm', 'Back to Earth'] }
+};
+// mission : durée (s), étoiles requises, densité d'astéroïdes, vitesse, comètes, couleur de nébuleuse
+const M = [[40, 10, .6, 1, 0, 0x2a1a5a], [45, 14, 1.1, 1.05, 0, 0x14304a], [45, 24, .8, 1.1, 0, 0x4a2a10], [50, 18, 1.1, 1.15, 1, 0x3a1030], [50, 20, 1.2, 1.2, 0, 0x103a3a], [55, 22, 1.6, 1.2, 1, 0x2a2a10], [55, 24, 1.3, 1.45, 1, 0x101a4a], [60, 26, 1.6, 1.3, 1, 0x3a2a14], [60, 28, 1.9, 1.4, 1, 0x40101a], [65, 32, 2.1, 1.5, 1, 0x0e2a50]];
+let L = (() => { try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {} const s = store.get('pa-lang', null); if (s === 'fr' || s === 'en') return s; return (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en'; })();
+const t = () => T[L];
+let prog = store.get('ap3-progress', []); if (!Array.isArray(prog)) prog = [];
+
+/* son */
+let actx = null; const ac = () => { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); return actx; };
+function tone(f, d, v, type, w) { const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + (w || 0); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * 1.5, t0 + d); g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(v || .1, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + d + .02); }
+
+/* rendu */
+const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05050a); scene.fog = new THREE.FogExp2(0x05050a, .012);
+const camera = new THREE.PerspectiveCamera(62, 1, .1, 600); camera.position.set(0, 3.2, 9); camera.lookAt(0, .6, -10);
+scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x201810, 1.1));
+const key = new THREE.DirectionalLight(0xfff0d0, 2.4); key.position.set(-6, 10, 6); scene.add(key);
+const rim = new THREE.PointLight(0x8fe3ff, 20, 30); rim.position.set(0, 2, 4); scene.add(rim);
+const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; };
+const glowTex = canvasTex(128, 128, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.3, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+
+/* champ d'étoiles qui défile */
+const SN = 1600, sp = new Float32Array(SN * 3); for (let i = 0; i < SN; i++) { sp[i * 3] = (Math.random() - .5) * 160; sp[i * 3 + 1] = (Math.random() - .5) * 90; sp[i * 3 + 2] = -Math.random() * 300; }
+const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: .35, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(stars);
+/* nébuleuse + planète */
+const neb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x2a1a5a, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); neb.position.set(-30, 18, -220); neb.scale.set(260, 160, 1); scene.add(neb);
+const planetTex = canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#c9a35a'); gr.addColorStop(1, '#6a4a22'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let k = 0; k < 26; k++) { g.fillStyle = `rgba(${120 + Math.random() * 100},${80 + Math.random() * 60},40,.35)`; g.fillRect(0, Math.random() * h, w, 3 + Math.random() * 12); } });
+const planet = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 32), new THREE.MeshStandardMaterial({ map: planetTex, roughness: .9, fog: false })); planet.position.set(70, 10, -260); scene.add(planet);
+const ring = new THREE.Mesh(new THREE.RingGeometry(38, 58, 96), new THREE.MeshBasicMaterial({ color: 0xd9c28a, side: THREE.DoubleSide, transparent: true, opacity: .45, fog: false })); ring.position.copy(planet.position); ring.rotation.set(1.25, .2, .3); scene.add(ring);
+
+/* soucoupe P.A */
+const ship = new THREE.Group(); scene.add(ship);
+const goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: .9, roughness: .22, emissive: 0x2a1e04 });
+const darkM = new THREE.MeshStandardMaterial({ color: 0x14141a, metalness: .7, roughness: .35 });
+const disc = new THREE.Mesh(new THREE.SphereGeometry(1.5, 48, 16), goldM); disc.scale.set(1, .26, 1); ship.add(disc);
+const band = new THREE.Mesh(new THREE.TorusGeometry(1.42, .08, 12, 64), darkM); band.rotation.x = Math.PI / 2; ship.add(band);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(.75, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x8fe3ff, transmission: .6, roughness: .05, metalness: 0, transparent: true, opacity: .55 })); dome.position.y = .22; ship.add(dome);
+const alien = new THREE.Mesh(new THREE.SphereGeometry(.3, 20, 14), new THREE.MeshStandardMaterial({ color: 0x7fe08a, roughness: .5 })); alien.position.y = .45; ship.add(alien);
+for (const sx of [-.11, .11]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x111111 })); e.position.set(sx, .5, .26); ship.add(e); }
+const lights = []; for (let k = 0; k < 10; k++) { const l = new THREE.Mesh(new THREE.SphereGeometry(.08, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff3b0 })); const a = k / 10 * Math.PI * 2; l.position.set(Math.cos(a) * 1.3, -.05, Math.sin(a) * 1.3); ship.add(l); lights.push(l); }
+const beam = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x8fe3ff, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })); beam.position.y = -.5; beam.scale.set(3, 1.2, 1); ship.add(beam);
+const shieldM = new THREE.MeshBasicMaterial({ color: 0x6fd0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+const shieldS = new THREE.Mesh(new THREE.SphereGeometry(2.1, 32, 20), shieldM); ship.add(shieldS);
+
+/* objets */
+const rockGeo = []; for (let k = 0; k < 4; k++) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = .75 + Math.random() * .45; p.setXYZ(i, p.getX(i) * f, p.getY(i) * f, p.getZ(i) * f); } g.computeVertexNormals(); rockGeo.push(g); }
+const rockM = new THREE.MeshStandardMaterial({ color: 0x7a6552, roughness: .95, flatShading: true });
+const starShape = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .25 : .6, a = i / 10 * Math.PI * 2 + Math.PI / 2; i ? starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 2 }); starGeo.center();
+const starM = new THREE.MeshStandardMaterial({ color: 0xf3d77a, metalness: .8, roughness: .25, emissive: 0x6a4a08 });
+const pwM = { shield: new THREE.MeshStandardMaterial({ color: 0x6fd0ff, emissive: 0x1a5a8a, roughness: .2 }), slow: new THREE.MeshStandardMaterial({ color: 0xc6a3ff, emissive: 0x4a2a8a, roughness: .2 }) };
+const objs = [];
+function spawn(kind, x, y) {
+  let m;
+  if (kind === 'rock' || kind === 'comet') { m = new THREE.Mesh(rockGeo[(Math.random() * 4) | 0], rockM); const s = kind === 'comet' ? .7 : .8 + Math.random() * 1.1; m.scale.setScalar(s); m.userData.r = s * .95; if (kind === 'comet') { const tail = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa060, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })); tail.scale.set(2.4, 2.4, 1); m.add(tail); } }
+  else if (kind === 'star') { m = new THREE.Group(); m.add(new THREE.Mesh(starGeo, starM)); const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe08a, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.set(2.2, 2.2, 1); m.add(gl); m.userData.r = .7; }
+  else { m = new THREE.Mesh(new THREE.OctahedronGeometry(.55, 0), pwM[kind]); const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: kind === 'shield' ? 0x6fd0ff : 0xc6a3ff, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.set(2.4, 2.4, 1); m.add(gl); m.userData.r = .8; }
+  m.position.set(x, y, -140); m.userData.kind = kind; m.userData.spin = new THREE.Vector3(Math.random() * 2, Math.random() * 2, Math.random() * 2);
+  m.userData.vx = kind === 'comet' ? (x > 0 ? -1 : 1) * (4 + Math.random() * 3) : 0; scene.add(m); objs.push(m);
+}
+/* étincelles */
+const sparks = [];
+function burst(pos, color, n) { if (RM) n = Math.min(n, 6); for (let k = 0; k < n; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.copy(pos); s.scale.setScalar(.6); s.userData.v = new THREE.Vector3((Math.random() - .5) * 10, (Math.random() - .5) * 10, (Math.random() - .5) * 10); s.userData.l = .6; scene.add(s); sparks.push(s); } }
+
+/* état */
+let mis = 0, run = false, paused = false, score = 0, lives = 3, time = 0, spawnT = 0, starT = 0, pwT = 0, shield = 0, slow = 0, hitCd = 0;
+const tgt = { x: 0, y: 0 }, keys = {};
+const BX = 7, BY = 3.2;
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < .8 ? 78 : 62; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+function toWorld(cx, cy) { tgt.x = (cx / innerWidth * 2 - 1) * BX; tgt.y = -(cy / innerHeight * 2 - 1) * BY * .9 + .2; }
+addEventListener('pointermove', (e) => { if (run && !paused) toWorld(e.clientX, e.clientY); });
+addEventListener('pointerdown', (e) => { if (run && !paused && e.target === canvas) toWorld(e.clientX, e.clientY); });
+addEventListener('keydown', (e) => { keys[e.key] = 1; if (e.key === 'p' || e.key === 'Escape') togglePause(); if (!run && (e.key === 'Enter' || e.key === ' ')) { const b = $('card').querySelector('.main'); if (b) b.click(); } });
+addEventListener('keyup', (e) => (keys[e.key] = 0));
+function start(i) {
+  mis = i; const m = M[i]; score = 0; lives = 3; time = 0; spawnT = 0; starT = 0; pwT = 6; shield = 0; slow = 0; hitCd = 0; paused = false;
+  objs.splice(0).forEach((o) => scene.remove(o)); tgt.x = 0; tgt.y = 0; ship.position.set(0, 0, 0);
+  neb.material.color.set(m[5]); $('mis').textContent = i + 1; $('goal').textContent = ' / ' + m[1]; run = true; $('ui').hidden = true; ac(); hud();
+}
+function hud() { $('sc').textContent = score; $('lv').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives)); $('barI').style.width = Math.min(100, time / M[mis][0] * 100) + '%'; $('pw').textContent = (shield > 0 ? t().shield + ' ' + Math.ceil(shield) + 's  ' : '') + (slow > 0 ? t().slow + ' ' + Math.ceil(slow) + 's' : ''); }
+function end(won) {
+  run = false; const x = t(), m = M[mis]; let h;
+  if (won) { const st = lives >= 3 ? 3 : lives === 2 ? 2 : 1; if (!prog[mis] || st > prog[mis]) prog[mis] = st; store.set('ap3-progress', prog); [523, 659, 784, 1046].forEach((f, k) => tone(f, .25, .1, 'triangle', k * .1));
+    h = `<h1>${x.win}</h1><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div><p>${x.mission} ${mis + 1} · ${x.names[mis]} · ⭐ ${score}</p>${mis === 9 ? `<p>${x.all}</p>` : ''}<div class="row"><button type="button" data-a="menu">${x.menu}</button>${mis < 9 ? `<button class="main" type="button" data-a="next">${x.next}</button>` : `<button class="main" type="button" data-a="retry">${x.retry}</button>`}</div>`; }
+  else { tone(200, .5, .12, 'sawtooth'); h = `<h1>${lives > 0 ? x.fail : x.lose}</h1><p>${lives > 0 ? `${x.need} ${m[1]} ${x.stars} (⭐ ${score})` : x.loseP}</p><div class="row"><button type="button" data-a="menu">${x.menu}</button><button class="main" type="button" data-a="retry">${x.retry}</button></div>`; }
+  $('card').innerHTML = h; $('ui').hidden = false; setTimeout(() => { const b = $('card').querySelector('.main'); if (b) b.focus(); }, 30);
+}
+function menu() {
+  const x = t(); run = false;
+  $('card').innerHTML = `<h1>ALIEN PILOT 3D</h1><p>${x.tag}</p><p style="font-size:13px">${x.how}</p><div class="lv">${M.map((m, i) => `<button type="button" data-m="${i}" ${i > prog.filter(Boolean).length ? 'disabled' : ''} aria-label="${x.mission} ${i + 1} · ${x.names[i]}">${i + 1}<small>${prog[i] ? '★'.repeat(prog[i]) : i > prog.filter(Boolean).length ? '🔒' : '·'}</small></button>`).join('')}</div><div class="row"><button class="main" type="button" data-a="go">${x.go}</button></div><p class="foot">© 2026 P.A Nation · ${x.free} · <a href="https://pros98.github.io/Pros98/univers/">${x.more}</a></p>`;
+  $('ui').hidden = false;
+}
+$('card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return start(+b.dataset.m); const a = b.dataset.a; if (a === 'go') { const i = prog.findIndex((v) => !v); start(i < 0 ? Math.min(prog.length, 9) : i); } else if (a === 'next') start(Math.min(9, mis + 1)); else if (a === 'retry') start(mis); else if (a === 'menu') menu(); else if (a === 'resume') togglePause(); });
+function togglePause() { if (!run) return; paused = !paused; if (paused) { $('card').innerHTML = `<h1>${t().paused}</h1><div class="row"><button type="button" data-a="menu">${t().menu}</button><button class="main" type="button" data-a="resume">${t().resume}</button></div>`; $('ui').hidden = false; } else $('ui').hidden = true; }
+$('pause').addEventListener('click', togglePause);
+document.addEventListener('visibilitychange', () => { if (document.hidden && run && !paused) togglePause(); });
+function setLang(l) { L = l; store.set('pa-lang', l); document.documentElement.lang = l; $('lang').textContent = l === 'fr' ? 'EN' : 'FR'; if (!run) menu(); hud(); }
+$('lang').addEventListener('click', () => setLang(L === 'fr' ? 'en' : 'fr'));
+
+let prev = performance.now(), clock = 0;
+function frame(now) {
+  const rdt = Math.min(.05, (now - prev) / 1000); prev = now; clock += rdt;
+  const active = run && !paused, m = M[mis], sf = slow > 0 ? .45 : 1, dt = rdt * sf, speed = (26 + time * .35) * m[3];
+  /* étoiles de fond */
+  const p = sg.attributes.position; for (let i = 0; i < SN; i++) { let z = p.getZ(i) + (active ? speed : 6) * rdt * (active ? sf : 1) * 1.6; if (z > 10) z -= 310; p.setZ(i, z); } p.needsUpdate = true;
+  planet.rotation.y += rdt * .02; lights.forEach((l, k) => l.material.color.setHSL(.12, 1, .5 + .4 * Math.sin(clock * 6 + k)));
+  if (active) {
+    time += dt;
+    if (keys.ArrowLeft) tgt.x -= 9 * rdt; if (keys.ArrowRight) tgt.x += 9 * rdt; if (keys.ArrowUp) tgt.y += 6 * rdt; if (keys.ArrowDown) tgt.y -= 6 * rdt;
+    tgt.x = Math.max(-BX, Math.min(BX, tgt.x)); tgt.y = Math.max(-BY, Math.min(BY, tgt.y));
+    spawnT -= dt; if (spawnT <= 0) { spawnT = 1.1 / m[2] / (1 + time / 120); spawn(m[4] && Math.random() < .22 ? 'comet' : 'rock', (Math.random() - .5) * BX * 2.2, (Math.random() - .5) * BY * 2); }
+    starT -= dt; if (starT <= 0) { starT = mis === 2 ? .45 : .7; spawn('star', (Math.random() - .5) * BX * 1.9, (Math.random() - .5) * BY * 1.8); }
+    pwT -= dt; if (pwT <= 0) { pwT = 9 + Math.random() * 6; spawn(Math.random() < .55 ? 'shield' : 'slow', (Math.random() - .5) * BX * 1.6, (Math.random() - .5) * BY * 1.4); }
+    shield = Math.max(0, shield - rdt); slow = Math.max(0, slow - rdt); hitCd = Math.max(0, hitCd - rdt);
+    for (let i = objs.length - 1; i >= 0; i--) {
+      const o = objs[i]; o.position.z += speed * dt; o.position.x += o.userData.vx * dt;
+      o.rotation.x += o.userData.spin.x * dt; o.rotation.y += o.userData.spin.y * dt;
+      if (o.userData.kind === 'star') o.rotation.set(0, clock * 3, 0);
+      const dz = o.position.z - ship.position.z;
+      if (Math.abs(dz) < 1.2 && Math.hypot(o.position.x - ship.position.x, o.position.y - ship.position.y) < o.userData.r + 1.2) {
+        const k = o.userData.kind;
+        if (k === 'star') { score++; tone(880 + Math.random() * 200, .12, .08, 'triangle'); burst(o.position, 0xffe08a, 10); }
+        else if (k === 'shield') { shield = 8; tone(520, .3, .1, 'sine'); burst(o.position, 0x6fd0ff, 14); }
+        else if (k === 'slow') { slow = 6; tone(300, .4, .1, 'sine'); burst(o.position, 0xc6a3ff, 14); }
+        else if (shield > 0) { burst(o.position, 0x6fd0ff, 16); tone(400, .15, .08, 'square'); }
+        else if (hitCd <= 0) { lives--; hitCd = 1.2; burst(o.position, 0xff8a50, 24); tone(120, .35, .14, 'sawtooth'); if (navigator.vibrate) navigator.vibrate(80); camShake = .4; }
+        scene.remove(o); objs.splice(i, 1); hud(); continue;
+      }
+      if (o.position.z > 14) { scene.remove(o); objs.splice(i, 1); }
+    }
+    if (lives <= 0) end(false);
+    else if (time >= m[0]) end(score >= m[1]);
+    hud();
+  }
+  ship.position.x += (tgt.x - ship.position.x) * Math.min(1, rdt * 8); ship.position.y += (tgt.y - ship.position.y) * Math.min(1, rdt * 8);
+  ship.rotation.z = -(tgt.x - ship.position.x) * .12; ship.rotation.x = (tgt.y - ship.position.y) * .1 - .08; disc.rotation.y += rdt * 2;
+  if (!run) { ship.position.y = Math.sin(clock * 1.5) * .3; ship.rotation.y += rdt * .6; } else ship.rotation.y = 0;
+  shieldM.opacity = shield > 0 ? .22 + Math.sin(clock * 10) * .06 : 0; ship.visible = !(hitCd > 0 && Math.sin(clock * 40) > 0);
+  rim.position.set(ship.position.x, ship.position.y + 2, 4);
+  for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.position.addScaledVector(s.userData.v, rdt); s.userData.l -= rdt; s.material.opacity = Math.max(0, s.userData.l / .6); if (s.userData.l <= 0) { scene.remove(s); s.material.dispose(); sparks.splice(i, 1); } }
+  camShake = Math.max(0, camShake - rdt); const sh = camShake * (RM ? 0 : .4);
+  camera.position.set(ship.position.x * .35 + (Math.random() - .5) * sh, 3.2 + ship.position.y * .3 + (Math.random() - .5) * sh, 9); camera.lookAt(ship.position.x * .5, .6 + ship.position.y * .4, -10);
+  renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+let camShake = 0;
+setLang(L); menu(); requestAnimationFrame(frame);
+window.__ap = { start, get state() { return { run, score, lives, time, mis }; } };
+</script>
+<noscript>Active JavaScript pour jouer. · Enable JavaScript to play.</noscript>
+</body>
+</html>
