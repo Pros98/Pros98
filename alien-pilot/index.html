@@ -83,6 +83,36 @@ const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, s
 const neb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x2a1a5a, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); neb.position.set(-30, 18, -220); neb.scale.set(260, 160, 1); scene.add(neb);
 const planetTex = canvasTex(512, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#c9a35a'); gr.addColorStop(1, '#6a4a22'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let k = 0; k < 26; k++) { g.fillStyle = `rgba(${120 + Math.random() * 100},${80 + Math.random() * 60},40,.35)`; g.fillRect(0, Math.random() * h, w, 3 + Math.random() * 12); } });
 const planet = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 32), new THREE.MeshStandardMaterial({ map: planetTex, roughness: .9, fog: false })); planet.position.set(70, 10, -260); scene.add(planet);
+const atmo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x8fe3ff, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); atmo.scale.set(86, 86, 1); scene.add(atmo);
+/* Une planète différente à chaque mission : [nom, couleurs de bandes, type, anneaux, taille, position x, y] */
+const PL = [
+  ['Lune', ['#bdbdbd', '#8d8d8d', '#d6d6d6'], 'crater', 0, 22, -70, 14],
+  ['Mars', ['#c1440e', '#8a2f0a', '#e07040'], 'crater', 0, 26, 70, 8],
+  ['Jupiter', ['#d8b07a', '#a8703a', '#f0dcb0', '#8a5a30'], 'bands', 0, 38, 75, 6],
+  ['Neptune', ['#2f62d6', '#4d84ee', '#1d3fa0'], 'bands', 0, 28, -75, 12],
+  ['Exo-Rose', ['#e070c0', '#8a3aa8', '#f0a0e0'], 'swirl', 1, 26, 70, 16],
+  ['Lave', ['#2a0a05', '#ff5a1a', '#8a1a05'], 'lava', 0, 27, -72, 8],
+  ['Glace', ['#dff6ff', '#9fd8f0', '#ffffff'], 'swirl', 0, 25, 72, 14],
+  ['Saturne', ['#c9a35a', '#6a4a22', '#e8cf90'], 'bands', 1, 30, 70, 10],
+  ['Tempête', ['#3a3a5a', '#7a7aa8', '#1a1a2a'], 'swirl', 0, 34, -70, 10],
+  ['Terre', ['#1f5fbf', '#2f9a4a', '#ffffff'], 'earth', 0, 30, 0, 18]
+];
+function paintPlanet(cfg) {
+  const [, col, kind] = cfg, c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = col[0]; g.fillRect(0, 0, 512, 256);
+  if (kind === 'bands') for (let k = 0; k < 30; k++) { g.fillStyle = col[1 + (k % (col.length - 1))]; g.globalAlpha = .35 + Math.random() * .4; g.fillRect(0, Math.random() * 256, 512, 3 + Math.random() * 16); }
+  if (kind === 'crater') for (let k = 0; k < 70; k++) { const x = Math.random() * 512, y = Math.random() * 256, r = 3 + Math.random() * 16; g.globalAlpha = .5; g.fillStyle = col[1]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = col[2]; g.globalAlpha = .4; g.beginPath(); g.arc(x - r * .25, y - r * .25, r * .6, 0, 7); g.fill(); }
+  if (kind === 'swirl') for (let k = 0; k < 40; k++) { g.strokeStyle = col[1 + (k % 2)]; g.globalAlpha = .4; g.lineWidth = 2 + Math.random() * 8; g.beginPath(); const y = Math.random() * 256; g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x / 40 + k) * 12); g.stroke(); }
+  if (kind === 'lava') for (let k = 0; k < 60; k++) { g.strokeStyle = col[1]; g.globalAlpha = .7; g.lineWidth = 1 + Math.random() * 3; g.beginPath(); let x = Math.random() * 512, y = Math.random() * 256; g.moveTo(x, y); for (let s2 = 0; s2 < 6; s2++) { x += (Math.random() - .5) * 60; y += (Math.random() - .5) * 30; g.lineTo(x, y); } g.stroke(); }
+  if (kind === 'earth') { g.fillStyle = col[1]; for (let k = 0; k < 9; k++) { g.globalAlpha = .95; g.beginPath(); const x = Math.random() * 512, y = 40 + Math.random() * 170; for (let a = 0; a < 7; a += .5) g.lineTo(x + Math.cos(a) * (20 + Math.random() * 45), y + Math.sin(a) * (14 + Math.random() * 28)); g.fill(); } g.fillStyle = '#fff'; for (let k = 0; k < 30; k++) { g.globalAlpha = .5; g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 256, 20 + Math.random() * 40, 4 + Math.random() * 6, 0, 0, 7); g.fill(); } }
+  g.globalAlpha = 1; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+function setPlanet(i) {
+  const cfg = PL[i]; if (planet.material.map) planet.material.map.dispose();
+  planet.material.map = paintPlanet(cfg); planet.material.emissive = new THREE.Color(cfg[2] === 'lava' ? 0x5a1505 : 0x000000); planet.material.needsUpdate = true;
+  planet.scale.setScalar(cfg[4] / 30); planet.position.set(cfg[5], cfg[6], -260); ring.visible = !!cfg[3]; ring.position.copy(planet.position); ring.scale.setScalar(cfg[4] / 30);
+  ring.material.color.set(cfg[1][2]); atmo.position.copy(planet.position); atmo.scale.setScalar(cfg[4] * 2.9); atmo.material.color.set(cfg[2] === 'earth' ? 0x7fc4ff : cfg[2] === 'lava' ? 0xff7a3a : cfg[1][2]);
+}
 const ring = new THREE.Mesh(new THREE.RingGeometry(38, 58, 96), new THREE.MeshBasicMaterial({ color: 0xd9c28a, side: THREE.DoubleSide, transparent: true, opacity: .45, fog: false })); ring.position.copy(planet.position); ring.rotation.set(1.25, .2, .3); scene.add(ring);
 
 /* soucoupe P.A */
@@ -91,6 +121,12 @@ const goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: .9, r
 const darkM = new THREE.MeshStandardMaterial({ color: 0x14141a, metalness: .7, roughness: .35 });
 const disc = new THREE.Mesh(new THREE.SphereGeometry(1.5, 48, 16), goldM); disc.scale.set(1, .26, 1); ship.add(disc);
 const band = new THREE.Mesh(new THREE.TorusGeometry(1.42, .08, 12, 64), darkM); band.rotation.x = Math.PI / 2; ship.add(band);
+/* inscription P.A tout autour de la soucoupe et sur le dessus */
+const paTex = canvasTex(1024, 96, (g, w, h) => { g.fillStyle = '#0d0d12'; g.fillRect(0, 0, w, h); g.fillStyle = '#f3d77a'; g.font = '900 64px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 0; k < 4; k++) g.fillText('P.A', (k + .5) * w / 4, h / 2 + 4); g.fillStyle = '#d4af37'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(k * w / 4, h / 2, 6, 0, 7); g.fill(); } });
+const paBand = new THREE.Mesh(new THREE.CylinderGeometry(1.53, 1.53, .26, 64, 1, true), new THREE.MeshStandardMaterial({ map: paTex, metalness: .4, roughness: .35, emissive: 0x2a1e04 }));
+paBand.position.y = -.01; paBand.rotation.y = Math.PI / 4; ship.add(paBand);
+const paTop = new THREE.Mesh(new THREE.PlaneGeometry(1.35, .62), new THREE.MeshBasicMaterial({ map: canvasTex(256, 120, (g, w, h) => { g.fillStyle = '#f3d77a'; g.font = '900 92px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#000'; g.shadowBlur = 8; g.fillText('P.A', w / 2, h / 2 + 6); }), transparent: true, depthWrite: false }));
+paTop.rotation.x = -Math.PI / 2 + .22; paTop.position.set(0, .37, .98); ship.add(paTop);
 const dome = new THREE.Mesh(new THREE.SphereGeometry(.75, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x8fe3ff, transmission: .6, roughness: .05, metalness: 0, transparent: true, opacity: .55 })); dome.position.y = .22; ship.add(dome);
 const alien = new THREE.Mesh(new THREE.SphereGeometry(.3, 20, 14), new THREE.MeshStandardMaterial({ color: 0x7fe08a, roughness: .5 })); alien.position.y = .45; ship.add(alien);
 for (const sx of [-.11, .11]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x111111 })); e.position.set(sx, .5, .26); ship.add(e); }
@@ -133,7 +169,7 @@ addEventListener('keyup', (e) => (keys[e.key] = 0));
 function start(i) {
   mis = i; const m = M[i]; score = 0; lives = 3; time = 0; spawnT = 0; starT = 0; pwT = 6; shield = 0; slow = 0; hitCd = 0; paused = false;
   objs.splice(0).forEach((o) => scene.remove(o)); tgt.x = 0; tgt.y = 0; ship.position.set(0, 0, 0);
-  neb.material.color.set(m[5]); $('mis').textContent = i + 1; $('goal').textContent = ' / ' + m[1]; run = true; $('ui').hidden = true; ac(); hud();
+  neb.material.color.set(m[5]); setPlanet(i); $('mis').textContent = i + 1; $('goal').textContent = ' / ' + m[1]; run = true; $('ui').hidden = true; ac(); hud();
 }
 function hud() { $('sc').textContent = score; $('lv').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives)); $('barI').style.width = Math.min(100, time / M[mis][0] * 100) + '%'; $('pw').textContent = (shield > 0 ? t().shield + ' ' + Math.ceil(shield) + 's  ' : '') + (slow > 0 ? t().slow + ' ' + Math.ceil(slow) + 's' : ''); }
 function end(won) {
@@ -191,7 +227,7 @@ function frame(now) {
     hud();
   }
   ship.position.x += (tgt.x - ship.position.x) * Math.min(1, rdt * 8); ship.position.y += (tgt.y - ship.position.y) * Math.min(1, rdt * 8);
-  ship.rotation.z = -(tgt.x - ship.position.x) * .12; ship.rotation.x = (tgt.y - ship.position.y) * .1 - .08; disc.rotation.y += rdt * 2;
+  ship.rotation.z = -(tgt.x - ship.position.x) * .12; ship.rotation.x = (tgt.y - ship.position.y) * .1 - .08; disc.rotation.y += rdt * 2; paBand.rotation.y += rdt * .6;
   if (!run) { ship.position.y = Math.sin(clock * 1.5) * .3; ship.rotation.y += rdt * .6; } else ship.rotation.y = 0;
   shieldM.opacity = shield > 0 ? .22 + Math.sin(clock * 10) * .06 : 0; ship.visible = !(hitCd > 0 && Math.sin(clock * 40) > 0);
   rim.position.set(ship.position.x, ship.position.y + 2, 4);
@@ -201,7 +237,7 @@ function frame(now) {
   renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 let camShake = 0;
-setLang(L); menu(); requestAnimationFrame(frame);
+setPlanet(0); setLang(L); menu(); requestAnimationFrame(frame);
 window.__ap = { start, get state() { return { run, score, lives, time, mis }; } };
 </script>
 <noscript>Active JavaScript pour jouer. · Enable JavaScript to play.</noscript>
