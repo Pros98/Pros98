@@ -5,10 +5,10 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 const T = {
-  fr: { lvl: 'Niveau', start: 'Gare le SUV dans la place dorée', tip: '⟲ ⟳ tourner · ▲ avancer · ▼ reculer · clavier : flèches', go: "C'est parti", ok: 'Bien garé !', crash: 'Aïe, accrochage !', crashP: 'Évite les voitures, les cônes et les bords.', next: 'Niveau suivant', retry: 'Recommencer', levels: 'Niveaux', done: 'Bravo, les 16 niveaux sont finis ! 🏆', time: 'Temps', free: 'Gratuit · sans pub', more: 'Mes autres créations', classic: 'Version classique', camTop: 'Vue de dessus', camChase: 'Vue suivie', guideOn: 'Aide de trajectoire activée', guideOff: 'Aide de trajectoire coupée', park: 'Tiens bon…',
-    names: ['Tout droit', 'Entre deux voitures', 'Décalé', 'Marche arrière', 'En biais', 'Le créneau', 'Slalom de cônes', 'Le garage', 'En bataille', 'Créneau serré', 'Demi-tour', 'Le labyrinthe', 'Centre commercial', 'Garage étroit', 'Épi en marche arrière', 'Final VIP'] },
-  en: { lvl: 'Level', start: 'Park the SUV in the gold spot', tip: '⟲ ⟳ steer · ▲ forward · ▼ reverse · keyboard: arrows', go: "Let's go", ok: 'Nicely parked!', crash: 'Ouch, a scrape!', crashP: 'Avoid cars, cones and the edges.', next: 'Next level', retry: 'Retry', levels: 'Levels', done: 'Well done, all 16 levels complete! 🏆', time: 'Time', free: 'Free · no ads', more: 'More of my creations', classic: 'Classic version', camTop: 'Top view', camChase: 'Chase view', guideOn: 'Path guide on', guideOff: 'Path guide off', park: 'Hold it…',
-    names: ['Straight in', 'Between two cars', 'Offset', 'Reverse', 'Angled', 'Parallel parking', 'Cone slalom', 'The garage', 'Perpendicular', 'Tight parallel', 'U-turn', 'The maze', 'Shopping centre', 'Narrow garage', 'Reverse angled', 'VIP final'] }
+  fr: { lvl: 'Niveau', start: 'Gare le SUV dans la place dorée', tip: '⟲ ⟳ tourner · ▲ avancer · ▼ reculer · clavier : flèches', go: "C'est parti", ok: 'Bien garé !', crash: 'Aïe, accrochage !', crashP: 'Évite les voitures, les cônes et les bords.', next: 'Niveau suivant', retry: 'Recommencer', levels: 'Niveaux', done: 'Bravo, les 24 niveaux sont finis ! 🏆', time: 'Temps', free: 'Gratuit · sans pub', more: 'Mes autres créations', classic: 'Version classique', camTop: 'Vue de dessus', camChase: 'Vue suivie', guideOn: 'Aide de trajectoire activée', guideOff: 'Aide de trajectoire coupée', park: 'Tiens bon…',
+    names: ['Tout droit', 'Entre deux voitures', 'Décalé', 'Marche arrière', 'En biais', 'Le créneau', 'Slalom de cônes', 'Le garage', 'En bataille', 'Créneau serré', 'Demi-tour', 'Le labyrinthe', 'Centre commercial', 'Garage étroit', 'Épi en marche arrière', 'Final VIP', 'Rue de la ville', 'Marché du village', 'La ruelle', 'Le rond-point', 'Station-service', 'Parking souterrain', 'Allée du village', 'Grand final'], themes: { hq: 'Siège P.A Nation', city: 'Ville', village: 'Village' } },
+  en: { lvl: 'Level', start: 'Park the SUV in the gold spot', tip: '⟲ ⟳ steer · ▲ forward · ▼ reverse · keyboard: arrows', go: "Let's go", ok: 'Nicely parked!', crash: 'Ouch, a scrape!', crashP: 'Avoid cars, cones and the edges.', next: 'Next level', retry: 'Retry', levels: 'Levels', done: 'Well done, all 24 levels complete! 🏆', time: 'Time', free: 'Free · no ads', more: 'More of my creations', classic: 'Classic version', camTop: 'Top view', camChase: 'Chase view', guideOn: 'Path guide on', guideOff: 'Path guide off', park: 'Hold it…',
+    names: ['Straight in', 'Between two cars', 'Offset', 'Reverse', 'Angled', 'Parallel parking', 'Cone slalom', 'The garage', 'Perpendicular', 'Tight parallel', 'U-turn', 'The maze', 'Shopping centre', 'Narrow garage', 'Reverse angled', 'VIP final', 'City street', 'Village market', 'The alley', 'Roundabout', 'Gas station', 'Underground car park', 'Village lane', 'Grand final'], themes: { hq: 'P.A Nation HQ', city: 'City', village: 'Village' } }
 };
 let L = (() => { try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {} const s = store.get('pa-lang', null); if (s === 'fr' || s === 'en') return s; return (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en'; })();
 const t = () => T[L];
@@ -53,6 +53,7 @@ grass.rotation.x = -Math.PI / 2; grass.position.y = -.12; grass.receiveShadow = 
 const curbMat = new THREE.MeshStandardMaterial({ color: 0xbfc1c6, roughness: .85 });
 for (const [x, z, w, d] of [[0, -LH / 2 - .35, LW + 1.4, .7], [0, LH / 2 + .35, LW + 1.4, .7], [-LW / 2 - .35, 0, .7, LH], [LW / 2 + .35, 0, .7, LH]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(w, .22, d), curbMat); c.position.set(x, 0, z); c.receiveShadow = true; c.castShadow = true; scene.add(c); }
 /* Décor : arbres, lampadaires, bâtiment P.A */
+const markA = scene.children.length;
 const leafM = new THREE.MeshStandardMaterial({ color: 0x3f7a3a, roughness: .9, flatShading: true }), trunkM = new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 1 });
 function tree(x, z, s) { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.15, .22, 1.6, 7), trunkM); tr.position.y = .8; tr.castShadow = true; g.add(tr); for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.9 - k * .12, 1), leafM); c.position.set((rnd() - .5) * .5, 1.9 + k * .55, (rnd() - .5) * .5); c.castShadow = true; g.add(c); } scene.add(g); }
 for (let k = 0; k < 9; k++) { tree(-LW / 2 - 2.2 - rnd() * 2, -LH / 2 + 2 + k * 4, .9 + rnd() * .5); tree(LW / 2 + 2.2 + rnd() * 2, -LH / 2 + 2 + k * 4, .9 + rnd() * .5); }
@@ -62,6 +63,7 @@ for (const [x, z] of [[-LW / 2 - .9, -LH / 4], [LW / 2 + .9, -LH / 4], [-LW / 2 
   const arm = new THREE.Mesh(new THREE.BoxGeometry(.9, .06, .1), lampM); arm.position.set(x + (x < 0 ? .45 : -.45), 4.15, z); scene.add(arm);
   const b = new THREE.Mesh(new THREE.BoxGeometry(.4, .08, .22), bulbM); b.position.set(x + (x < 0 ? .85 : -.85), 4.08, z); scene.add(b);
 }
+const markB = scene.children.length;
 { /* bâtiment P.A Nation au fond */
   const gb = new THREE.Group(); gb.position.set(0, 0, -LH / 2 - 7); scene.add(gb);
   const body = new THREE.Mesh(new THREE.BoxGeometry(LW + 4, 5, 6), new THREE.MeshStandardMaterial({ color: 0x15161b, roughness: .6, metalness: .3 })); body.position.y = 2.5; body.castShadow = true; gb.add(body);
@@ -69,6 +71,44 @@ for (const [x, z] of [[-LW / 2 - .9, -LH / 4], [LW / 2 + .9, -LH / 4], [-LW / 2 
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(8, 1.4), new THREE.MeshBasicMaterial({ map: tex(1024, 180, (g, w, h) => { g.fillStyle = '#0b0c10'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9c25a'; g.font = '900 110px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P.A NATION', w / 2, h / 2 + 6); }) }));
   sign.position.set(0, 3.3, 3.02); gb.add(sign);
   for (let k = -3; k <= 3; k++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1), new THREE.MeshStandardMaterial({ color: 0x9fb6cf, emissive: 0x2a3a4a, roughness: .2, metalness: .4 })); w.position.set(k * 2.6, 1.6, 3.02); gb.add(w); }
+}
+
+const markC = scene.children.length;
+const hqTrees = scene.children.slice(markA, markB), hqBuilding = scene.children.slice(markB, markC);
+
+/* ---------- Thèmes : siège P.A Nation, ville, village ---------- */
+const THEME = ['hq', 'hq', 'hq', 'hq', 'hq', 'hq', 'hq', 'hq', 'city', 'city', 'city', 'city', 'city', 'city', 'city', 'city', 'city', 'village', 'city', 'city', 'city', 'city', 'village', 'village'];
+const cityG = new THREE.Group(), villageG = new THREE.Group(); scene.add(cityG, villageG);
+{ /* ville : tours aux fenêtres éclairées */
+  const winTex = tex(128, 256, (g, w, h) => { g.fillStyle = '#121722'; g.fillRect(0, 0, w, h); for (let y = 8; y < h; y += 16) for (let x = 6; x < w; x += 14) { const on = rnd() < .55; g.fillStyle = on ? (rnd() < .5 ? '#ffd98a' : '#cfe3ff') : '#1d2433'; g.fillRect(x, y, 8, 10); } });
+  winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
+  const roofM = new THREE.MeshStandardMaterial({ color: 0x20242e, roughness: .7 });
+  const tower = (x, z, w, d, h) => { const m = new THREE.MeshStandardMaterial({ map: winTex.clone(), emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: .55, roughness: .4, metalness: .3 }); m.map.needsUpdate = true; m.map.repeat.set(Math.max(1, w / 3), Math.max(1, h / 6)); const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [m, m, roofM, roofM, m, m]); b.position.set(x, h / 2, z); b.castShadow = true; cityG.add(b); };
+  for (let k = 0; k < 7; k++) { tower(-LW / 2 - 7 - rnd() * 3, -LH / 2 + 3 + k * 5.2, 4 + rnd() * 3, 4 + rnd() * 2, 8 + rnd() * 16); tower(LW / 2 + 7 + rnd() * 3, -LH / 2 + 3 + k * 5.2, 4 + rnd() * 3, 4 + rnd() * 2, 8 + rnd() * 16); }
+  for (let k = -3; k <= 3; k++) tower(k * 6, -LH / 2 - 10 - rnd() * 4, 5, 5, 14 + rnd() * 18);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(6, 120), new THREE.MeshStandardMaterial({ color: 0x24262c, roughness: .95 })); road.rotation.x = -Math.PI / 2; road.position.set(-LW / 2 - 3.2, -.1, 0); cityG.add(road);
+  const road2 = road.clone(); road2.position.x = LW / 2 + 3.2; cityG.add(road2);
+}
+{ /* village : cases, palmiers, terre rouge */
+  const earth = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color: 0xc9925a, roughness: 1 })); earth.rotation.x = -Math.PI / 2; earth.position.y = -.11; earth.receiveShadow = true; villageG.add(earth);
+  const clay = new THREE.MeshStandardMaterial({ color: 0xb8743d, roughness: .95 }), thatch = new THREE.MeshStandardMaterial({ color: 0xcaa257, roughness: 1, flatShading: true }), door = new THREE.MeshStandardMaterial({ color: 0x2b170a });
+  const hut = (x, z, s) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); const w = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.6, 1.8, 18), clay); w.position.y = .9; w.castShadow = true; g.add(w); const r = new THREE.Mesh(new THREE.ConeGeometry(2.2, 2, 18), thatch); r.position.y = 2.8; r.castShadow = true; g.add(r); const d = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1.2), door); d.position.set(0, .6, 1.58); g.add(d); g.lookAt(0, 0, 0); villageG.add(g); };
+  const palmM = new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: 1 }), frond = new THREE.MeshStandardMaterial({ color: 0x5f9a3c, side: THREE.DoubleSide, flatShading: true });
+  const palm = (x, z, h) => { const g = new THREE.Group(); g.position.set(x, 0, z); const t = new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, h, 7), palmM); t.position.y = h / 2; t.rotation.z = .08; t.castShadow = true; g.add(t); for (let k = 0; k < 8; k++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(.5, 2.6), frond); f.position.set(0, h, 0); f.rotation.set(-1.1, k / 8 * Math.PI * 2, 0, 'YXZ'); f.translateY(1.2); g.add(f); } villageG.add(g); };
+  for (let k = 0; k < 6; k++) { hut(-LW / 2 - 5 - rnd() * 3, -LH / 2 + 3 + k * 6, .9 + rnd() * .4); hut(LW / 2 + 5 + rnd() * 3, -LH / 2 + 4 + k * 6, .9 + rnd() * .4); }
+  for (let k = -2; k <= 2; k++) hut(k * 5.5, -LH / 2 - 7 - rnd() * 3, 1.1);
+  for (let k = 0; k < 10; k++) { palm(-LW / 2 - 2 - rnd() * 1.5, -LH / 2 + 1 + k * 3.6, 4 + rnd() * 2); palm(LW / 2 + 2 + rnd() * 1.5, -LH / 2 + 2 + k * 3.6, 4 + rnd() * 2); }
+}
+const laterite = tex(512, 512, (g, w, h) => { g.fillStyle = '#a5562d'; g.fillRect(0, 0, w, h); for (let i = 0; i < 12000; i++) { g.fillStyle = rnd() < .5 ? 'rgba(255,200,150,.08)' : 'rgba(60,20,5,.12)'; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } }, [4, 7]);
+let curTheme = '';
+function setTheme(th) {
+  if (th === curTheme) return; curTheme = th;
+  hqTrees.forEach((o) => (o.visible = th !== 'village')); hqBuilding.forEach((o) => (o.visible = th === 'hq'));
+  cityG.visible = th === 'city'; villageG.visible = th === 'village'; grass.visible = th !== 'village';
+  lot.material.map = th === 'village' ? laterite : asphalt; lot.material.needsUpdate = true;
+  const bg = th === 'city' ? 0x161c2b : th === 'village' ? 0xe9c48c : 0x0e1118; scene.background.set(bg); scene.fog.color.set(bg);
+  scene.fog.near = th === 'village' ? 40 : 45; scene.fog.far = th === 'village' ? 120 : 110;
+  sun.intensity = th === 'village' ? 3 : th === 'city' ? 1.8 : 2.4; sun.color.set(th === 'village' ? 0xffe0b0 : 0xfff0d8);
 }
 
 /* ---------- Véhicules ---------- */
@@ -105,6 +145,7 @@ let spotMesh = null, spotMat = null;
 function paintLine(x1, z1, x2, z2, w) { const len = Math.hypot(x2 - x1, z2 - z1), m = new THREE.Mesh(new THREE.PlaneGeometry(w || .1, len), lineM); m.rotation.x = -Math.PI / 2; m.rotation.z = -Math.atan2(x2 - x1, z2 - z1); m.position.set((x1 + x2) / 2, .012, (z1 + z2) / 2); levelGroup.add(m); }
 function bayLines(cx, cz, a) { const hw = (PK.CW + 16) / 2 * S2W, hh = (PK.CH + 18) / 2 * S2W, c = Math.cos(a), s = Math.sin(a); const P = (lx, lz) => [cx + lx * c - lz * s, cz + lx * s + lz * c]; const A = P(-hw, -hh), B = P(-hw, hh), C = P(hw, -hh), D = P(hw, hh); paintLine(A[0], A[1], B[0], B[1]); paintLine(C[0], C[1], D[0], D[1]); }
 function buildLevel(i) {
+  setTheme(THEME[i] || 'hq');
   while (levelGroup.children.length) { const o = levelGroup.children.pop(); o.traverse((m) => { if (m.geometry && !m.geometry.userData.keep) m.geometry.dispose(); }); }
   const d = PK.LV[i];
   for (let z = 300; z < PK.H; z += 34) paintLine(0, wz(z), 0, wz(z + 18), .12);
@@ -163,7 +204,7 @@ const ov = $('ov'), card = $('card');
 function hide() { ov.classList.remove('show'); }
 function show(stars) {
   const x = t(); ov.classList.add('show');
-  if (state === 'menu') card.innerHTML = `<h2>P.A <b>Parking</b> 3D</h2><p>${x.start}<br><small>${x.tip}</small></p><div class="lv">${PK.LV.map((_, i) => `<button type="button" data-l="${i}">${i + 1}<small>${'★'.repeat(best[i] || 0) || '·'}</small><span class="nm">${x.names[i]}</span></button>`).join('')}</div><div class="row"><button class="main" type="button" data-a="go">${x.go}</button></div><p class="foot">© 2026 P.A Nation · ${x.free} · <a href="../univers/">${x.more}</a> · <a href="classique/">${x.classic}</a></p>`;
+  if (state === 'menu') card.innerHTML = `<h2>P.A <b>Parking</b> 3D</h2><p>${x.start}<br><small>${x.tip}</small></p><div class="lv">${PK.LV.map((_, i) => `<button type="button" data-l="${i}">${i + 1}<small>${'★'.repeat(best[i] || 0) || '·'}</small><span class="nm">${['hq', 'city', 'village'].indexOf(THEME[i]) === 1 ? '🏙️ ' : THEME[i] === 'village' ? '🛖 ' : ''}${x.names[i]}</span></button>`).join('')}</div><div class="row"><button class="main" type="button" data-a="go">${x.go}</button></div><p class="foot">© 2026 P.A Nation · ${x.free} · <a href="../univers/">${x.more}</a> · <a href="classique/">${x.classic}</a></p>`;
   else if (state === 'win') { const last = lvl === PK.LV.length - 1; card.innerHTML = `<h2>${x.ok}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><p>${x.lvl} ${lvl + 1} · ${x.names[lvl]}<br>${x.time} : ${elapsed.toFixed(1)} s</p>${last ? `<p>${x.done}</p>` : ''}<div class="row"><button type="button" data-a="retry">${x.retry}</button>${last ? `<button class="main" type="button" data-a="menu">${x.levels}</button>` : `<button class="main" type="button" data-a="next">${x.next}</button>`}</div>`; }
   else card.innerHTML = `<h2>${x.crash}</h2><p>${x.crashP}</p><div class="row"><button type="button" data-a="menu">${x.levels}</button><button class="main" type="button" data-a="retry">${x.retry}</button></div>`;
   const f = card.querySelector('.main'); if (f) setTimeout(() => f.focus(), 30);

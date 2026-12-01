@@ -29,7 +29,23 @@
    // 15 Épi en marche arrière
    { s: [300, 110, P], p: [110, 470, P + 0.55], o: [car(57, 438, P + 0.55, '#c0392b'), car(163, 502, P + 0.55, '#2980b9'), cone(300, 470), cone(330, 470)], t: [10, 18] },
    // 16 Final VIP : slalom puis créneau à droite
-   { s: [200, 650, 0], p: [356, 150, 0], o: [cone(150, 540), cone(120, 540), cone(90, 540), cone(250, 430), cone(280, 430), cone(310, 430), cone(150, 320), cone(120, 320), cone(90, 320), car(356, 66, 0, '#f39c12'), car(356, 234, 0, '#8e44ad'), wall(396, 350, 8, 700)], t: [16, 28] }
+   { s: [200, 650, 0], p: [356, 150, 0], o: [cone(150, 540), cone(120, 540), cone(90, 540), cone(250, 430), cone(280, 430), cone(310, 430), cone(150, 320), cone(120, 320), cone(90, 320), car(356, 66, 0, '#f39c12'), car(356, 234, 0, '#8e44ad'), wall(396, 350, 8, 700)], t: [16, 28] },
+ // 17 Rue de la ville : créneau à droite entre deux voitures, trottoir
+ { s: [150, 650, 0], p: [356, 370, 0], o: [car(356, 230, 0, '#e74c3c'), car(356, 512, 0, '#3498db'), wall(396, 350, 8, 700), cone(200, 470), cone(200, 270)], t: [12, 22] },
+ // 18 Marché du village : en bataille entre les étals
+ { s: [200, 650, 0], p: [200, 120, 0], o: [wall(120, 120, 60, 90), wall(280, 120, 60, 90), wall(70, 330, 120, 20), wall(330, 330, 120, 20), cone(200, 470)], t: [10, 18] },
+ // 19 Ruelle : couloir étroit puis virage à droite
+ { s: [90, 650, 0], p: [320, 110, P / 2], o: [wall(30, 420, 16, 460), wall(150, 470, 16, 360), wall(250, 200, 300, 16), cone(320, 300)], t: [14, 24] },
+ // 20 Rond-point : contourner l'îlot et se garer en marche arrière
+ { s: [200, 650, 0], p: [200, 100, P], o: [cone(200, 330), cone(170, 350), cone(230, 350), cone(160, 380), cone(240, 380), cone(170, 410), cone(230, 410), cone(200, 430), car(132, 100, P, '#16a085'), car(268, 100, P, '#f1c40f')], t: [14, 24] },
+ // 21 Station-service : place en épi entre les pompes
+ { s: [100, 650, 0], p: [300, 230, 0.6], o: [wall(230, 200, 30, 30), wall(370, 270, 30, 30), car(330, 120, 0.6, '#9b59b6'), cone(120, 400), cone(160, 400)], t: [10, 18] },
+ // 22 Parking souterrain : piliers
+ { s: [200, 650, 0], p: [300, 150, 0], o: [wall(250, 150, 20, 20), wall(350, 150, 20, 20), wall(150, 150, 20, 20), wall(250, 350, 20, 20), wall(150, 350, 20, 20), wall(350, 350, 20, 20), car(200, 150, 0, '#7f8c8d'), car(100, 150, 0, '#34495e'), wall(200, 20, 400, 16)], t: [12, 22] },
+ // 23 Allée du village : slalom entre les cases
+ { s: [200, 650, 0], p: [80, 110, 0], o: [wall(110, 520, 140, 40), wall(290, 400, 140, 40), wall(110, 280, 140, 40), cone(300, 200), cone(270, 200), car(150, 110, 0, '#c0392b')], t: [14, 24] },
+ // 24 Grand final : slalom puis créneau en marche arrière à gauche
+ { s: [300, 650, 0], p: [44, 200, 0], o: [cone(250, 540), cone(280, 540), cone(310, 540), cone(150, 430), cone(120, 430), cone(90, 430), car(44, 82, 0, '#e67e22'), car(44, 318, 0, '#2c3e50'), wall(4, 350, 8, 700), cone(250, 320), cone(280, 320)], t: [16, 28] }
   ];
   const corners = (o) => { const c = Math.cos(o.a), s = Math.sin(o.a), hw = o.w / 2, hh = o.h / 2; return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [o.x + x * c - y * s, o.y + x * s + y * c]); };
   function sat(A, B) {
