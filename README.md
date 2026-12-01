@@ -60,6 +60,19 @@ Les prochaines étapes sont suivies publiquement dans les [Issues](https://githu
 
 Chaque dépôt applique : aucune donnée personnelle collectée, dépendances minimales, politique de sécurité du contenu (CSP) sur les pages web, tests automatisés à chaque modification. Voir [SECURITY.md](SECURITY.md).
 
+## Mon activité sur GitHub
+
+<div align="center">
+
+[![Streak de Prosper](https://streak-stats.demolab.com?user=Pros98&theme=dark&hide_border=true&date_format=j%20M%5B%20Y%5D&locale=fr)](https://github.com/Pros98)
+
+[![Statistiques de Prosper](https://github-readme-stats.vercel.app/api?username=Pros98&show_icons=true&theme=dark&hide_border=true&locale=fr&count_private=true)](https://github.com/Pros98)
+[![Langages les plus utilisés](https://github-readme-stats.vercel.app/api/top-langs/?username=Pros98&layout=compact&theme=dark&hide_border=true&locale=fr)](https://github.com/Pros98)
+
+*Deuxième compte : [aprosper889-cmd](https://github.com/aprosper889-cmd)*
+
+</div>
+
 ---
 
 <sub>© 2026 P.A Nation. Contenus créatifs (dont Zuno, ses personnages et Alien Command) : tous droits réservés — voir [LICENSE](LICENSE). Outil Python : licence MIT.</sub>

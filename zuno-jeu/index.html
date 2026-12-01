@@ -30,7 +30,7 @@ p{margin:6px 0;font-size:17px;line-height:1.4}
 </head>
 <body>
 <canvas id="c" aria-label="Zone de jeu : Zuno attrape des graines de couleur"></canvas>
-<div class="top"><button id="lang" aria-label="Changer de langue">EN</button><button id="snd" aria-label="Son activé ou coupé">🔊</button></div>
+<div class="top"><button id="pause" aria-label="Pause" hidden>⏸</button><button id="home" aria-label="Menu" hidden>🏠</button><button id="lang" aria-label="Changer de langue">EN</button><button id="snd" aria-label="Son activé ou coupé">🔊</button></div>
 
 <div class="ov" id="start"><div class="panel">
   <h1>Zuno</h1><div class="sub" data-t="sub">La pluie de graines</div><span class="pa-motto" translate="no" style="display:block;font-size:11px;letter-spacing:.12em;font-weight:700;opacity:.85;margin:2px 0 8px">THINK BEYOND. CREATE DIFFERENTLY. BUILD YOUR LEGACY.</span><span class="pa-sig" translate="no" style="display:block;font-size:10.5px;opacity:.72;margin-top:2px">© 2026 P.A Nation · Prosper · Code sous licence MIT</span>
@@ -65,6 +65,7 @@ const COLORS=[
  {id:"jaune",fr:"JAUNES",en:"YELLOW",nfr:"jaune",nen:"yellow",c:"#facc15",shape:"star"},
  {id:"violet",fr:"VIOLETTES",en:"PURPLE",nfr:"violette",nen:"purple",c:"#a855f7",shape:"moon"},
  {id:"orange",fr:"ORANGE",en:"ORANGE",nfr:"orange",nen:"orange",c:"#fb923c",shape:"circle"}];
+let paused=false;
 let L=(function(){try{var q=new URLSearchParams(location.search).get("lang")||"";q=q.toLowerCase().slice(0,2);if(q==="fr")return "fr";if(q)return "en";return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){return "fr"}})();
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]);
  document.getElementById("lang").textContent=L==="fr"?"EN":"FR";
@@ -83,9 +84,12 @@ function lvlChips(){const h=Array.from({length:MAXL},(_,i)=>`<button type="butto
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b||b.disabled)return;LVL=+b.dataset.lv;lvlChips()});
 let run=false,zx=0,tx=0,seeds=[],parts=[],fruits=[],target,round,got,streak,best,total,msg=null,keys={},tSpawn=0,last=0,order=[];
 function newTarget(){target=order[round%order.length];msg={txt:`${T[L].catch} ${L==="fr"?target.fr:target.en} !`,col:target.c,t:2.2}}
-function start(){order=[...COLORS].sort(()=>Math.random()-.5);round=0;got=0;streak=0;best=0;total=0;seeds=[];parts=[];fruits=[];zx=tx=W/2;run=true;
+function start(){order=[...COLORS].sort(()=>Math.random()-.5);round=0;got=0;streak=0;best=0;total=0;seeds=[];parts=[];fruits=[];zx=tx=W/2;run=true;paused=false;pz.textContent="⏸";pz.hidden=false;hm.hidden=false;
  document.getElementById("start").classList.add("hide");document.getElementById("end").classList.add("hide");newTarget();tone(523,.1)}
+const pz=document.getElementById("pause"),hm=document.getElementById("home");
 document.getElementById("go").onclick=start;document.getElementById("again").onclick=start;
+pz.onclick=()=>{if(!run)return;paused=!paused;pz.textContent=paused?"▶️":"⏸"};
+hm.onclick=()=>{run=false;paused=false;pz.hidden=true;hm.hidden=true;seeds=[];document.getElementById("end").classList.add("hide");document.getElementById("start").classList.remove("hide");lvlChips()};
 addEventListener("pointermove",e=>{tx=e.clientX});addEventListener("pointerdown",e=>{tx=e.clientX});
 addEventListener("keydown",e=>{keys[e.key]=1});addEventListener("keyup",e=>{keys[e.key]=0});
 
@@ -126,7 +130,7 @@ let happyT=0;
 function loop(ts){const t=ts/1000,dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  sky(t);tree();
  const S=Math.min(1,Math.max(.6,H/800)),zy=H-95*S;
- if(run){
+ if(run&&!paused){
   if(keys.ArrowLeft)tx-=520*dt;if(keys.ArrowRight)tx+=520*dt;tx=Math.max(60,Math.min(W-60,tx));zx+=(tx-zx)*Math.min(1,dt*10);
   tSpawn-=dt;const speed=(95+LVL*13+round*13)*S;
   if(tSpawn<=0){tSpawn=Math.max(.45,1.2-LVL*.06-round*.08);const good=Math.random()<Math.max(.3,.5-LVL*.03);const k=good?target:COLORS.filter(q=>q!==target)[Math.floor(Math.random()*5)];
@@ -151,6 +155,7 @@ function loop(ts){const t=ts/1000,dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   for(let i=0;i<PER_ROUND;i++){x.fillStyle=i<got?target.c:"#e2e8f0";x.beginPath();x.arc(80+i*22,58,7,0,7);x.fill()}
   x.fillStyle="#7c5ce0";x.font="bold 14px Trebuchet MS,Verdana";x.fillText(`${T[L].lvl} ${LVL} · ${round+1}/${ROUNDS}`,80+PER_ROUND*22+6,63)}
  if(msg&&msg.t>0){msg.t-=dt;x.globalAlpha=Math.min(1,msg.t*2);x.font=`bold ${Math.round(Math.min(34*S,W/15))}px Trebuchet MS,Verdana`;x.textAlign="center";x.lineWidth=7;x.strokeStyle="#fff";x.strokeText(msg.txt,W/2,H*.3);x.fillStyle=msg.col;x.fillText(msg.txt,W/2,H*.3);x.globalAlpha=1}
+ if(paused&&run){x.fillStyle="rgba(27,22,64,.55)";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="center";x.font=`bold ${Math.round(Math.min(46,W/12))}px Trebuchet MS,Verdana`;x.fillText(L==="fr"?"Pause":"Paused",W/2,H*.46);x.font="18px Trebuchet MS,Verdana";x.fillText(L==="fr"?"Touche ▶️ pour continuer":"Tap ▶️ to continue",W/2,H*.46+40)}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 lvlChips();
