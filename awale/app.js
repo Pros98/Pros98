@@ -21,10 +21,13 @@ const T = {
     cap: 'Prise de ', seeds: ' graines', lvlWin: 'Niveau réussi ! ⭐', lvlLose: 'Presque ! Essaie encore.', next: 'Niveau suivant',
     retry: 'Rejouer', again: 'Nouvelle partie', toMenu: 'Menu', allDone: 'Tu as conquis tout le village ! 👑',
     level: 'Niveau', locked: 'Verrouillé', sndOn: 'Son activé', sndOff: 'Son coupé',
-    lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
-    opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'Le Grand Maître'],
-    story: ["Le petit malin d'Amanvi : il joue vite, parfois trop vite.", "La reine des graines de Goumère : elle compte tout, tout le temps.", "Le plus fort de Sorobango : il ne laisse rien au hasard.", "La Tantie du marché de Tabagne : elle négocie chaque graine.", "Le sage de Sandégué : patient comme le baobab.", "La stratège d'Assuéfry : elle prépare ses prises trois coups à l'avance.", "Le poète de Transua : calme, précis, élégant.", "Le champion des fêtes de Kouassi-Datékro.", "La gardienne des récoltes de Koun-Fao : elle ne perd jamais une graine.", "Le grand penseur de Tanda : il voit loin.", "Le maître de Bondoukou : très peu l'ont battu.", "La légende du Gontougo. Bonne chance !"],
-    greet: 'Bonjour, viens jouer avec moi !', challenge: 'Défi', legend: 'Personnages imaginaires : les plus forts joueurs de chaque village.',
+    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou"],
+    opp: ["Nanan Adjoumani", "Koffi", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Tanti Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé"],
+    title: ["Chef abron d'Amanvi", "Le malin du marché", "La reine des semailles rapides", "Le pêcheur patient", "Le planteur d'igname", "Le conteur", "Le jeune champion de l'école", "La tantie du maquis", "Le sage forgeron", "La tisserande", "Le gardien des traditions", "Le Grand Maître du Gontougo"],
+    story: ["Issu d'une lignée venue du Ghana actuel au temps du royaume abron, il est le meilleur joueur d'Amanvi. Il accueille chaque visiteur par une partie, avec calme et respect.", "Commerçant rusé, il compte plus vite que tout le monde et ne laisse jamais passer une bonne affaire.", "Elle sème si vite qu'on voit à peine ses mains. Gare à ceux qui la croient distraite !", "Au bord de l'eau, il a appris à attendre le bon moment. Il ne se presse jamais.", "Ses champs d'igname sont les plus beaux de Sandégué : il prépare ses coups comme ses récoltes, longtemps à l'avance.", "Il raconte une histoire à chaque coup… pendant que ses graines avancent en silence.", "Premier de sa classe, il rêve de battre tous les anciens du Gontougo.", "Dans son maquis, rien n'est gratuit : chaque graine se paie ! Elle ne fait jamais crédit.", "Au rythme de son marteau, il réfléchit longtemps et frappe juste.", "Elle tisse ses coups comme ses pagnes : fil après fil, sans un seul faux pas.", "Il connaît toutes les règles anciennes et ne pardonne aucune erreur.", "Le dernier défi : le plus fort joueur de toute la région. Seuls les vrais champions l'ont battu."],
+    trait: ["Patient : idéal pour apprendre.", "Gourmand : il prend toujours la plus grosse prise du moment.", "Rapide : elle joue presque sans attendre.", "Prudent : il garde ses graines à l'abri.", "Prévoyant : il voit 3 coups à l'avance.", "Bavard : il commente toute la partie.", "Ambitieux : il attaque sans relâche.", "Dure en affaires : elle ne rate aucune prise.", "Réfléchi : il prend son temps pour frapper fort.", "Précise : presque aucune erreur.", "Redoutable : il calcule très loin.", "Le plus fort : il calcule le plus loin de tous."],
+    fact: ["Le royaume abron du Gyaman, fondé à la fin du XVIIe siècle, s'étendait sur le nord-est de la Côte d'Ivoire et le nord-ouest du Ghana actuels.", "Chez les Akan, Kofi (Koffi) est le prénom donné à un garçon né un vendredi.", "Akua (Akoua) est un prénom akan donné à une fille née un mercredi.", "Gouméré, aussi appelée Gombélé, est une sous-préfecture du département de Bondoukou.", "Les Akan du Ghana, de Côte d'Ivoire et du Togo donnent souvent un prénom selon le jour et l'ordre de naissance.", "Chez les Fanti du Ghana, un garçon né un mardi s'appelle Kobena.", "Kwaku (Kouakou) est, chez les Akan, le prénom d'un garçon né un mercredi.", "Amanvi et Tabagne sont voisins : Tabagne se trouve à environ 8 km à l'est d'Amanvi.", "Amanvi est une sous-préfecture du département de Tanda, dans la région du Gontougo.", "Sorobango est une sous-préfecture du département de Bondoukou.", "Hérébo, village de la sous-préfecture de Gouméré, se trouve à environ 9 km d'Amanvi.", "Bondoukou, à environ 420 km au nord-est d'Abidjan, est devenue un grand centre de commerce et d'islam."],
+    greet: 'Bonjour, viens jouer avec moi !', challenge: 'Défi', legend: 'Personnages imaginaires inspirés des prénoms et de la région ; les faits culturels sont vérifiés.', face: 'Affronter', factT: 'Le saviez-vous ?', traitT: 'Particularité',
     friend: 'Ton ami', onlineT: 'En ligne avec un ami', create: 'Créer une partie', join: 'Rejoindre', codeL: 'Code à 6 chiffres', yourCode: 'Ton code de partie', waiting: "En attente de ton ami… Donne-lui ce code.", share: 'Partager le lien', copied: 'Lien copié', connecting: 'Connexion…', connected: 'Ami connecté ! La partie commence.', lost: "Ton ami s'est déconnecté.", badCode: 'Code introuvable ou partie déjà pleine.', netErr: 'Connexion impossible pour le moment. Vérifie Internet et réessaie.', friendTurn: 'Au tour de ton ami', youWin: 'Tu gagnes ! 🎉', friendWins: 'Ton ami gagne', cancel: 'Annuler', onlineNote: 'Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.',
     welcome: 'Bienvenue à', hint: 'Conseil', hintT: "Conseil de l'ancien", tapAgain: 'Touche encore pour jouer', lands: 'Dernière graine', willCap: 'Prise : +',
     opts: 'Réglages', preview: 'Aperçu du coup', on: 'Oui', off: 'Non', amb: 'Ambiance', auto: 'Auto', day: 'Jour', night: 'Nuit', freePlace: 'Bondoukou',
@@ -46,10 +49,13 @@ const T = {
     cap: 'Captured ', seeds: ' seeds', lvlWin: 'Level complete! ⭐', lvlLose: 'So close! Try again.', next: 'Next level',
     retry: 'Play again', again: 'New game', toMenu: 'Menu', allDone: 'You conquered the whole village! 👑',
     level: 'Level', locked: 'Locked', sndOn: 'Sound on', sndOff: 'Sound off',
-    lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
-    opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'The Grand Master'],
-    story: ["The little trickster of Amanvi: he plays fast, sometimes too fast.", "The seed queen of Goumère: she counts everything, all the time.", "The strongest player in Sorobango: he leaves nothing to chance.", "The market Tantie of Tabagne: she bargains for every seed.", "The sage of Sandégué: patient as the baobab.", "The strategist of Assuéfry: she plans her captures three moves ahead.", "The poet of Transua: calm, precise, elegant.", "The festival champion of Kouassi-Datékro.", "The harvest keeper of Koun-Fao: she never loses a seed.", "The great thinker of Tanda: he sees far ahead.", "The master of Bondoukou: very few have beaten him.", "The legend of Gontougo. Good luck!"],
-    greet: 'Hello, come and play with me!', challenge: 'Challenge', legend: 'Imaginary characters: the strongest players of each village.',
+    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou"],
+    opp: ["Nanan Adjoumani", "Koffi", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Auntie Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé"],
+    title: ["Abron chief of Amanvi", "The market trickster", "The queen of fast sowing", "The patient fisherman", "The yam farmer", "The storyteller", "The young school champion", "The maquis auntie", "The wise blacksmith", "The weaver", "The keeper of traditions", "The Grand Master of Gontougo"],
+    story: ["From a lineage that came from present-day Ghana in the time of the Abron kingdom, he is the best player in Amanvi. He welcomes every visitor with a game, calmly and respectfully.", "A crafty trader, he counts faster than anyone and never misses a good deal.", "She sows so fast you can barely see her hands. Beware if you think she's distracted!", "By the water, he learned to wait for the right moment. He never hurries.", "His yam fields are the finest in Sandégué: he plans his moves like his harvests, long in advance.", "He tells a story with every move… while his seeds advance in silence.", "Top of his class, he dreams of beating every elder in Gontougo.", "In her maquis nothing is free: every seed has a price! She never gives credit.", "To the beat of his hammer, he thinks long and strikes true.", "She weaves her moves like her cloth: thread by thread, without a single slip.", "He knows every old rule and forgives no mistake.", "The final challenge: the strongest player in the whole region. Only true champions have beaten him."],
+    trait: ["Patient: perfect for learning.", "Greedy: always takes the biggest capture available.", "Fast: plays almost without waiting.", "Careful: keeps his seeds safe.", "Far-sighted: sees 3 moves ahead.", "Chatty: comments on the whole game.", "Ambitious: attacks relentlessly.", "Tough bargainer: never misses a capture.", "Thoughtful: takes his time to strike hard.", "Precise: almost no mistakes.", "Formidable: calculates very far ahead.", "The strongest: calculates further than anyone."],
+    fact: ["The Abron kingdom of Gyaman, founded in the late 17th century, stretched across what is now north-eastern Côte d'Ivoire and north-western Ghana.", "Among the Akan, Kofi (Koffi) is the name given to a boy born on a Friday.", "Akua (Akoua) is an Akan name given to a girl born on a Wednesday.", "Gouméré, also called Gombélé, is a sub-prefecture of the Bondoukou department.", "The Akan of Ghana, Côte d'Ivoire and Togo often name children after the day and order of their birth.", "Among the Fante of Ghana, a boy born on a Tuesday is named Kobena.", "Among the Akan, Kwaku (Kouakou) is the name of a boy born on a Wednesday.", "Amanvi and Tabagne are neighbours: Tabagne lies about 8 km east of Amanvi.", "Amanvi is a sub-prefecture of the Tanda department, in the Gontougo region.", "Sorobango is a sub-prefecture of the Bondoukou department.", "Hérébo, a village of the Gouméré sub-prefecture, lies about 9 km from Amanvi.", "Bondoukou, about 420 km north-east of Abidjan, became a major centre of trade and Islam."],
+    greet: 'Hello, come and play with me!', challenge: 'Challenge', legend: 'Imaginary characters inspired by local names and the region; cultural facts are verified.', face: 'Take the challenge', factT: 'Did you know?', traitT: 'Trait',
     friend: 'Your friend', onlineT: 'Online with a friend', create: 'Create a game', join: 'Join', codeL: '6-digit code', yourCode: 'Your game code', waiting: 'Waiting for your friend… Give them this code.', share: 'Share link', copied: 'Link copied', connecting: 'Connecting…', connected: 'Friend connected! The game starts.', lost: 'Your friend disconnected.', badCode: 'Code not found or game already full.', netErr: 'Unable to connect right now. Check your internet and try again.', friendTurn: "Your friend's turn", youWin: 'You win! 🎉', friendWins: 'Your friend wins', cancel: 'Cancel', onlineNote: 'Direct connection between your two devices. No personal data, no account.',
     welcome: 'Welcome to', hint: 'Hint', hintT: "Elder's advice", tapAgain: 'Tap again to play', lands: 'Last seed', willCap: 'Capture: +',
     opts: 'Settings', preview: 'Move preview', on: 'On', off: 'Off', amb: 'Mood', auto: 'Auto', day: 'Day', night: 'Night', freePlace: 'Bondoukou',
@@ -64,7 +70,15 @@ const T = {
 };
 /* Accueil en koulango : à remplir avec la phrase exacte fournie par le créateur (aucune traduction inventée). */
 const GREET_KOULANGO = '';
-const DEPTH = [0, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8];
+const LINES = {
+  fr: { cpuCap: ['Ces graines sont à moi !', 'Merci pour le cadeau !', "Tu ne l'as pas vue venir, celle-là !"], youCap: ['Bien joué !', 'Aïe… tu apprends vite !', 'Je vais m\'en souvenir !'], tale: ['Écoute bien cette histoire…', 'Patience, mon ami.', "Une graine après l'autre, on remplit le grenier."], cpuWin: 'Reviens quand tu veux, je t\'attends !', youWin: (v) => `Bravo ! ${v} s'incline devant toi.` },
+  en: { cpuCap: ['These seeds are mine!', 'Thanks for the gift!', "You didn't see that one coming!"], youCap: ['Well played!', 'Ouch… you learn fast!', "I'll remember that!"], tale: ['Listen to this story…', 'Patience, my friend.', 'One seed at a time fills the granary.'], cpuWin: 'Come back any time, I\'ll be waiting!', youWin: (v) => `Well done! ${v} bows to you.` }
+};
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+function say(text) { if (mode.kind !== 'level' || !text) return; const b = $('say'); b.innerHTML = `<b>${t().opp[mode.lvl]}</b>${text}`; b.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => (b.hidden = true), 2600); }
+const DEPTH = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8];
+/* style de chaque adversaire : g = gourmand (plus grosse prise), w = délai de réflexion (ms), r = part de coups au hasard */
+const STYLE = [{ w: 700, r: .35 }, { g: 1, w: 550 }, { w: 220 }, { w: 900 }, { w: 650 }, { w: 650, talk: 1 }, { w: 380 }, { g: 1, w: 500 }, { w: 1100 }, { w: 700 }, { w: 800 }, { w: 900 }];
 const LAST = DEPTH.length - 1;
 let L = (() => {
   try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {}
@@ -419,7 +433,7 @@ for (let k = 0; k < 4; k++) {
 }
 
 /* ---------------- Panneaux des villages (région du Gontougo) ---------------- */
-const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Goumère', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro'];
+const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Gouméré', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro'];
 const plankSide = new THREE.MeshStandardMaterial({ color: 0x6e4220, roughness: .9 });
 function signCanvas(lines, w, h, arrow) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
@@ -450,7 +464,7 @@ function signpost(x, z, rotY, names) {
   return g;
 }
 const postL = signpost(-8.4, -1.6, .35, ['Bondoukou', 'Tanda', 'Amanvi', 'Sorobango']);
-const postR = signpost(8.4, -1.6, -.35, ['Goumère', 'Koun-Fao', 'Transua', 'Sandégué']);
+const postR = signpost(8.4, -1.6, -.35, ['Gouméré', 'Koun-Fao', 'Transua', 'Sandégué']);
 /* Noms peints sur quelques cases */
 {
   const spots = [[17, 3.75], [16, 4.75], [17, 5.85], [17, 1.65], [16.5, 3.05], [19, .35], [22, 1.0], [21, 4.2], [21, 5.25], [21, 2.45], [26, 4.5]];
@@ -609,6 +623,7 @@ async function doMove(i) {
   }
   st = r.state;
   /* captures et fin de partie : on rapproche les graines de l'état final */
+  if (r.captured.length && mode.kind === 'level' && Math.random() < .7) say(pick(LINES[L][stBefore && stBefore.turn === 1 ? 'cpuCap' : 'youCap']));
   if (r.captured.length) { sfx.cap(); r.captured.forEach((c) => { cnt[c].classList.remove('cap'); void cnt[c].offsetWidth; cnt[c].classList.add('cap'); }); }
   await sync(); if (my !== gen) return;
   busy = false;
@@ -637,13 +652,20 @@ async function human(i) {
 async function cpuTurn() {
   const my = gen;
   while (!st.over && st.turn === 1 && my === gen) {
-    busy = true; render(); await wait(500);
-    const m = await think(A.clone(st), depth()); if (my !== gen) return;
+    const sty = mode.kind === 'level' ? STYLE[mode.lvl] : {};
+    busy = true; render(); await wait(sty.w || 500);
+    if (sty.talk && Math.random() < .5) say(pick(LINES[L].tale));
+    let m;
+    if (sty.g) { const ms = A.legalMoves(st); let best = -1, list = []; for (const c of ms) { const r = A.play(A.clone(st), c), g = r.state.store[1] - st.store[1]; if (g > best) { best = g; list = [c]; } else if (g === best) list.push(c); } m = best > 0 ? pick(list) : await think(A.clone(st), depth()); }
+    else if (sty.r && Math.random() < sty.r) { m = pick(A.legalMoves(st)); }
+    else m = await think(A.clone(st), depth());
+    if (my !== gen) return;
     if (m < 0) break; stBefore = A.clone(st); await doMove(m);
   }
   if (my === gen) { busy = false; render(); }
 }
 function finished() {
+  if (mode.kind === 'level') say(st.winner === 0 ? LINES[L].youWin(t().lv[mode.lvl]) : st.winner === 1 ? LINES[L].cpuWin : '');
   const x = t(), two = isTwo(); let text, a, b;
   if (two) { text = st.winner === -1 ? x.draw : names()[st.winner] + x.wins; a = [x.again, () => start(mode)]; b = [x.toMenu, openMenu]; sfx.win(); }
   else if (isOnline()) { const w = st.winner === me; w ? sfx.win() : sfx.lose(); text = st.winner === -1 ? x.draw : w ? x.youWin : x.friendWins; a = [x.again, () => { net.send({ t: 'again' }); start({ kind: 'online' }); }]; b = [x.toMenu, () => { net.close(); openMenu(); }]; }
@@ -669,7 +691,10 @@ function start(m) {
   if (m.kind !== 'online') { me = 0; } remoteQ.length = 0; fit();
   setWelcome(m.kind === 'level' ? t().lv[m.lvl] : t().freePlace);
   $('end').hidden = true; closeMenu(); resetSeeds(st); render();
-  if (m.kind === 'level') { const x = t(), ib = $('intro'); ib.innerHTML = `<small>${x.challenge} · ${x.lv[m.lvl]}</small><b>${x.opp[m.lvl]}</b><span>${x.story[m.lvl]}</span>`; ib.hidden = false; clearTimeout(start.it); start.it = setTimeout(() => (ib.hidden = true), 4200); } else $('intro').hidden = true;
+  if (m.kind === 'level') { const x = t(), k = m.lvl, ib = $('intro');
+    ib.innerHTML = `<div class="av av${k % 6}" aria-hidden="true">${k === 0 || k === 11 ? '<i>👑</i>' : ''}${x.opp[k].replace('Nanan ', '').replace('Tanti ', '').replace('Auntie ', '').charAt(0)}</div><small>${x.challenge} ${k + 1} · ${x.lv[k]}</small><b>${x.opp[k]}</b><em>${x.title[k]}</em><span>${x.story[k]}</span><p class="tr"><strong>${x.traitT}</strong> ${x.trait[k]}</p><p class="ft"><strong>${x.factT}</strong> ${x.fact[k]}</p><button type="button" class="cta" id="faceBtn">${x.face}</button>`;
+    ib.hidden = false; $('faceBtn').onclick = () => { ib.hidden = true; say(L === 'fr' ? 'Akwaba ! À toi de commencer.' : 'Akwaba! You go first.'); }; setTimeout(() => $('faceBtn').focus(), 60);
+  } else $('intro').hidden = true;
   window.__awk = { get state() { return st; }, get busy() { return busy; }, mode };
 }
 
@@ -787,8 +812,8 @@ function buildLevels() {
   x.lv.forEach((name, k) => {
     const b = document.createElement('button'); b.type = 'button';
     const open = k <= progress; b.disabled = !open; b.classList.toggle('done', k < progress);
-    b.innerHTML = `<b>${k < progress ? '⭐' : open ? k + 1 : '🔒'}</b><small>${name}</small><small class="op">${x.challenge} : ${x.opp[k]}</small>`;
-    b.title = x.opp[k] + ' — ' + x.story[k];
+    b.innerHTML = `<b>${k < progress ? '⭐' : open ? k + 1 : '🔒'}</b><small>${name}</small><small class="op">${x.opp[k]}</small>`;
+    b.title = x.opp[k] + ' — ' + x.title[k];
     b.setAttribute('aria-label', `${x.level} ${k + 1} · ${name} · ${x.challenge} ${x.opp[k]}${open ? '' : ' · ' + x.locked}`);
     b.addEventListener('click', () => start({ kind: 'level', lvl: k })); box.appendChild(b);
   });
