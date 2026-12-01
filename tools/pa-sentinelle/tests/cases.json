@@ -1,36 +1,221 @@
 {
  "urls": [
-  {"in": "https://www.paypal.com/signin", "level": "faible"},
-  {"in": "https://help.shopify.com/fr", "level": "faible"},
-  {"in": "https://open.spotify.com/album/5KdssnwtSOdDUFi3gkD8qG", "level": "faible"},
-  {"in": "https://radio-canada.ca", "level": "faible"},
-  {"in": "https://www.bnc.ca/particuliers", "level": "faible"},
-  {"in": "https://wikipedia.org", "level": "faible"},
-  {"in": "https://pros98.github.io/Pros98/", "level": "faible", "has": ["free_hosting"]},
-  {"in": "https://xn--pypal-4ve.com", "level": "danger", "has": ["punycode", "mixed_script", "confusable_brand"], "brand": "paypal"},
-  {"in": "https://netf1ix.com", "level": "danger", "has": ["confusable_brand"], "brand": "netflix"},
-  {"in": "http://paypa1-secure.xyz/login", "level": "danger", "brand": "paypal"},
-  {"in": "https://shopify.com.account-verify.top/login", "level": "danger", "has": ["brand_in_subdomain", "risky_tld"], "brand": "shopify"},
-  {"in": "http://www.google.com@evil.example/", "level": "danger", "has": ["userinfo_at"]},
-  {"in": "https://bnc.ca-verify.info", "level": "danger", "has": ["brand_in_subdomain"], "brand": "banquenationale"},
-  {"in": "https://desjardlns.com", "level": "prudence", "has": ["typosquat"], "brand": "desjardins"},
-  {"in": "https://shopiify.com/admin", "level": "prudence", "has": ["typosquat"], "brand": "shopify"},
-  {"in": "https://rnicrosoft-login.com", "level": "prudence", "brand": "microsoft"},
-  {"in": "http://3232235777/login", "has": ["ip_host"]},
-  {"in": "http://192.168.0.1/admin", "has": ["ip_host", "no_https"]},
-  {"in": "https://bit.ly/3abc", "has": ["shortener"]},
-  {"in": "https://example.com/redirect?url=https://evil.tk", "has": ["embedded_url"]},
-  {"in": "https://files.example.com/facture.pdf.exe", "has": ["double_extension"]},
-  {"in": "javascript:alert(1)", "level": "danger", "has": ["data_or_js_scheme"]},
-  {"in": "hxxps://paypal-secure-login.top/", "level": "danger", "brand": "paypal"}
+  {
+   "in": "https://www.paypal.com/signin",
+   "level": "faible"
+  },
+  {
+   "in": "https://help.shopify.com/fr",
+   "level": "faible"
+  },
+  {
+   "in": "https://open.spotify.com/album/5KdssnwtSOdDUFi3gkD8qG",
+   "level": "faible"
+  },
+  {
+   "in": "https://radio-canada.ca",
+   "level": "faible"
+  },
+  {
+   "in": "https://www.bnc.ca/particuliers",
+   "level": "faible"
+  },
+  {
+   "in": "https://wikipedia.org",
+   "level": "faible"
+  },
+  {
+   "in": "https://pros98.github.io/Pros98/",
+   "level": "faible",
+   "has": [
+    "free_hosting"
+   ]
+  },
+  {
+   "in": "https://xn--pypal-4ve.com",
+   "level": "danger",
+   "has": [
+    "punycode",
+    "mixed_script",
+    "confusable_brand"
+   ],
+   "brand": "paypal"
+  },
+  {
+   "in": "https://netf1ix.com",
+   "level": "danger",
+   "has": [
+    "confusable_brand"
+   ],
+   "brand": "netflix"
+  },
+  {
+   "in": "http://paypa1-secure.xyz/login",
+   "level": "danger",
+   "brand": "paypal"
+  },
+  {
+   "in": "https://shopify.com.account-verify.top/login",
+   "level": "danger",
+   "has": [
+    "brand_in_subdomain",
+    "risky_tld"
+   ],
+   "brand": "shopify"
+  },
+  {
+   "in": "http://www.google.com@evil.example/",
+   "level": "danger",
+   "has": [
+    "userinfo_at"
+   ]
+  },
+  {
+   "in": "https://bnc.ca-verify.info",
+   "level": "danger",
+   "has": [
+    "brand_in_subdomain"
+   ],
+   "brand": "banquenationale"
+  },
+  {
+   "in": "https://desjardlns.com",
+   "level": "prudence",
+   "has": [
+    "typosquat"
+   ],
+   "brand": "desjardins"
+  },
+  {
+   "in": "https://shopiify.com/admin",
+   "level": "prudence",
+   "has": [
+    "typosquat"
+   ],
+   "brand": "shopify"
+  },
+  {
+   "in": "https://rnicrosoft-login.com",
+   "level": "prudence",
+   "brand": "microsoft"
+  },
+  {
+   "in": "http://3232235777/login",
+   "has": [
+    "ip_host"
+   ]
+  },
+  {
+   "in": "http://192.168.0.1/admin",
+   "has": [
+    "ip_host",
+    "no_https"
+   ]
+  },
+  {
+   "in": "https://bit.ly/3abc",
+   "has": [
+    "shortener"
+   ]
+  },
+  {
+   "in": "https://example.com/redirect?url=https://evil.tk",
+   "has": [
+    "embedded_url"
+   ]
+  },
+  {
+   "in": "https://files.example.com/facture.pdf.exe",
+   "has": [
+    "double_extension"
+   ]
+  },
+  {
+   "in": "javascript:alert(1)",
+   "level": "danger",
+   "has": [
+    "data_or_js_scheme"
+   ]
+  },
+  {
+   "in": "hxxps://paypal-secure-login.top/",
+   "level": "danger",
+   "brand": "paypal"
+  }
  ],
  "messages": [
-  {"in": "Salut Prosper, on se voit demain à 14h pour le transfert à l'aéroport ? Merci !", "level": "faible", "urls": 0},
-  {"in": "Votre commande #1042 a été expédiée. Suivez-la sur https://www.canadapost-postescanada.ca/track", "level": "faible", "urls": 1},
-  {"in": "URGENT Postes Canada : votre colis est en attente. Payez les frais de 2,99 $ dans les 24h : https://postescanada-livraison.info/colis?id=88", "level": "danger", "signals": ["urgency", "payment", "authority", "account_problem"]},
-  {"in": "Shopify Support: Your store will be suspended. Verify your account at shopify-billing-update.com and send me the code you receive by SMS.", "level": "danger", "signals": ["credentials", "authority", "account_problem"]},
-  {"in": "Félicitations ! Vous avez gagné un iPhone. Payez seulement les frais avec une carte cadeau Google Play.", "level": "danger", "signals": ["too_good", "payment"]},
-  {"in": "Sorry, wrong number. Is this Daniel's number? By the way I invest in crypto, contact me on Telegram", "level": "danger", "signals": ["wrong_number", "payment", "secrecy"]},
-  {"in": "Bonjour, ici le service Desjardins. Activité inhabituelle sur votre compte. Confirmez votre NIP ici : desjardlns-securite.com/connexion", "level": "danger", "signals": ["credentials", "authority", "account_problem"]}
+  {
+   "in": "Salut Prosper, on se voit demain à 14h pour le transfert à l'aéroport ? Merci !",
+   "level": "faible",
+   "urls": 0
+  },
+  {
+   "in": "Votre commande #1042 a été expédiée. Suivez-la sur https://www.canadapost-postescanada.ca/track",
+   "level": "faible",
+   "urls": 1
+  },
+  {
+   "in": "URGENT Postes Canada : votre colis est en attente. Payez les frais de 2,99 $ dans les 24h : https://postescanada-livraison.info/colis?id=88",
+   "level": "danger",
+   "signals": [
+    "urgency",
+    "payment",
+    "authority",
+    "account_problem"
+   ]
+  },
+  {
+   "in": "Shopify Support: Your store will be suspended. Verify your account at shopify-billing-update.com and send me the code you receive by SMS.",
+   "level": "danger",
+   "signals": [
+    "credentials",
+    "authority",
+    "account_problem"
+   ]
+  },
+  {
+   "in": "Félicitations ! Vous avez gagné un iPhone. Payez seulement les frais avec une carte cadeau Google Play.",
+   "level": "danger",
+   "signals": [
+    "too_good",
+    "payment"
+   ]
+  },
+  {
+   "in": "Sorry, wrong number. Is this Daniel's number? By the way I invest in crypto, contact me on Telegram",
+   "level": "danger",
+   "signals": [
+    "wrong_number",
+    "payment",
+    "secrecy"
+   ]
+  },
+  {
+   "in": "Bonjour, ici le service Desjardins. Activité inhabituelle sur votre compte. Confirmez votre NIP ici : desjardlns-securite.com/connexion",
+   "level": "danger",
+   "signals": [
+    "credentials",
+    "authority",
+    "account_problem"
+   ]
+  },
+  {
+   "in": "Bonjour, notre banque a changé. Merci de régler la facture 2231 aujourd'hui sur notre nouveau compte, c'est urgent. Gardez cela confidentiel.",
+   "level": "prudence",
+   "signals": [
+    "bank_change",
+    "urgency",
+    "secrecy"
+   ]
+  },
+  {
+   "in": "Hello, our bank account has changed. Please pay invoice 88 immediately to the new bank account. Keep this confidential.",
+   "level": "prudence",
+   "signals": [
+    "bank_change",
+    "urgency",
+    "secrecy"
+   ]
+  }
  ]
 }

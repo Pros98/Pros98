@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "protected_brands": {
   "shopify": [
    "shopify.com",
@@ -429,7 +429,11 @@
     "ecrivez[- ]moi sur whatsapp",
     "contact me on (whatsapp|telegram)",
     "telegram",
-    "ajoute[sz]?[- ]moi sur whatsapp"
+    "ajoute[sz]?[- ]moi sur whatsapp",
+    "gardez (cela|ceci|ça|ca) (confidentiel|pour vous)",
+    "merci de garder (cela|ceci) confidentiel",
+    "keep (it|this) (confidential|private)",
+    "ne (pas )?appeler"
    ]
   },
   "account_problem": {
@@ -465,6 +469,23 @@
     "is this (still )?\\w+'s number",
     "c'est bien le numéro de",
     "c'est bien le numero de"
+   ]
+  },
+  "bank_change": {
+   "weight": 25,
+   "label_fr": "Changement de coordonnées bancaires (fraude au fournisseur)",
+   "label_en": "Change of bank details (supplier fraud)",
+   "patterns": [
+    "notre (banque|compte bancaire) a chang",
+    "nouveau(x)? compte(s)? (bancaire)?",
+    "nouveau rib",
+    "changement de (banque|rib|coordonnées bancaires|coordonnees bancaires)",
+    "coordonnées bancaires (ont )?(été )?(modifiées|modifiees|changées|changees|mises à jour|mises a jour)",
+    "our (bank|bank account) (has )?changed",
+    "new bank account",
+    "new account details",
+    "(bank|banking) details (have )?(changed|been updated)",
+    "updated (bank|banking) (details|information)"
    ]
   }
  },

@@ -7,6 +7,15 @@ On colle un SMS, un courriel, un message WhatsApp ou un lien. Sentinelle donne u
 
 > *« Apprenti codeur, comme apprenti sorcier. »* — Prosper, avec un clin d’œil
 
+## Nouveautés v2 (décembre 2026)
+
+- **4 moteurs locaux** : message ou lien, **numéro de téléphone** (indicatifs, numéros surtaxés 900, sans frais, plan ivoirien à 10 chiffres), **entreprise ou fournisseur** (courriel gratuit, domaine qui ne correspond pas, sosies, changement de coordonnées bancaires) et **« J'ai un problème »** (plans d'action : lien cliqué, mot de passe donné, argent envoyé, fournisseur qui change de banque, compte piraté, chantage).
+- **Contre-vérification multi-moteurs** en un clic : Google Safe Browsing, VirusTotal, URLVoid, ScamAdviser, WHOIS (ICANN), Google, Bing, DuckDuckGo, Google Maps, Registre des entreprises du Québec, Corporations Canada. Rien n'est envoyé tant que l'utilisateur ne clique pas.
+- Nouveau signal partagé Python + JavaScript : **changement de coordonnées bancaires** (fraude au fournisseur), et détection élargie des demandes de confidentialité.
+- Rapport copiable et imprimable (PDF), avis de l'utilisateur gardé sur l'appareil, guide d'utilisation, cas d'usage particuliers et entreprises, exemple complet, modèle d'entreprise envisagé, présentation du créateur.
+
+**Créé par P.A — fondateur de P.A Nation.**
+
 ## Pourquoi
 
 Les arnaques actuelles visent les petites entreprises et leurs clients : faux « Shopify Support », faux colis Postes Canada, faux virements Interac, sites sosies de banques. Sentinelle est pensé pour ce terrain (Canada, Québec, Côte d'Ivoire), avec des explications compréhensibles par tout le monde.

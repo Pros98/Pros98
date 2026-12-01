@@ -2,33 +2,54 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="P.A Sentinelle : détecteur d'arnaques et de liens piégés, 100 % hors ligne. Conçu par Prosper (P.A Nation).">
-<title>P.A Sentinelle — Détecteur d'arnaques hors ligne</title>
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="P.A Sentinelle : détecteur d'arnaques et de liens piégés pour particuliers et entreprises. Messages, liens, numéros, fournisseurs, plan d'action. Analyse 100 % locale. Créé par P.A — P.A Nation.">
+<meta property="og:title" content="P.A Sentinelle — votre garde du corps contre les arnaques">
+<meta property="og:description" content="Messages, liens, numéros de téléphone, fournisseurs : un verdict clair, des raisons expliquées et un plan d'action. Gratuit, analyse locale.">
+<title>P.A Sentinelle — Détecteur d'arnaques pour particuliers et entreprises</title>
 <style>
-:root{--bg:#07070a;--panel:#111117;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#9a927f;--ok:#7fc99a;--warn:#e0a84a;--bad:#e5604f}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,rgba(212,175,55,.10),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(212,175,55,.05),transparent 60%),var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
-.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+:root{--bg:#07070a;--panel:#111117;--line:#2a2618;--gold:#d4af37;--gold2:#f3d77a;--txt:#ece6d6;--mut:#a69e8a;--ok:#7fc99a;--warn:#e0a84a;--bad:#e5604f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(212,175,55,.12),transparent 60%),radial-gradient(900px 600px at -10% 105%,rgba(212,175,55,.06),transparent 60%),var(--bg);color:var(--txt);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;min-height:100vh}
+a{color:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.shield{width:54px;height:54px;flex:none}
-h1{margin:0;font-size:24px;letter-spacing:.2em;color:var(--gold)}
-.tag{color:var(--mut);font-size:13px;letter-spacing:.06em}
-.lang{margin-left:auto;display:flex;gap:6px}
-button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:8px 13px;font-size:14px}
-button:hover{border-color:var(--gold)}
-button.on,button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:700}
-button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.privacy{margin:16px 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(127,201,154,.06);color:#bfe6cc;font-size:13px}
+.shield{width:56px;height:56px;flex:none;filter:drop-shadow(0 6px 18px rgba(212,175,55,.25))}
+h1{margin:0;font-size:24px;letter-spacing:.22em;color:var(--gold)}
+.tag{color:var(--mut);font-size:13px;letter-spacing:.04em}
+.top-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:9px 14px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:42px}
+button:hover,.btn:hover{border-color:var(--gold)}
+button.on,button.gold,.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:800}
+button:focus-visible,textarea:focus-visible,input:focus-visible,.btn:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.hero{margin:22px 0 14px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.hero h2{font-size:clamp(26px,4.2vw,40px);line-height:1.12;margin:0;letter-spacing:.01em;text-transform:none;color:var(--txt)}
+.hero h2 em{font-style:normal;color:var(--gold2)}
+.hero p{color:var(--mut);margin:10px 0 0;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0d0d12;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold2)}.stat span{font-size:12px;color:var(--mut)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.privacy{margin:6px 0 18px;padding:10px 14px;border:1px solid rgba(127,201,154,.25);border-radius:12px;background:rgba(127,201,154,.06);color:#bfe6cc;font-size:13.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border-radius:999px;padding:9px 16px}
+.tabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;border:0;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:linear-gradient(160deg,#14141b,#0c0c11);border:1px solid var(--line);border-radius:16px;padding:18px}
-h2{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
-textarea{width:100%;min-height:190px;resize:vertical;background:#0a0a0e;border:1px solid #2f2a1c;border-radius:12px;color:var(--txt);padding:12px;font:inherit;font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.ex{font-size:12px;padding:6px 10px;color:var(--mut)}
+.card{background:linear-gradient(160deg,#14141b,#0c0c11);border:1px solid var(--line);border-radius:18px;padding:18px}
+h2,h3.h{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+textarea,input[type=text],input[type=tel],input[type=url],input[type=email],select{width:100%;background:#0a0a0e;border:1px solid #2f2a1c;border-radius:12px;color:var(--txt);padding:11px 12px;font:inherit;font-size:15px}
+textarea{min-height:190px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chk label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;cursor:pointer;background:#0d0d12;flex:1 1 230px}
+.chk input{accent-color:#d4af37;width:18px;height:18px;flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ex{font-size:12.5px;padding:6px 10px;color:var(--mut);min-height:34px}
 .gauge{display:flex;align-items:center;gap:18px}
 .ring{width:118px;height:118px;flex:none}
 .verdict{font-size:26px;font-weight:800;letter-spacing:.08em}
@@ -40,12 +61,35 @@ ul.find li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #221f15;
 .link{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
 .link .u{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all;color:var(--txt)}
 .pill{display:inline-block;font-size:11px;border-radius:20px;padding:1px 9px;border:1px solid currentColor;margin-left:6px}
+.eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.eng a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none;color:var(--txt);background:#0d0d12}
+.eng a:hover{border-color:var(--gold)}
+.engnote{font-size:12px;color:var(--mut);margin-top:6px}
 .advice li{margin:6px 0}
 .empty{color:var(--mut);font-size:14px}
-.how{margin-top:18px}
-.how p{color:var(--mut);margin:6px 0}
-footer{color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+.feed{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.feed button{min-height:36px;padding:6px 12px}
+.sec{margin-top:26px}
+.sec>h2{font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.uc{border:1px solid var(--line);border-radius:16px;padding:16px;background:#0d0d12}
+.uc b{display:block;color:var(--gold2);margin-bottom:4px;font-size:15.5px}
+.uc p{margin:0;color:var(--mut);font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0d0d12}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font-weight:800}
+.story{border-left:3px solid var(--gold);padding:4px 0 4px 16px}
+.story p{margin:8px 0;color:#d8d1bf}
+.story .q{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#0a0a0e;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);white-space:pre-wrap}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.plan th{color:var(--gold2);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.creator{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.mono{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:800 26px/1 Georgia,serif;color:#111;background:linear-gradient(160deg,#fbe7a1,#b8902c);box-shadow:0 0 0 3px #2a2618,0 10px 30px rgba(212,175,55,.25)}
+footer{color:var(--mut);font-size:12px;margin-top:28px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
 .sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media print{body{background:#fff;color:#000}.tabs,.top-r,.privacy,.sec,.feed,.row,#panes>section:not(.out),header .tag,.eng,.engnote{display:none!important}.card{border:1px solid #999;background:#fff}.verdict{color:#000}}
 </style>
 </head>
 <body>
@@ -55,38 +99,113 @@ footer{color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
     <path d="M32 4 56 14v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#0d0d12" stroke="url(#g)" stroke-width="2.6"/>
     <circle cx="32" cy="30" r="10" fill="none" stroke="url(#g)" stroke-width="2.4"/><circle cx="32" cy="30" r="3.6" fill="url(#g)"/>
     <path d="M18 30c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z" fill="none" stroke="url(#g)" stroke-width="1.6"/></svg>
-  <div><h1>P.A SENTINELLE</h1><div class="tag" data-t="tag">Détecteur d'arnaques et de liens piégés · par Prosper</div></div>
-  <div class="lang"><button id="bFr" class="on" type="button">FR</button><button id="bEn" type="button">EN</button></div>
+  <div><h1>P.A SENTINELLE</h1><div class="tag" data-t="tag">Créé par P.A · P.A Nation</div></div>
+  <div class="top-r"><a class="btn" href="#guide" data-t="guideBtn">Guide</a><button id="bFr" class="on" type="button">FR</button><button id="bEn" type="button">EN</button></div>
 </header>
-<div class="privacy" data-t="privacy">🔒 100 % hors ligne : votre texte est analysé dans ce navigateur. Aucun lien n'est ouvert, rien n'est envoyé sur Internet.</div>
 
-<div class="grid">
- <section class="card">
-  <h2 data-t="in">Message ou lien à vérifier</h2>
-  <label class="sr" for="inp">Message</label>
-  <textarea id="inp" spellcheck="false" placeholder="Collez ici un SMS, un courriel, un message WhatsApp ou un lien…"></textarea>
-  <div class="row"><button class="gold" id="go" type="button" data-t="go">Analyser</button><button id="clr" type="button" data-t="clr">Effacer</button></div>
-  <div class="row"><span class="tag" data-t="try">Essayer un exemple fictif :</span>
-   <button class="ex" type="button" data-ex="0">Colis</button><button class="ex" type="button" data-ex="1">Shopify</button><button class="ex" type="button" data-ex="2">Banque</button><button class="ex" type="button" data-ex="3">Lien sosie</button><button class="ex" type="button" data-ex="4">Normal</button></div>
- </section>
+<section class="hero">
+  <div><h2 data-t-html="heroT">Votre garde du corps <em>contre les arnaques</em>.</h2>
+  <p data-t="heroP">Collez un message, un lien, un numéro ou le courriel d'un fournisseur : Sentinelle donne un verdict clair, explique chaque raison et vous dit quoi faire. Pour les particuliers comme pour les entreprises.</p></div>
+  <div class="stats"><div class="stat"><b>4</b><span data-t="st1">moteurs d'analyse</span></div><div class="stat"><b>9</b><span data-t="st2">vérificateurs externes</span></div><div class="stat"><b>0</b><span data-t="st3">donnée envoyée</span></div></div>
+</section>
+<div class="privacy" data-t="privacy">🔒 Analyse 100 % locale : votre texte reste dans ce navigateur. Les boutons « contre-vérifier » n'ouvrent un service externe que si vous cliquez dessus.</div>
 
- <section class="card" aria-live="polite" id="out">
-  <h2 data-t="res">Résultat</h2>
-  <p class="empty" data-t="empty">Le verdict apparaîtra ici, avec chaque raison expliquée.</p>
- </section>
+<div class="tabs" role="tablist" aria-label="Moteurs">
+  <button type="button" role="tab" aria-selected="true" data-tab="msg" data-t="t1">💬 Message ou lien</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="tel" data-t="t2">📞 Numéro de téléphone</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="biz" data-t="t3">🏢 Entreprise ou fournisseur</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="sos" data-t="t4">🆘 J'ai un problème</button>
 </div>
 
-<section class="card how">
- <h2 data-t="howT">Comment il juge</h2>
- <p data-t="how1">Les liens : faux sosies de marques (lettres cyrilliques, « paypa1 », « rnicrosoft »), marque cachée au début du lien, « @ » trompeur, adresses IP, extensions à risque, liens raccourcis ou redirections, programmes déguisés.</p>
- <p data-t="how2">Le message : pression du temps, demande de code ou de mot de passe, paiement par carte-cadeau ou crypto, faux service client, gains trop beaux, demande de secret. Les combinaisons typiques d'arnaque font monter le score.</p>
- <p data-t="how3">Un score faible veut dire « aucun signal fort », jamais « sûr ». En cas de doute, contactez l'organisation par son numéro officiel.</p>
+<div id="panes">
+ <div class="grid" data-pane="msg">
+  <section class="card">
+   <h2 data-t="in">Message ou lien à vérifier</h2>
+   <label class="sr" for="inp">Message</label>
+   <textarea id="inp" spellcheck="false" placeholder="Collez ici un SMS, un courriel, un message WhatsApp ou un lien…"></textarea>
+   <div class="row"><button class="gold" id="go" type="button" data-t="go">Analyser</button><button id="clr" type="button" data-t="clr">Effacer</button></div>
+   <div class="row"><span class="tag" data-t="try">Exemples fictifs :</span>
+    <button class="ex" type="button" data-ex="0" data-t="e0">Colis</button><button class="ex" type="button" data-ex="1">Shopify</button><button class="ex" type="button" data-ex="2" data-t="e2">Banque</button><button class="ex" type="button" data-ex="3" data-t="e3">Lien sosie</button><button class="ex" type="button" data-ex="5" data-t="e5">Faux fournisseur</button><button class="ex" type="button" data-ex="4" data-t="e4">Normal</button></div>
+  </section>
+  <section class="card out" aria-live="polite" id="out"></section>
+ </div>
+
+ <div class="grid" data-pane="tel" hidden>
+  <section class="card">
+   <h2 data-t="telT">Numéro à vérifier</h2>
+   <input id="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="+1 514 555 0123 · +225 07 00 00 00 00">
+   <label class="f" for="home" data-t="homeL">Vous êtes au :</label>
+   <select id="home"><option value="1">Canada / États-Unis (+1)</option><option value="225">Côte d'Ivoire (+225)</option><option value="33">France (+33)</option></select>
+   <div class="chk" id="telCtx">
+    <label><input type="checkbox" value="callback"><span data-t="c1">On me demande de rappeler</span></label>
+    <label><input type="checkbox" value="bank"><span data-t="c2">Dit venir de ma banque ou d'une administration</span></label>
+    <label><input type="checkbox" value="code"><span data-t="c3">Demande un code reçu par SMS</span></label>
+    <label><input type="checkbox" value="money"><span data-t="c4">Demande un paiement</span></label>
+    <label><input type="checkbox" value="missed"><span data-t="c5">Appel manqué d'un inconnu</span></label>
+   </div>
+   <div class="row"><button class="gold" id="goTel" type="button" data-t="go">Analyser</button></div>
+  </section>
+  <section class="card out" aria-live="polite" id="outTel"></section>
+ </div>
+
+ <div class="grid" data-pane="biz" hidden>
+  <section class="card">
+   <h2 data-t="bizT">Entreprise, fournisseur ou client</h2>
+   <label class="f" for="bName" data-t="bN">Nom de l'entreprise</label><input id="bName" type="text" autocomplete="off">
+   <label class="f" for="bSite" data-t="bS">Site web</label><input id="bSite" type="url" autocomplete="off" placeholder="exemple.com">
+   <label class="f" for="bMail" data-t="bM">Courriel reçu</label><input id="bMail" type="email" autocomplete="off" placeholder="nom@exemple.com">
+   <div class="chk" id="bizFlags"></div>
+   <div class="row"><button class="gold" id="goBiz" type="button" data-t="go">Analyser</button><button class="ex" type="button" id="bizEx" data-t="bizEx">Exemple : faux fournisseur</button></div>
+  </section>
+  <section class="card out" aria-live="polite" id="outBiz"></section>
+ </div>
+
+ <div class="grid" data-pane="sos" hidden>
+  <section class="card">
+   <h2 data-t="sosT">Que vous arrive-t-il ?</h2>
+   <div class="chk" id="sosList"></div>
+  </section>
+  <section class="card out" aria-live="polite" id="outSos"></section>
+ </div>
+</div>
+
+<section class="sec" id="guide">
+ <h2 data-t="g1">Comment l'utiliser</h2>
+ <ol class="steps">
+  <li><span data-t="s1">Choisissez le moteur : message ou lien, numéro de téléphone, entreprise ou fournisseur, ou « J'ai un problème » si c'est déjà arrivé.</span></li>
+  <li><span data-t="s2">Collez ou tapez l'élément suspect, cochez ce qui correspond, puis « Analyser ». Le verdict (faible, prudence, danger) s'affiche avec chaque raison.</span></li>
+  <li><span data-t="s3">Contre-vérifiez en un clic avec plusieurs moteurs externes (Google Safe Browsing, VirusTotal, URLVoid, ScamAdviser, WHOIS, Google, Bing, DuckDuckGo, registres d'entreprises).</span></li>
+  <li><span data-t="s4">Suivez le plan d'action, copiez ou imprimez le rapport pour votre banque, votre équipe ou la police.</span></li>
+ </ol>
+</section>
+
+<section class="sec">
+ <h2 data-t="g2">Ce que ça résout, pour qui</h2>
+ <div class="cards" id="ucs"></div>
+</section>
+
+<section class="sec">
+ <h2 data-t="g3">Exemple complet (fictif) : une boutique en ligne et un faux fournisseur</h2>
+ <div class="card story" id="story"></div>
+</section>
+
+<section class="sec">
+ <h2 data-t="g4">Modèle d'entreprise envisagé</h2>
+ <div class="card"><table class="plan" id="plan"></table><p class="tag" data-t="planNote" style="margin-top:10px">Offres en préparation : les tarifs seront fixés et annoncés plus tard. Aucun paiement n'est demandé aujourd'hui.</p></div>
+</section>
+
+<section class="sec">
+ <h2 data-t="g5">Le créateur</h2>
+ <div class="card creator"><div class="mono">P.A</div><div><b style="font-size:17px" data-t="crN">P.A — fondateur de P.A Nation</b>
+  <p style="margin:6px 0 0;color:var(--mut)" data-t="crP">Entrepreneur entre le Québec et la Côte d'Ivoire. J'ai conçu Sentinelle pour protéger les familles, les commerçants et les petites entreprises contre les arnaques qui visent notre communauté, avec des explications que tout le monde comprend.</p>
+  <p style="margin:8px 0 0;font-style:italic">« Apprenti codeur, comme apprenti sorcier. » <span class="tag">— avec un clin d'œil</span></p>
+  <div class="row"><a class="btn" href="https://pros98.github.io/Pros98/univers/" target="_blank" rel="noopener noreferrer" data-t="crU">Découvrir P.A Universe</a><a class="btn" href="https://github.com/Pros98/Pros98/issues" target="_blank" rel="noopener noreferrer" data-t="crF">Donner mon avis</a></div></div></div>
 </section>
 
 <footer>
- P.A Sentinelle v<span id="ver"></span> · Moteur Python + JavaScript, mêmes règles, mêmes tests · Code sous licence MIT ·
- © 2026 Prosper — P.A Nation. « Apprenti codeur, comme apprenti sorcier. » — avec un clin d’œil<br>
- <span data-t="disc">Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque ni le Centre antifraude du Canada.</span>
+ P.A Sentinelle v<span id="ver"></span> · <span data-t="foot">4 moteurs locaux (message, lien, téléphone, entreprise) · règles partagées Python + JavaScript, mêmes tests · code sous licence MIT</span><br>
+ © 2026 P.A Nation · <small>Prosper</small><br>
+ <span data-t="disc">Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque, ni la police, ni le Centre antifraude du Canada (1-888-495-8501).</span>
 </footer>
 </div>
 
@@ -94,42 +213,138 @@ footer{color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
 /*ENGINE*/
 </script>
 <script>
+/*MODULES*/
+</script>
+<script>
 "use strict";
 (function(){
-const $=s=>document.querySelector(s);
-const T={fr:{tag:"Détecteur d'arnaques et de liens piégés · par Prosper",privacy:"🔒 100 % hors ligne : votre texte est analysé dans ce navigateur. Aucun lien n'est ouvert, rien n'est envoyé sur Internet.",in:"Message ou lien à vérifier",go:"Analyser",clr:"Effacer",try:"Essayer un exemple fictif :",res:"Résultat",empty:"Le verdict apparaîtra ici, avec chaque raison expliquée.",howT:"Comment il juge",how1:"Les liens : faux sosies de marques (lettres cyrilliques, « paypa1 », « rnicrosoft »), marque cachée au début du lien, « @ » trompeur, adresses IP, extensions à risque, liens raccourcis ou redirections, programmes déguisés.",how2:"Le message : pression du temps, demande de code ou de mot de passe, paiement par carte-cadeau ou crypto, faux service client, gains trop beaux, demande de secret. Les combinaisons typiques d'arnaque font monter le score.",how3:"Un score faible veut dire « aucun signal fort », jamais « sûr ». En cas de doute, contactez l'organisation par son numéro officiel.",disc:"Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque ni le Centre antifraude du Canada.",ph:"Collez ici un SMS, un courriel, un message WhatsApp ou un lien…",lv:{faible:"FAIBLE",prudence:"PRUDENCE",danger:"DANGER"},sig:"Signaux dans le message",links:"Liens trouvés",adv:"Que faire",none:"Aucun signal particulier.",imp:"imite",copy:"Copier le rapport",copied:"Copié ✓",real:"site réel"},
- en:{tag:"Scam and trap-link detector · by Prosper",privacy:"🔒 100% offline: your text is analysed in this browser. No link is opened, nothing is sent to the Internet.",in:"Message or link to check",go:"Analyse",clr:"Clear",try:"Try a fictional example:",res:"Result",empty:"The verdict will appear here, with every reason explained.",howT:"How it judges",how1:"Links: brand look-alikes (Cyrillic letters, « paypa1 », « rnicrosoft »), brand hidden at the start of the link, misleading « @ », IP addresses, risky extensions, shortened links or redirects, disguised programs.",how2:"The message: time pressure, requests for codes or passwords, gift-card or crypto payment, fake customer service, too-good-to-be-true wins, requests for secrecy. Typical scam combinations raise the score.",how3:"A low score means « no strong signal », never « safe ». When in doubt, contact the organisation through its official number.",disc:"Decision-support tool, no guarantee: it does not replace your bank or the Canadian Anti-Fraud Centre.",ph:"Paste an SMS, email, WhatsApp message or link here…",lv:{faible:"LOW",prudence:"CAUTION",danger:"DANGER"},sig:"Signals in the message",links:"Links found",adv:"What to do",none:"No particular signal.",imp:"imitates",copy:"Copy report",copied:"Copied ✓",real:"real site"}};
+const $=s=>document.querySelector(s), X=SentinelleX;
+const T={fr:{tag:"Créé par P.A · P.A Nation",guideBtn:"Guide",heroT:"Votre garde du corps <em>contre les arnaques</em>.",heroP:"Collez un message, un lien, un numéro ou le courriel d'un fournisseur : Sentinelle donne un verdict clair, explique chaque raison et vous dit quoi faire. Pour les particuliers comme pour les entreprises.",st1:"moteurs d'analyse",st2:"vérificateurs externes",st3:"donnée envoyée",
+ privacy:"🔒 Analyse 100 % locale : votre texte reste dans ce navigateur. Les boutons « contre-vérifier » n'ouvrent un service externe que si vous cliquez dessus.",
+ t1:"💬 Message ou lien",t2:"📞 Numéro de téléphone",t3:"🏢 Entreprise ou fournisseur",t4:"🆘 J'ai un problème",
+ in:"Message ou lien à vérifier",go:"Analyser",clr:"Effacer",try:"Exemples fictifs :",e0:"Colis",e2:"Banque",e3:"Lien sosie",e4:"Normal",e5:"Faux fournisseur",
+ res:"Résultat",empty:"Le verdict apparaîtra ici, avec chaque raison expliquée.",ph:"Collez ici un SMS, un courriel, un message WhatsApp ou un lien…",
+ lv:{faible:"FAIBLE",prudence:"PRUDENCE",danger:"DANGER"},sig:"Signaux détectés",links:"Liens trouvés",adv:"Que faire maintenant",none:"Aucun signal particulier.",imp:"imite",copy:"Copier le rapport",copied:"Copié ✓",print:"Imprimer / PDF",real:"site réel",
+ cross:"Contre-vérifier avec d'autres moteurs",crossN:"Ces boutons ouvrent un service externe dans un nouvel onglet : l'élément vérifié lui est alors transmis.",
+ telT:"Numéro à vérifier",homeL:"Vous êtes au :",c1:"On me demande de rappeler",c2:"Dit venir de ma banque ou d'une administration",c3:"Demande un code reçu par SMS",c4:"Demande un paiement",c5:"Appel manqué d'un inconnu",
+ country:"Pays",kind:"Type",telAdv:["Un numéro affiché peut être falsifié : même un « vrai » numéro ne prouve rien.","Raccrochez et rappelez vous-même le numéro officiel (dos de la carte, site officiel tapé à la main).","Ne donnez jamais un code reçu par SMS, un NIP ou un mot de passe au téléphone."],
+ bizT:"Entreprise, fournisseur ou client",bN:"Nom de l'entreprise",bS:"Site web",bM:"Courriel reçu",bizEx:"Exemple : faux fournisseur",bizAdv:["Vérifiez l'entreprise dans un registre officiel et sur une carte (adresse réelle).","Appelez avec un numéro trouvé vous-même, jamais celui du courriel.","Pour tout changement de coordonnées bancaires : double validation interne avant de payer."],bizNeed:"Remplissez au moins le site, le courriel ou une case.",
+ sosT:"Que vous arrive-t-il ?",sos:{clicked:"J'ai cliqué sur un lien suspect",password:"J'ai donné un mot de passe ou un code",paid:"J'ai payé ou envoyé de l'argent",supplier:"Un fournisseur change ses coordonnées bancaires",hacked:"Mon compte ou ma boutique est piraté",threat:"On me menace ou on me fait chanter"},sosPick:"Choisissez une situation : un plan d'action clair s'affiche ici.",sosH:"Plan d'action",cafc:"Signaler au Centre antifraude du Canada",
+ g1:"Comment l'utiliser",s1:"Choisissez le moteur : message ou lien, numéro de téléphone, entreprise ou fournisseur, ou « J'ai un problème » si c'est déjà arrivé.",s2:"Collez ou tapez l'élément suspect, cochez ce qui correspond, puis « Analyser ». Le verdict (faible, prudence, danger) s'affiche avec chaque raison.",s3:"Contre-vérifiez en un clic avec plusieurs moteurs externes (Google Safe Browsing, VirusTotal, URLVoid, ScamAdviser, WHOIS, Google, Bing, DuckDuckGo, registres d'entreprises).",s4:"Suivez le plan d'action, copiez ou imprimez le rapport pour votre banque, votre équipe ou la police.",
+ g2:"Ce que ça résout, pour qui",g3:"Exemple complet (fictif) : une boutique en ligne et un faux fournisseur",g4:"Modèle d'entreprise envisagé",g5:"Le créateur",
+ uc:[["Familles et aînés","Faux colis, faux Interac, faux petit-fils en difficulté : un verdict simple et un « que faire » clair, sans jargon."],["Boutiques en ligne (Shopify…)","Faux « Shopify Support », faux paiements, demandes de code : protégez votre compte marchand et vos versements."],["PME et comptabilité","Fraude au changement de coordonnées bancaires et fausses factures : le moteur Entreprise vérifie domaine, courriel et signaux."],["Chauffeurs, transport, services","Fausses réservations avec trop-perçu, chèques sans provision, paiements « à rembourser » : repérez le scénario avant d'agir."],["Diaspora Canada – Afrique","Envois d'argent, faux investissements, faux prêts en ligne, faux comptes officiels : vérifiez avant de transférer."],["Associations et églises","Former les membres en 10 minutes avec des exemples concrets et des rapports à partager."]],
+ story:["<b>Situation.</b> Awa gère une boutique en ligne à Montréal. Un mardi, elle reçoit ce courriel qui semble venir de son fournisseur habituel :","<div class=\"q\">Bonjour Awa, notre banque a changé. Merci de régler la facture 2231 (4 870 $) aujourd'hui sur notre nouveau compte. Merci de garder cela confidentiel, nous sommes en audit.\n— comptabilite@fournisseur-paiement.top (envoyé par Gmail : fournisseur.compta@gmail.com)</div>","<b>1. Moteur Entreprise.</b> Elle colle le site et le courriel, coche « changement de coordonnées bancaires », « urgence » et « confidentialité ». Verdict : <b class=\"f-high\">DANGER</b>, avec les raisons : courriel gratuit pour une entreprise, extension de domaine à risque, changement bancaire, urgence et demande de secret.","<b>2. Contre-vérification.</b> En un clic : WHOIS montre un domaine récent, les moteurs de recherche ne trouvent aucune trace sérieuse, le registre ne correspond pas.","<b>3. Plan d'action « Un fournisseur change ses coordonnées bancaires ».</b> Elle n'effectue pas le virement, appelle son fournisseur au numéro qu'elle avait déjà : il n'a jamais changé de banque.","<b>Résultat.</b> 4 870 $ protégés en moins de 5 minutes, un rapport copié pour sa banque, et une nouvelle règle dans sa boutique : double validation pour tout changement bancaire."],
+ plan:[["Offre","Pour qui","Ce qui est inclus"],["Sentinelle Gratuit","Particuliers","Les 4 moteurs, la contre-vérification, les plans d'action, FR / EN"],["Sentinelle Pro (envisagé)","PME, boutiques, transport","Atelier de formation de l'équipe, procédures anti-fraude prêtes à l'emploi, modèles de rapports, accompagnement"],["Sentinelle Marque (envisagé)","Associations, banques communautaires, médias","Version à leurs couleurs, contenus adaptés au public (Canada, Afrique de l'Ouest)"]],
+ planNote:"Offres en préparation : les tarifs seront fixés et annoncés plus tard. Aucun paiement n'est demandé aujourd'hui.",
+ crN:"P.A — fondateur de P.A Nation",crP:"Entrepreneur entre le Québec et la Côte d'Ivoire. J'ai conçu Sentinelle pour protéger les familles, les commerçants et les petites entreprises contre les arnaques qui visent notre communauté, avec des explications que tout le monde comprend.",crU:"Découvrir P.A Universe",crF:"Donner mon avis",
+ helped:"Cette analyse vous a aidé ?",yes:"👍 Oui",no:"👎 Pas vraiment",thanks:"Merci ! Votre avis reste sur cet appareil. Pour aider à améliorer Sentinelle :",thanksL:"laisser un commentaire",
+ foot:"4 moteurs locaux (message, lien, téléphone, entreprise) · règles partagées Python + JavaScript, mêmes tests · code sous licence MIT",disc:"Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque, ni la police, ni le Centre antifraude du Canada (1-888-495-8501)."},
+ en:{tag:"Created by P.A · P.A Nation",guideBtn:"Guide",heroT:"Your bodyguard <em>against scams</em>.",heroP:"Paste a message, a link, a phone number or a supplier's email: Sentinelle gives a clear verdict, explains every reason and tells you what to do. For individuals and businesses alike.",st1:"analysis engines",st2:"external checkers",st3:"data sent",
+ privacy:"🔒 100% local analysis: your text stays in this browser. The « cross-check » buttons open an external service only if you click them.",
+ t1:"💬 Message or link",t2:"📞 Phone number",t3:"🏢 Business or supplier",t4:"🆘 I have a problem",
+ in:"Message or link to check",go:"Analyse",clr:"Clear",try:"Fictional examples:",e0:"Parcel",e2:"Bank",e3:"Look-alike link",e4:"Normal",e5:"Fake supplier",
+ res:"Result",empty:"The verdict will appear here, with every reason explained.",ph:"Paste an SMS, email, WhatsApp message or link here…",
+ lv:{faible:"LOW",prudence:"CAUTION",danger:"DANGER"},sig:"Signals found",links:"Links found",adv:"What to do now",none:"No particular signal.",imp:"imitates",copy:"Copy report",copied:"Copied ✓",print:"Print / PDF",real:"real site",
+ cross:"Cross-check with other engines",crossN:"These buttons open an external service in a new tab: the checked item is then sent to it.",
+ telT:"Number to check",homeL:"You are in:",c1:"I'm asked to call back",c2:"Claims to be my bank or a government office",c3:"Asks for a code received by SMS",c4:"Asks for a payment",c5:"Missed call from a stranger",
+ country:"Country",kind:"Type",telAdv:["A displayed number can be spoofed: even a « real » number proves nothing.","Hang up and call the official number yourself (back of your card, official site typed by hand).","Never give an SMS code, PIN or password over the phone."],
+ bizT:"Business, supplier or client",bN:"Business name",bS:"Website",bM:"Email received",bizEx:"Example: fake supplier",bizAdv:["Check the business in an official registry and on a map (real address).","Call using a number you found yourself, never the one in the email.","For any change of bank details: two internal approvals before paying."],bizNeed:"Fill in at least the website, the email or one box.",
+ sosT:"What is happening to you?",sos:{clicked:"I clicked a suspicious link",password:"I gave a password or a code",paid:"I paid or sent money",supplier:"A supplier is changing bank details",hacked:"My account or store was hacked",threat:"I'm being threatened or blackmailed"},sosPick:"Pick a situation: a clear action plan appears here.",sosH:"Action plan",cafc:"Report to the Canadian Anti-Fraud Centre",
+ g1:"How to use it",s1:"Pick the engine: message or link, phone number, business or supplier, or « I have a problem » if it already happened.",s2:"Paste or type the suspicious item, tick what applies, then « Analyse ». The verdict (low, caution, danger) appears with every reason.",s3:"Cross-check in one click with several external engines (Google Safe Browsing, VirusTotal, URLVoid, ScamAdviser, WHOIS, Google, Bing, DuckDuckGo, business registries).",s4:"Follow the action plan, copy or print the report for your bank, your team or the police.",
+ g2:"What it solves, for whom",g3:"Full example (fictional): an online store and a fake supplier",g4:"Planned business model",g5:"The creator",
+ uc:[["Families and seniors","Fake parcels, fake Interac, fake grandchild in trouble: a simple verdict and a clear « what to do », no jargon."],["Online stores (Shopify…)","Fake « Shopify Support », fake payments, code requests: protect your merchant account and payouts."],["Small businesses & accounting","Bank-detail change fraud and fake invoices: the Business engine checks domain, email and signals."],["Drivers, transport, services","Fake bookings with overpayment, bad cheques, « refund the difference » payments: spot the scenario before acting."],["Canada – Africa diaspora","Money transfers, fake investments, fake online loans, fake official accounts: check before you send."],["Associations and churches","Train members in 10 minutes with concrete examples and shareable reports."]],
+ story:["<b>Situation.</b> Awa runs an online store in Montréal. One Tuesday she receives this email that seems to come from her usual supplier:","<div class=\"q\">Hello Awa, our bank changed. Please pay invoice 2231 ($4,870) today to our new account. Please keep this confidential, we are under audit.\n— comptabilite@fournisseur-paiement.top (sent from Gmail: fournisseur.compta@gmail.com)</div>","<b>1. Business engine.</b> She pastes the site and email, ticks « bank details change », « urgency » and « confidentiality ». Verdict: <b class=\"f-high\">DANGER</b>, with the reasons: free email for a business, risky domain extension, bank change, urgency and request for secrecy.","<b>2. Cross-check.</b> In one click: WHOIS shows a recent domain, search engines find no serious trace, the registry doesn't match.","<b>3. Action plan « A supplier is changing bank details ».</b> She doesn't send the transfer and calls her supplier at the number she already had: they never changed banks.","<b>Result.</b> $4,870 protected in under 5 minutes, a report copied for her bank, and a new rule in her store: two approvals for any bank change."],
+ plan:[["Offer","For whom","What's included"],["Sentinelle Free","Individuals","The 4 engines, cross-checking, action plans, FR / EN"],["Sentinelle Pro (planned)","Small businesses, stores, transport","Team training workshop, ready-to-use anti-fraud procedures, report templates, support"],["Sentinelle Brand (planned)","Associations, community banks, media","A version in their colours, content adapted to their audience (Canada, West Africa)"]],
+ planNote:"Offers in preparation: prices will be set and announced later. No payment is requested today.",
+ crN:"P.A — founder of P.A Nation",crP:"An entrepreneur between Québec and Côte d'Ivoire. I built Sentinelle to protect families, merchants and small businesses from the scams that target our community, with explanations everyone understands.",crU:"Discover P.A Universe",crF:"Give feedback",
+ helped:"Did this analysis help you?",yes:"👍 Yes",no:"👎 Not really",thanks:"Thank you! Your feedback stays on this device. To help improve Sentinelle:",thanksL:"leave a comment",
+ foot:"4 local engines (message, link, phone, business) · shared Python + JavaScript rules, same tests · MIT-licensed code",disc:"Decision-support tool, no guarantee: it does not replace your bank, the police or the Canadian Anti-Fraud Centre (1-888-495-8501)."}};
 const EX=[
  "URGENT Postes Canada : votre colis est en attente. Payez les frais de 2,99 $ dans les 24h : https://postescanada-livraison.info/colis?id=88",
  "Shopify Support: Your store will be suspended. Verify your account at shopify-billing-update.com and send me the code you receive by SMS.",
  "Bonjour, ici le service Desjardins. Activité inhabituelle sur votre compte. Confirmez votre NIP ici : desjardlns-securite.com/connexion",
  "https://xn--pypal-4ve.com/signin",
- "Salut Prosper, on se voit demain à 14h pour le transfert à l'aéroport ? Merci !"];
-let L="fr",last=null;
+ "Salut, on se voit demain à 14h pour le transfert à l'aéroport ? Merci !",
+ "Bonjour, notre banque a changé. Merci de régler la facture 2231 aujourd'hui sur notre nouveau compte, c'est urgent. Gardez cela confidentiel. Détails : https://fournisseur-paiement.top/facture"];
+let L="fr",last=null,lastTel=null,lastBiz=null,lastSos="",tab="msg";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cls=l=>l==="danger"?"f-high":l==="prudence"?"f-mid":"f-low";
 const col=l=>l==="danger"?"#e5604f":l==="prudence"?"#e0a84a":"#7fc99a";
+const t=()=>T[L];
 function ring(score,level){const r=50,c=2*Math.PI*r,o=c*(1-score/100);return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${score}/100"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#1d1b14" stroke-width="10"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col(level)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="26" font-weight="800" fill="#ece6d6">${score}</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#9a927f">/100</text></svg>`}
-function li(f){return `<li><span class="w">+${f.weight}</span><span>${esc(L==="fr"?f.fr:f.en)}${f.detail?`<span class="det">${esc(f.detail)}</span>`:""}</span></li>`}
-function render(){
- const t=T[L],r=last,out=$("#out");
- if(!r){out.innerHTML=`<h2>${t.res}</h2><p class="empty">${t.empty}</p>`;return}
- let h=`<h2>${t.res}</h2><div class="gauge">${ring(r.score,r.level)}<div><div class="verdict ${cls(r.level)}">${t.lv[r.level]}</div><div class="tag">${r.urls.length} ${L==="fr"?"lien(s)":"link(s)"} · ${r.signals.length} ${L==="fr"?"signal(aux)":"signal(s)"}</div></div></div>`;
- h+=`<h2 style="margin-top:16px">${t.sig}</h2>`+(r.signals.length?`<ul class="find">${r.signals.map(li).join("")}</ul>`:`<p class="empty">${t.none}</p>`);
- if(r.urls.length){h+=`<h2 style="margin-top:16px">${t.links}</h2>`+r.urls.map(u=>`<div class="link"><div class="u">${esc(u.url)}</div><div class="tag">${t.real} : <b style="color:var(--txt)">${esc(u.registered_domain||u.host)}</b><span class="pill ${cls(u.level)}">${t.lv[u.level]} · ${u.score}</span>${u.impersonates?`<span class="pill f-high">${t.imp} ${esc(u.impersonates)}</span>`:""}</div>${u.findings.length?`<ul class="find">${u.findings.map(li).join("")}</ul>`:""}</div>`).join("")}
- h+=`<h2 style="margin-top:16px">${t.adv}</h2><ul class="advice">${(L==="fr"?r.advice_fr:r.advice_en).map(a=>`<li>${esc(a)}</li>`).join("")}</ul><div class="row"><button type="button" id="cp">${t.copy}</button></div>`;
+function li(f){return `<li><span class="w">${f.weight?"+"+f.weight:"ℹ"}</span><span>${esc(L==="fr"?f.fr:f.en)}${f.detail?`<span class="det">${esc(f.detail)}</span>`:""}</span></li>`}
+function eng(kind,v){if(!v)return"";return `<div class="eng">${X.engines(kind,v).map(e=>`<a href="${esc(e[1])}" target="_blank" rel="noopener noreferrer">${esc(e[0])} ↗</a>`).join("")}</div>`}
+function gauge(r,sub){return `<div class="gauge">${ring(r.score,r.level)}<div><div class="verdict ${cls(r.level)}">${t().lv[r.level]}</div><div class="tag">${sub||""}</div></div></div>`}
+function tail(id,lines){return `<div class="row"><button type="button" data-copy="${id}">${t().copy}</button><button type="button" data-print>${t().print}</button></div>
+ <div class="feed" data-feed="${id}"><span>${t().helped}</span><button type="button" data-fb="1">${t().yes}</button><button type="button" data-fb="0">${t().no}</button></div>`}
+const reports={};
+function bind(box,id,lines){reports[id]=lines;
+ box.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(reports[id].join("\n"));b.textContent=t().copied}catch(e){}});
+ box.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>window.print());
+ box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{try{const k="pa-sent-fb",a=JSON.parse(localStorage.getItem(k)||"[]");a.push({d:Date.now(),ok:b.dataset.fb==="1",m:id});localStorage.setItem(k,JSON.stringify(a.slice(-200)))}catch(e){}
+  b.parentNode.innerHTML=`<span>${t().thanks} <a href="https://github.com/Pros98/Pros98/issues" target="_blank" rel="noopener noreferrer">${t().thanksL}</a></span>`});}
+function renderMsg(){
+ const x=t(),r=last,out=$("#out");
+ if(!r){out.innerHTML=`<h2>${x.res}</h2><p class="empty">${x.empty}</p>`;return}
+ let h=`<h2>${x.res}</h2>`+gauge(r,`${r.urls.length} ${L==="fr"?"lien(s)":"link(s)"} · ${r.signals.length} ${L==="fr"?"signal(aux)":"signal(s)"}`);
+ h+=`<h2 style="margin-top:16px">${x.sig}</h2>`+(r.signals.length?`<ul class="find">${r.signals.map(li).join("")}</ul>`:`<p class="empty">${x.none}</p>`);
+ if(r.urls.length){h+=`<h2 style="margin-top:16px">${x.links}</h2>`+r.urls.map(u=>`<div class="link"><div class="u">${esc(u.url)}</div><div class="tag">${x.real} : <b style="color:var(--txt)">${esc(u.registered_domain||u.host)}</b><span class="pill ${cls(u.level)}">${x.lv[u.level]} · ${u.score}</span>${u.impersonates?`<span class="pill f-high">${x.imp} ${esc(u.impersonates)}</span>`:""}</div>${u.findings.length?`<ul class="find">${u.findings.map(li).join("")}</ul>`:""}<div class="engnote">${x.cross}</div>${eng("url",u.url)}</div>`).join("")+`<p class="engnote">${x.crossN}</p>`}
+ h+=`<h2 style="margin-top:16px">${x.adv}</h2><ul class="advice">${(L==="fr"?r.advice_fr:r.advice_en).map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`+tail("msg");
  out.innerHTML=h;
- $("#cp").onclick=async()=>{const txt=[`P.A Sentinelle — ${t.lv[r.level]} ${r.score}/100`,...r.signals.map(s=>`+${s.weight} ${L==="fr"?s.fr:s.en} [${s.detail}]`),...r.urls.map(u=>`${u.url} → ${u.registered_domain} (${u.score})`),...(L==="fr"?r.advice_fr:r.advice_en).map(a=>"• "+a)].join("\n");
-  try{await navigator.clipboard.writeText(txt);$("#cp").textContent=t.copied}catch(e){}};
+ bind(out,"msg",[`P.A Sentinelle — ${x.lv[r.level]} ${r.score}/100`,...r.signals.map(s=>`+${s.weight} ${L==="fr"?s.fr:s.en} [${s.detail}]`),...r.urls.map(u=>`${u.url} → ${u.registered_domain} (${u.score})`),...(L==="fr"?r.advice_fr:r.advice_en).map(a=>"• "+a)]);
 }
-function run(){const v=$("#inp").value;if(!v.trim()){last=null;render();return}last=Sentinelle.analyzeMessage(v);render()}
+function runMsg(){const v=$("#inp").value;if(!v.trim()){last=null;renderMsg();return}last=Sentinelle.analyzeMessage(v);renderMsg()}
+function renderTel(){
+ const x=t(),r=lastTel,out=$("#outTel");
+ if(!r){out.innerHTML=`<h2>${x.res}</h2><p class="empty">${x.empty}</p>`;return}
+ let h=`<h2>${x.res}</h2>`+gauge(r,`<b style="color:var(--txt);font-size:16px">${esc(r.pretty)}</b><br>${x.country} : ${esc(r.country[L==="fr"?0:1]||"—")}${r.kind?` · ${x.kind} : ${esc(r.kind==="tollfree"?(L==="fr"?"sans frais":"toll-free"):r.kind==="short"?(L==="fr"?"code court":"short code"):r.kind)}`:""}`);
+ h+=`<h2 style="margin-top:16px">${x.sig}</h2>`+(r.findings.length?`<ul class="find">${r.findings.map(li).join("")}</ul>`:`<p class="empty">${x.none}</p>`);
+ h+=`<h2 style="margin-top:16px">${x.adv}</h2><ul class="advice">${x.telAdv.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`;
+ h+=`<div class="engnote">${x.cross}</div>${eng("phone",r.pretty)}<p class="engnote">${x.crossN}</p>`+tail("tel");
+ out.innerHTML=h; bind(out,"tel",[`P.A Sentinelle — ${r.pretty} — ${x.lv[r.level]} ${r.score}/100`,...r.findings.map(f=>`+${f.weight} ${L==="fr"?f.fr:f.en}`),...x.telAdv.map(a=>"• "+a)]);
+}
+function runTel(){const ctx={};document.querySelectorAll("#telCtx input:checked").forEach(c=>ctx[c.value]=true);lastTel=X.analyzePhone($("#tel").value,ctx,$("#home").value);renderTel()}
+function bizFlagsUI(){const x=t(),on=new Set([...document.querySelectorAll("#bizFlags input:checked")].map(i=>i.value));
+ $("#bizFlags").innerHTML=Object.keys(X.FLAGS).map(k=>`<label><input type="checkbox" value="${k}"${on.has(k)?" checked":""}><span>${esc(X.FLAGS[k][L==="fr"?1:2])}</span></label>`).join("")}
+function renderBiz(){
+ const x=t(),r=lastBiz,out=$("#outBiz");
+ if(r===undefined||r===null){out.innerHTML=`<h2>${x.res}</h2><p class="empty">${r===null?x.bizNeed:x.empty}</p>`;return}
+ let h=`<h2>${x.res}</h2>`+gauge(r,`<b style="color:var(--txt);font-size:16px">${esc(r.name||r.site||r.email)}</b>`);
+ h+=`<h2 style="margin-top:16px">${x.sig}</h2>`+(r.findings.length?`<ul class="find">${r.findings.map(li).join("")}</ul>`:`<p class="empty">${x.none}</p>`);
+ h+=`<h2 style="margin-top:16px">${x.adv}</h2><ul class="advice">${x.bizAdv.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`;
+ h+=`<div class="engnote">${x.cross}</div>${r.name?eng("biz",r.name):""}${r.site?eng("url",r.site):""}${r.email&&!r.emailFree&&r.email!==r.site?eng("url",r.email):""}<p class="engnote">${x.crossN}</p>`+tail("biz");
+ out.innerHTML=h; bind(out,"biz",[`P.A Sentinelle — ${r.name||r.site} — ${x.lv[r.level]} ${r.score}/100`,...r.findings.map(f=>`+${f.weight} ${L==="fr"?f.fr:f.en} ${f.detail?"["+f.detail+"]":""}`),...x.bizAdv.map(a=>"• "+a)]);
+}
+function runBiz(){const flags=[...document.querySelectorAll("#bizFlags input:checked")].map(i=>i.value);lastBiz=X.analyzeBusiness({name:$("#bName").value.trim(),site:$("#bSite").value,email:$("#bMail").value,flags});renderBiz()}
+function sosUI(){const x=t();$("#sosList").innerHTML=Object.keys(x.sos).map(k=>`<label><input type="radio" name="sos" value="${k}"${lastSos===k?" checked":""}><span>${esc(x.sos[k])}</span></label>`).join("");
+ document.querySelectorAll("#sosList input").forEach(i=>i.onchange=()=>{lastSos=i.value;renderSos()})}
+function renderSos(){const x=t(),out=$("#outSos");if(!lastSos){out.innerHTML=`<h2>${x.sosH}</h2><p class="empty">${x.sosPick}</p>`;return}
+ const steps=X.situations[lastSos][L];
+ out.innerHTML=`<h2>${x.sosH} — ${esc(x.sos[lastSos])}</h2><ol class="steps">${steps.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol>
+ <div class="row"><a class="btn gold" href="${X.CAFC.url}" target="_blank" rel="noopener noreferrer">${x.cafc} ↗</a><a class="btn" href="tel:18884958501">📞 1-888-495-8501</a></div>`+tail("sos");
+ bind(out,"sos",[`P.A Sentinelle — ${x.sos[lastSos]}`,...steps.map((s,i)=>`${i+1}. ${s}`)])}
+function renderStatic(){const x=t();
+ $("#ucs").innerHTML=x.uc.map(u=>`<div class="uc"><b>${esc(u[0])}</b><p>${esc(u[1])}</p></div>`).join("");
+ $("#story").innerHTML=x.story.map(p=>p.startsWith("<div")?p:`<p>${p}</p>`).join("");
+ $("#plan").innerHTML=x.plan.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}
+function setTab(k){tab=k;document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===k)));document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==k)}
 function lang(l){L=l;document.documentElement.lang=l;$("#bFr").classList.toggle("on",l==="fr");$("#bEn").classList.toggle("on",l==="en");
- document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(T[l][k]&&typeof T[l][k]==="string")e.textContent=T[l][k]});$("#inp").placeholder=T[l].ph;render()}
-$("#go").onclick=run;$("#clr").onclick=()=>{$("#inp").value="";last=null;render();$("#inp").focus()};
-$("#inp").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run()});
-document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#inp").value=EX[+b.dataset.ex];run()});
-$("#bFr").onclick=()=>lang("fr");$("#bEn").onclick=()=>lang("en");{const _l=(function(){try{var q=new URLSearchParams(location.search).get("lang")||"";q=q.toLowerCase().slice(0,2);if(q==="fr")return "fr";if(q)return "en";return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){return "fr"}})();if(_l!=="fr")lang(_l)}
-$("#ver").textContent=Sentinelle.version;
+ document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(typeof T[l][k]==="string")e.textContent=T[l][k]});
+ document.querySelectorAll("[data-t-html]").forEach(e=>{e.innerHTML=T[l][e.dataset.tHtml]});
+ $("#inp").placeholder=T[l].ph;bizFlagsUI();sosUI();renderStatic();renderMsg();renderTel();renderBiz();renderSos()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$("#go").onclick=runMsg;$("#clr").onclick=()=>{$("#inp").value="";last=null;renderMsg();$("#inp").focus()};
+$("#inp").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")runMsg()});
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#inp").value=EX[+b.dataset.ex];runMsg()});
+$("#goTel").onclick=runTel;$("#tel").addEventListener("keydown",e=>{if(e.key==="Enter")runTel()});
+$("#goBiz").onclick=runBiz;
+$("#bizEx").onclick=()=>{$("#bName").value="Fournisseur Paiement";$("#bSite").value="fournisseur-paiement.top";$("#bMail").value="fournisseur.compta@gmail.com";bizFlagsUI();["bank","urgent","secret"].forEach(k=>{const i=document.querySelector(`#bizFlags input[value="${k}"]`);if(i)i.checked=true});runBiz()};
+$("#bFr").onclick=()=>lang("fr");$("#bEn").onclick=()=>lang("en");
+$("#ver").textContent=Sentinelle.version+" · v2";
+const _l=(function(){try{var q=new URLSearchParams(location.search).get("lang")||"";q=q.toLowerCase().slice(0,2);if(q==="fr")return "fr";if(q)return "en";return (navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}catch(e){return "fr"}})();
+lang(_l);
+try{const tb=new URLSearchParams(location.search).get("tab");if(["msg","tel","biz","sos"].includes(tb))setTab(tb)}catch(e){}
+window.__sent={runMsg,runTel,runBiz,setTab};
 })();
 </script>
 </body>

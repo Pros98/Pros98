@@ -8,7 +8,8 @@ rules = json.loads((HERE / "pa_sentinelle" / "rules.json").read_text(encoding="u
 engine = (HERE / "web" / "engine.js").read_text(encoding="utf-8")
 engine = engine.replace("/*RULES*/ null", json.dumps(rules, ensure_ascii=False, separators=(",", ":")), 1)
 tpl = (HERE / "web" / "template.html").read_text(encoding="utf-8")
-out = tpl.replace("/*ENGINE*/", engine, 1)
+modules = (HERE / "web" / "modules.js").read_text(encoding="utf-8")
+out = tpl.replace("/*ENGINE*/", engine, 1).replace("/*MODULES*/", modules, 1)
 dest = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "dist" / "index.html"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(out, encoding="utf-8")
