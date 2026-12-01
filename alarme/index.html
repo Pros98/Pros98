@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Démo — Alarme de voiture | P.A Nation</title>
+<meta name="description" content="Démonstration ludique d'une alarme de voiture : télécommande, sirène et clignotants. Gratuit, sans pub. Ce n'est pas un vrai dispositif de sécurité.">
+<style>
+  :root{--bg:#0b0b0f;--card:#15151c;--line:#2a2a36;--gold:#d4af37;--gold2:#f3d77a;--txt:#f2f2f5;--mut:#9a9aa8;--red:#e23b3b;--green:#2ec56b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  body{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:16px;gap:14px}
+  header{width:100%;max-width:560px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+  h1{font-size:18px;margin:0;letter-spacing:.02em}
+  h1 b{color:var(--gold)}
+  .lang{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .status{width:100%;max-width:560px;text-align:center;font-size:14px;color:var(--mut);min-height:20px}
+  .status b{color:var(--gold2)}
+  .stage{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;justify-content:center}
+  svg{width:100%;height:auto;max-width:420px}
+  .pad{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pad .wide{grid-column:1 / -1}
+  button.key{appearance:none;border:1px solid var(--line);background:#1d1d26;color:var(--txt);border-radius:16px;padding:18px 14px;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;transition:transform .06s,background .15s,border-color .15s}
+  button.key:active{transform:scale(.97)}
+  button.key:hover{border-color:var(--gold)}
+  button.arm{border-color:#3a5}
+  button.panic{background:#2a1414;border-color:#5a2a2a;color:#ffb3b3}
+  button.panic:hover{border-color:var(--red)}
+  .emo{font-size:22px}
+  .opt{width:100%;max-width:560px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;color:var(--mut);font-size:13px}
+  .opt label{display:flex;align-items:center;gap:6px}
+  select,input[type=range]{accent-color:var(--gold)}
+  select{background:#1d1d26;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+  .note{width:100%;max-width:560px;font-size:12px;color:var(--mut);text-align:center;line-height:1.5}
+  footer{width:100%;max-width:560px;text-align:center;color:var(--mut);font-size:12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+  .pa-motto{display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--gold);opacity:.9;margin:6px 0 2px}
+  .pa-sig{display:block;font-size:10.5px;opacity:.72;margin-top:2px}
+  a{color:var(--gold)}
+  /* clignotants / phares */
+  .ind{opacity:.18;transition:opacity .05s}
+  .ind.on{opacity:1}
+  .head{opacity:.25}.head.on{opacity:1}
+  .body-armed{transition:filter .2s}
+</style>
+</head>
+<body>
+<header>
+  <h1>P.A <b>Nation</b> — <span data-t="title">Démo alarme</span></h1>
+  <button class="lang" id="lang" type="button" aria-label="Langue">EN</button>
+</header>
+
+<div class="status" id="status"></div>
+
+<div class="stage">
+  <svg viewBox="0 0 400 230" role="img" aria-labelledby="svgt">
+    <title id="svgt">Voiture vue de dessus avec clignotants et phares</title>
+    <!-- ombre -->
+    <ellipse cx="200" cy="200" rx="120" ry="18" fill="#000" opacity=".35"/>
+    <!-- carrosserie -->
+    <g id="carBody">
+      <rect x="92" y="34" width="216" height="150" rx="46" fill="#1b1b24" stroke="#33333f" stroke-width="2"/>
+      <rect x="110" y="60" width="180" height="46" rx="22" fill="#0f0f16"/>
+      <rect x="110" y="120" width="180" height="46" rx="22" fill="#0f0f16"/>
+      <rect x="150" y="104" width="100" height="18" rx="6" fill="#23232e"/>
+      <text x="200" y="118" text-anchor="middle" font-size="12" fill="#d4af37" font-weight="700">P.A</text>
+    </g>
+    <!-- phares avant -->
+    <ellipse class="head" id="hL" cx="120" cy="40" rx="14" ry="9" fill="#fff3c0"/>
+    <ellipse class="head" id="hR" cx="280" cy="40" rx="14" ry="9" fill="#fff3c0"/>
+    <!-- feux arrière -->
+    <ellipse class="head" id="tL" cx="120" cy="178" rx="13" ry="8" fill="#ff5a5a"/>
+    <ellipse class="head" id="tR" cx="280" cy="178" rx="13" ry="8" fill="#ff5a5a"/>
+    <!-- clignotants -->
+    <rect class="ind" id="iFL" x="96" y="48" width="18" height="12" rx="4" fill="#ffb020"/>
+    <rect class="ind" id="iFR" x="286" y="48" width="18" height="12" rx="4" fill="#ffb020"/>
+    <rect class="ind" id="iRL" x="96" y="160" width="18" height="12" rx="4" fill="#ffb020"/>
+    <rect class="ind" id="iRR" x="286" y="160" width="18" height="12" rx="4" fill="#ffb020"/>
+  </svg>
+</div>
+
+<div class="pad">
+  <button class="key arm" id="arm" type="button"><span class="emo">🔒</span><span data-t="arm">Verrouiller</span></button>
+  <button class="key" id="disarm" type="button"><span class="emo">🔓</span><span data-t="disarm">Déverrouiller</span></button>
+  <button class="key wide" id="trigger" type="button"><span class="emo">🚗</span><span data-t="trigger">Simuler une effraction</span></button>
+  <button class="key panic wide" id="panic" type="button"><span class="emo">🚨</span><span data-t="panic">Panique (sirène)</span></button>
+</div>
+
+<div class="opt">
+  <label><span data-t="siren">Sirène</span>
+    <select id="mode">
+      <option value="wail" data-t="m_wail">Classique (wail)</option>
+      <option value="yelp" data-t="m_yelp">Rapide (yelp)</option>
+      <option value="chirp2" data-t="m_pulse">Pulsée</option>
+      <option value="euro" data-t="m_euro">Deux tons</option>
+    </select>
+  </label>
+  <label><span data-t="vol">Volume</span> <input type="range" id="vol" min="0" max="100" value="55"></label>
+  <label><input type="checkbox" id="snd" checked> <span data-t="sndon">Son activé</span></label>
+</div>
+
+<p class="note" data-t="note">Ceci est une démonstration ludique : sirène et clignotants à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel.</p>
+
+<footer>
+  <span data-t="free">Gratuit · sans pub</span> · <a href="../auto/" data-t="back">← Fiche véhicule</a> · <a href="../univers/">P.A Universe</a>
+  <span class="pa-motto" translate="no">THINK BEYOND. CREATE DIFFERENTLY. BUILD YOUR LEGACY.</span>
+  <span class="pa-sig" translate="no">© 2026 P.A Nation · Prosper · Code sous licence MIT</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var L = (location.search.match(/lang=(en|fr)/)||[])[1] || (navigator.language||"fr").slice(0,2);
+  if (L !== "en") L = "fr";
+  var T = {
+    fr:{title:"Démo alarme",arm:"Verrouiller",disarm:"Déverrouiller",trigger:"Simuler une effraction",panic:"Panique (sirène)",
+      siren:"Sirène",vol:"Volume",sndon:"Son activé",m_wail:"Classique (wail)",m_yelp:"Rapide (yelp)",m_pulse:"Pulsée",m_euro:"Deux tons",
+      free:"Gratuit · sans pub",back:"← Fiche véhicule",
+      note:"Ceci est une démonstration ludique : sirène et clignotants à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel.",
+      s_off:"Véhicule déverrouillé.",s_armed:"🔒 Alarme armée. Véhicule verrouillé.",s_trig:"🚨 Effraction détectée ! Sirène en marche.",s_panic:"🚨 Mode panique !",s_dis:"🔓 Alarme désarmée."},
+    en:{title:"Alarm demo",arm:"Lock",disarm:"Unlock",trigger:"Simulate a break-in",panic:"Panic (siren)",
+      siren:"Siren",vol:"Volume",sndon:"Sound on",m_wail:"Classic (wail)",m_yelp:"Fast (yelp)",m_pulse:"Pulsed",m_euro:"Two-tone",
+      free:"Free · no ads",back:"← Vehicle sheet",
+      note:"This is a playful demonstration: on-screen siren and indicators. It is not a real security device and does not protect any real vehicle.",
+      s_off:"Vehicle unlocked.",s_armed:"🔒 Alarm armed. Vehicle locked.",s_trig:"🚨 Break-in detected! Siren running.",s_panic:"🚨 Panic mode!",s_dis:"🔓 Alarm disarmed."}
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  function apply(){
+    var t = T[L];
+    document.querySelectorAll("[data-t]").forEach(function(el){ var k = el.getAttribute("data-t"); if (t[k]!=null) el.textContent = t[k]; });
+    $("lang").textContent = L === "fr" ? "EN" : "FR";
+    document.documentElement.lang = L;
+  }
+  apply();
+  $("lang").onclick = function(){ L = L === "fr" ? "en" : "fr"; apply(); setStatus(); };
+
+  // --- audio ---
+  var actx = null, master = null, running = false, oscTimer = null, sirenNodes = [];
+  function ac(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); master = actx.createGain(); master.connect(actx.destination); }catch(e){} } if(actx && actx.state==="suspended") actx.resume(); setVol(); return actx; }
+  function setVol(){ if(master){ var on = $("snd").checked; master.gain.value = on ? (parseInt($("vol").value,10)/100)*0.5 : 0; } }
+  $("vol").oninput = setVol; $("snd").onchange = setVol;
+
+  function chirp(freq, dur){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(); o.type="square"; o.frequency.value=freq||1500; var t0=a.currentTime; g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(.4,t0+.01); g.gain.exponentialRampToValueAtTime(.0001,t0+(dur||.12)); o.connect(g).connect(master); o.start(t0); o.stop(t0+(dur||.12)+.02); }
+
+  function stopSiren(){ running=false; if(oscTimer){ clearInterval(oscTimer); oscTimer=null; } sirenNodes.forEach(function(n){ try{ n.stop(); }catch(e){} }); sirenNodes=[]; }
+
+  function startSiren(mode){
+    var a = ac(); if(!a) return; stopSiren(); running=true;
+    var o = a.createOscillator(), g = a.createGain(); o.type = mode==="euro"?"sawtooth":"square"; g.gain.value=.0001; o.connect(g).connect(master); o.start();
+    g.gain.linearRampToValueAtTime(.5, a.currentTime+.05); sirenNodes=[o];
+    var tt=0;
+    oscTimer = setInterval(function(){
+      if(!actx) return; var now=actx.currentTime; tt++;
+      if(mode==="wail"){ var f=600+Math.abs(((tt%40)/40)-0.5)*2*900; o.frequency.setValueAtTime(f,now); }
+      else if(mode==="yelp"){ var f2=700+Math.abs(((tt%8)/8)-0.5)*2*1000; o.frequency.setValueAtTime(f2,now); }
+      else if(mode==="chirp2"){ o.frequency.setValueAtTime(1300,now); g.gain.setValueAtTime((tt%6)<3?.5:.0001,now); }
+      else { o.frequency.setValueAtTime((tt%8)<4?660:990,now); }
+    }, 25);
+  }
+
+  // --- lights ---
+  var ind = ["iFL","iFR","iRL","iRR"].map($), heads=["hL","hR","tL","tR"].map($);
+  var blinkTimer=null;
+  function setInd(on){ ind.forEach(function(e){ e.classList.toggle("on",on); }); }
+  function setHeads(on){ heads.forEach(function(e){ e.classList.toggle("on",on); }); }
+  function stopBlink(){ if(blinkTimer){ clearInterval(blinkTimer); blinkTimer=null; } setInd(false); setHeads(false); }
+  function hazard(fast){ stopBlink(); var s=false; blinkTimer=setInterval(function(){ s=!s; setInd(s); setHeads(s); }, fast?180:450); }
+
+  // --- states ---
+  var state="off";
+  function setStatus(){ var t=T[L]; $("status").innerHTML = state==="armed"?("<b>"+t.s_armed+"</b>"):state==="trig"?("<b>"+t.s_trig+"</b>"):state==="panic"?("<b>"+t.s_panic+"</b>"):(state==="dis"?t.s_dis:t.s_off); }
+
+  function arm(){ state="armed"; stopSiren(); stopBlink(); ac(); chirp(1600,.09); setInd(true); setHeads(true); setTimeout(function(){ setInd(false); setHeads(false); },320); setStatus(); }
+  function disarm(){ var was=state; state="dis"; stopSiren(); stopBlink(); ac(); chirp(1200,.08); setTimeout(function(){ chirp(1500,.08); },140); setInd(true); setTimeout(function(){ setInd(false); },260); setStatus(); setTimeout(function(){ if(state==="dis"){ state="off"; setStatus(); } },1500); }
+  function go(kind){ state=kind; ac(); startSiren($("mode").value); hazard(true); setStatus(); }
+
+  $("arm").onclick = arm;
+  $("disarm").onclick = disarm;
+  $("trigger").onclick = function(){ go("trig"); };
+  $("panic").onclick = function(){ go("panic"); };
+  setStatus();
+})();
+</script>
+</body>
+</html>
