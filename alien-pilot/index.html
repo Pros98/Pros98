@@ -125,8 +125,7 @@ const band = new THREE.Mesh(new THREE.TorusGeometry(1.42, .08, 12, 64), darkM); 
 const paTex = canvasTex(1024, 96, (g, w, h) => { g.fillStyle = '#0d0d12'; g.fillRect(0, 0, w, h); g.fillStyle = '#f3d77a'; g.font = '900 64px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 0; k < 4; k++) g.fillText('P.A', (k + .5) * w / 4, h / 2 + 4); g.fillStyle = '#d4af37'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(k * w / 4, h / 2, 6, 0, 7); g.fill(); } });
 const paBand = new THREE.Mesh(new THREE.CylinderGeometry(1.53, 1.53, .26, 64, 1, true), new THREE.MeshStandardMaterial({ map: paTex, metalness: .4, roughness: .35, emissive: 0x2a1e04 }));
 paBand.position.y = -.01; paBand.rotation.y = Math.PI / 4; ship.add(paBand);
-const paTop = new THREE.Mesh(new THREE.PlaneGeometry(1.35, .62), new THREE.MeshBasicMaterial({ map: canvasTex(256, 120, (g, w, h) => { g.fillStyle = '#f3d77a'; g.font = '900 92px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#000'; g.shadowBlur = 8; g.fillText('P.A', w / 2, h / 2 + 6); }), transparent: true, depthWrite: false }));
-paTop.rotation.x = -Math.PI / 2 + .22; paTop.position.set(0, .37, .98); ship.add(paTop);
+
 const dome = new THREE.Mesh(new THREE.SphereGeometry(.75, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0x8fe3ff, transmission: .6, roughness: .05, metalness: 0, transparent: true, opacity: .55 })); dome.position.y = .22; ship.add(dome);
 const alien = new THREE.Mesh(new THREE.SphereGeometry(.3, 20, 14), new THREE.MeshStandardMaterial({ color: 0x7fe08a, roughness: .5 })); alien.position.y = .45; ship.add(alien);
 for (const sx of [-.11, .11]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x111111 })); e.position.set(sx, .5, .26); ship.add(e); }
