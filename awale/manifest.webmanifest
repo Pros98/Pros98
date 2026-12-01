@@ -1,14 +1,14 @@
 {
- "name": "P.A Awalé",
- "short_name": "Awalé",
- "description": "Le jeu de semailles africain — contre l'ordinateur ou à deux.",
+ "name": "Awalé Koulango",
+ "short_name": "Awalé Koulango",
+ "description": "L'awalé en 3D dans un village africain animé — parcours de 8 niveaux, contre l'ordinateur ou à deux.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#2a1a0c",
- "theme_color": "#2a1a0c",
+ "background_color": "#e7b877",
+ "theme_color": "#3a2210",
  "icons": [
   {
    "src": "icon-192.png",
