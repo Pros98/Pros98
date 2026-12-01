@@ -19,7 +19,7 @@ header{width:100%;max-width:860px;display:flex;align-items:center;gap:10px;flex-
 h1{margin:0;font-size:24px;letter-spacing:.04em}h1 small{color:var(--gold);font-weight:600}
 .sp{flex:1}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:rgba(255,255,255,.1);color:var(--ink)}
-button:hover{background:rgba(255,255,255,.18)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:not(.pit):hover{background:rgba(255,255,255,.18)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 button.on{background:var(--gold);color:#2a1a0c;font-weight:700}
 .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
 .score{width:100%;max-width:860px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:6px 0}
@@ -65,13 +65,13 @@ footer{margin-top:18px;font-size:13px;color:var(--mut);text-align:center}footer 
 </div>
 <div class="board" id="board" aria-label="Plateau d'Awalé"></div>
 <details class="rules"><summary data-t="rules_t">Règles du jeu</summary><ul id="rules"></ul></details>
-<footer>© 2026 P.A Nation · <a href="../univers/" data-t="more">Mes autres créations</a> · <span data-t="free">Gratuit · sans pub · sans compte</span></footer>
+<footer>© 2026 P.A Nation · <a href="../univers/" data-t="more">Mes autres créations</a> · <span data-t="free">Gratuit · sans pub · sans compte</span> · <a href="confidentialite.html" data-t="priv">Confidentialité</a></footer>
 <script src="engine.js"></script>
 <script>
 {
-const T={fr:{easy:"Facile",mid:"Moyen",hard:"Difficile",two:"2 joueurs",new:"Nouvelle partie",you:"Toi",cpu:"Ordinateur",p1:"Joueur 1",p2:"Joueur 2",yourTurn:"À toi de jouer",thinking:"L'ordinateur réfléchit…",turnOf:"Au tour de ",win:"Victoire ! 🎉",lose:"L'ordinateur gagne. Revanche ?",draw:"Match nul",wins:" gagne ! 🎉",cap:"Prise : ",rules_t:"Règles du jeu",more:"Mes autres créations",free:"Gratuit · sans pub · sans compte",
+const T={fr:{easy:"Facile",mid:"Moyen",hard:"Difficile",two:"2 joueurs",new:"Nouvelle partie",you:"Toi",cpu:"Ordinateur",p1:"Joueur 1",p2:"Joueur 2",yourTurn:"À toi de jouer",thinking:"L'ordinateur réfléchit…",turnOf:"Au tour de ",win:"Victoire ! 🎉",lose:"L'ordinateur gagne. Revanche ?",draw:"Match nul",wins:" gagne ! 🎉",cap:"Prise : ",rules_t:"Règles du jeu",more:"Mes autres créations",free:"Gratuit · sans pub · sans compte",priv:"Confidentialité",
 rules:["Chaque joueur a 6 trous (toi : la rangée du bas). On commence avec 4 graines par trou.","Choisis un de tes trous : ses graines sont semées une à une vers la droite, puis dans le camp adverse (sens inverse des aiguilles d'une montre).","Si la dernière graine tombe chez l'adversaire et fait 2 ou 3 graines, tu les prends. Tu prends aussi les trous précédents adverses qui font 2 ou 3.","Avec 12 graines ou plus, on saute le trou de départ.","On ne peut pas prendre toutes les graines de l'adversaire d'un coup (la prise est alors annulée).","Si l'adversaire n'a plus de graines, tu dois jouer un coup qui lui en donne.","Le premier à 25 graines gagne. Si plus personne ne peut nourrir l'autre, chacun garde les graines de son camp."]},
-en:{easy:"Easy",mid:"Medium",hard:"Hard",two:"2 players",new:"New game",you:"You",cpu:"Computer",p1:"Player 1",p2:"Player 2",yourTurn:"Your turn",thinking:"Computer is thinking…",turnOf:"Turn: ",win:"You win! 🎉",lose:"The computer wins. Rematch?",draw:"Draw",wins:" wins! 🎉",cap:"Capture: ",rules_t:"How to play",more:"More of my creations",free:"Free · no ads · no account",
+en:{easy:"Easy",mid:"Medium",hard:"Hard",two:"2 players",new:"New game",you:"You",cpu:"Computer",p1:"Player 1",p2:"Player 2",yourTurn:"Your turn",thinking:"Computer is thinking…",turnOf:"Turn: ",win:"You win! 🎉",lose:"The computer wins. Rematch?",draw:"Draw",wins:" wins! 🎉",cap:"Capture: ",rules_t:"How to play",more:"More of my creations",free:"Free · no ads · no account",priv:"Privacy",
 rules:["Each player owns 6 pits (you: the bottom row). Each pit starts with 4 seeds.","Pick one of your pits: its seeds are sown one by one to the right, then into the opponent's row (counter-clockwise).","If your last seed lands on the opponent's side and makes 2 or 3, you capture them — and the previous opponent pits with 2 or 3 too.","With 12 seeds or more, the starting pit is skipped.","You can't capture all of the opponent's seeds at once (the capture is cancelled).","If your opponent has no seeds, you must play a move that gives them some.","First to 25 seeds wins. If nobody can feed the other, each keeps the seeds on their side."]}};
 let L=(()=>{try{const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);if(q)return q==="fr"?"fr":"en"}catch(e){}return (navigator.language||"fr").startsWith("fr")?"fr":"en"})();
 let mode=3, st=Awale.newGame(), busy=false, last=[], caps=[];
