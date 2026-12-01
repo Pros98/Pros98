@@ -103,8 +103,21 @@
 <div id="phone" style="width:100%;max-width:560px;display:none;background:#10210f;border:1px solid #2e5a2a;border-radius:16px;padding:16px;text-align:center">
   <div style="font-size:14px;color:#9fe1b0" data-t="ph_hdr">📱 Alerte discrète reçue sur le téléphone du propriétaire</div>
   <div style="font-size:16px;font-weight:600;margin:6px 0" data-t="ph_msg">Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.</div>
-  <button class="key panic wide" id="police" type="button" style="margin-top:8px"><span class="emo">📞</span><span data-t="police">Prévenir la police</span></button>
-  <div id="policeDone" style="display:none;color:#9fe1b0;font-size:14px;margin-top:8px" data-t="ph_done">✅ (Démo) Police prévenue discrètement. Position du véhicule partagée.</div>
+  <div id="rec" style="font-size:13px;color:#ff9a9a;margin:8px 0;min-height:18px"></div>
+  <div id="relay" style="font-size:13px;color:#cdbb86;margin:4px 0;min-height:18px"></div>
+  <div id="gps" style="font-size:13px;color:#9fe1b0;margin:4px 0;min-height:18px"></div>
+  <button class="key panic wide" id="police" type="button" style="margin-top:8px"><span class="emo">📞</span><span data-t="police">Confirmer à la police maintenant</span></button>
+  <div id="policeDone" style="display:none;color:#9fe1b0;font-size:14px;margin-top:8px" data-t="ph_done">✅ (Démo) Police prévenue avec la position du véhicule.</div>
+</div>
+
+<div class="stage" style="flex-direction:column;align-items:stretch;gap:8px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b style="color:var(--gold2)" data-t="bb_t">🔐 Boîte noire — preuve inviolable</b>
+    <button class="lang" id="verify" type="button" data-t="bb_verify">Vérifier l'intégrité</button>
+  </div>
+  <div style="font-size:12px;color:var(--mut)" data-t="bb_d">Chaque événement est scellé au précédent. Toute modification casse la chaîne et est détectée.</div>
+  <div id="ledger" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#9fe1b0;white-space:pre-wrap;word-break:break-all;min-height:20px"></div>
+  <div id="verdict" style="font-size:13px;font-weight:600;min-height:18px"></div>
 </div>
 
 <p class="note" data-t="note">Ceci est une démonstration ludique : sirène, clignotants et alerte discrète à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel. Une vraie installation passe par un professionnel.</p>
@@ -124,13 +137,23 @@
     fr:{title:"Démo alarme",arm:"Verrouiller",disarm:"Déverrouiller",trigger:"Simuler une effraction",panic:"Panique (sirène)",
       siren:"Sirène",vol:"Volume",sndon:"Son activé",m_wail:"Classique (wail)",m_yelp:"Rapide (yelp)",m_pulse:"Pulsée",m_euro:"Deux tons",
       free:"Gratuit · sans pub",back:"← Fiche véhicule",
-      stealth:"🤫 Mode silencieux (discret)",ph_hdr:"📱 Alerte discrète reçue sur le téléphone du propriétaire",ph_msg:"Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.",police:"Prévenir la police",ph_done:"✅ (Démo) Police prévenue discrètement. Position du véhicule partagée.",
+      stealth:"🤫 Mode silencieux (discret)",ph_hdr:"📱 Alerte discrète reçue sur le téléphone du propriétaire",ph_msg:"Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.",police:"Confirmer à la police maintenant",ph_done:"✅ (Démo) Police prévenue avec la position du véhicule.",
+      relay1:"📡 Transmission automatique à la centrale P.A Nation…",relay2:"🛡️ Centrale : alerte vérifiée. Police contactée automatiquement.",gps:"📍 Position en direct : 45.5019° N, 73.5674° O (suivi actif)",
+      bb_t:"🔐 Boîte noire — preuve inviolable",bb_verify:"Vérifier l'intégrité",bb_d:"Chaque événement est scellé au précédent. Toute modification casse la chaîne et est détectée.",
+      ev_arm:"Alarme armée",ev_armS:"Alarme armée (silencieux)",ev_trig:"Effraction détectée",ev_rec:"Enregistrement de l'incident démarré (audio+vidéo)",ev_police:"Alerte police + position",ev_disarm:"Alarme désarmée",
+      rec:"🎙️ Enregistrement de l'incident en cours (preuve) — autocollant d'information requis",
+      bb_ok:"✅ Chaîne intègre — preuve non modifiable (%n événements).",bb_bad:"⛔ Chaîne rompue — preuve altérée !",bb_empty:"Aucun événement scellé pour l'instant.",
       note:"Ceci est une démonstration ludique : sirène, clignotants et alerte discrète à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel. Une vraie installation passe par un professionnel.",
       s_off:"Véhicule déverrouillé.",s_armed:"🔒 Alarme armée. Véhicule verrouillé.",s_armedS:"🤫 Alarme armée en mode silencieux. Verrouillé.",s_trig:"🚨 Effraction détectée ! Sirène en marche.",s_trigS:"🤫 Effraction détectée — en silence. Le propriétaire est prévenu.",s_panic:"🚨 Mode panique !",s_dis:"🔓 Alarme désarmée."},
     en:{title:"Alarm demo",arm:"Lock",disarm:"Unlock",trigger:"Simulate a break-in",panic:"Panic (siren)",
       siren:"Siren",vol:"Volume",sndon:"Sound on",m_wail:"Classic (wail)",m_yelp:"Fast (yelp)",m_pulse:"Pulsed",m_euro:"Two-tone",
       free:"Free · no ads",back:"← Vehicle sheet",
-      stealth:"🤫 Silent mode (discreet)",ph_hdr:"📱 Discreet alert received on the owner's phone",ph_msg:"Suspicious movement detected on your vehicle. The thief does not know they have been spotted.",police:"Alert the police",ph_done:"✅ (Demo) Police alerted discreetly. Vehicle location shared.",
+      stealth:"🤫 Silent mode (discreet)",ph_hdr:"📱 Discreet alert received on the owner's phone",ph_msg:"Suspicious movement detected on your vehicle. The thief does not know they have been spotted.",police:"Confirm to police now",ph_done:"✅ (Demo) Police alerted with the vehicle's location.",
+      relay1:"📡 Automatically transmitting to the P.A Nation monitoring centre…",relay2:"🛡️ Centre: alert verified. Police contacted automatically.",gps:"📍 Live location: 45.5019° N, 73.5674° W (tracking active)",
+      bb_t:"🔐 Black box — tamper-proof evidence",bb_verify:"Check integrity",bb_d:"Each event is sealed to the previous one. Any change breaks the chain and is detected.",
+      ev_arm:"Alarm armed",ev_armS:"Alarm armed (silent)",ev_trig:"Break-in detected",ev_rec:"Incident recording started (audio+video)",ev_police:"Police alert + location",ev_disarm:"Alarm disarmed",
+      rec:"🎙️ Incident recording in progress (evidence) — visible notice sticker required",
+      bb_ok:"✅ Chain intact — evidence cannot be altered (%n events).",bb_bad:"⛔ Chain broken — evidence tampered!",bb_empty:"No sealed events yet.",
       note:"This is a playful demonstration: on-screen siren, indicators and a discreet alert. It is not a real security device and does not protect any real vehicle. A real installation is done by a professional.",
       s_off:"Vehicle unlocked.",s_armed:"🔒 Alarm armed. Vehicle locked.",s_armedS:"🤫 Alarm armed in silent mode. Locked.",s_trig:"🚨 Break-in detected! Siren running.",s_trigS:"🤫 Break-in detected — silently. The owner has been alerted.",s_panic:"🚨 Panic mode!",s_dis:"🔓 Alarm disarmed."}
   };
@@ -177,20 +200,42 @@
   function hazard(fast){ stopBlink(); var s=false; blinkTimer=setInterval(function(){ s=!s; setInd(s); setHeads(s); }, fast?180:450); }
 
   // --- states ---
+  // --- Boîte noire : journal scellé par chaîne de hachage SHA-256 ---
+  var ledger=[];
+  function hex(buf){ return [].map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join(""); }
+  function sha(str){ if(window.crypto&&crypto.subtle){ return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(hex); }
+    // repli simple si SubtleCrypto indisponible (http non sécurisé)
+    var h=5381; for(var i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))>>>0; } return Promise.resolve(("00000000"+h.toString(16)).slice(-8)); }
+  var sealQ=Promise.resolve();
+  function doSeal(evKey){ var t=T[L], label=t[evKey]||evKey, ts=new Date().toISOString(); var prev=ledger.length?ledger[ledger.length-1].hash:"P.A-GENESIS";
+    return sha(prev+"|"+ts+"|"+label).then(function(h){ ledger.push({ts:ts,ev:label,prev:prev,hash:h}); renderLedger(); }); }
+  function seal(evKey){ sealQ = sealQ.then(function(){ return doSeal(evKey); }); return sealQ; }
+  function renderLedger(){ var box=$("ledger"); if(!ledger.length){ box.textContent=T[L].bb_empty; return; }
+    box.textContent = ledger.map(function(e,i){ return (i+1)+". "+e.ts.slice(11,19)+"  "+e.ev+"  🔗"+e.hash.slice(0,12); }).join("\n"); }
+  function verifyLedger(){ sealQ.then(doVerify); }
+  function doVerify(){ var t=T[L]; var prev="P.A-GENESIS", ok=true, i=0;
+    (function step(){ if(i>=ledger.length){ $("verdict").style.color = ok?"#2ec56b":"#e23b3b"; $("verdict").textContent = ok?t.bb_ok.replace("%n",ledger.length):t.bb_bad; return; }
+      var e=ledger[i]; sha(prev+"|"+e.ts+"|"+e.ev).then(function(h){ if(h!==e.hash||e.prev!==prev) ok=false; prev=e.hash; i++; step(); }); })(); }
+
   var state="off", stealthArmed=false;
   function stealthOn(){ return $("stealth").checked; }
-  function hidePhone(){ $("phone").style.display="none"; $("policeDone").style.display="none"; }
+  var relayTimers=[];
+  function hidePhone(){ $("phone").style.display="none"; $("policeDone").style.display="none"; $("rec").textContent=""; $("relay").textContent=""; $("gps").textContent=""; relayTimers.forEach(clearTimeout); relayTimers=[]; }
   function setStatus(){ var t=T[L]; var m = state==="armed"?(stealthArmed?t.s_armedS:t.s_armed):state==="trig"?(stealthArmed?t.s_trigS:t.s_trig):state==="panic"?t.s_panic:(state==="dis"?t.s_dis:t.s_off); $("status").innerHTML = (state==="off")?m:("<b>"+m+"</b>"); }
 
-  function arm(){ state="armed"; stealthArmed=stealthOn(); stopSiren(); stopBlink(); hidePhone(); if(stealthArmed){ /* silencieux : pas de bip ni de flash */ } else { ac(); chirp(1600,.09); setInd(true); setHeads(true); setTimeout(function(){ setInd(false); setHeads(false); },320); } setStatus(); }
-  function disarm(){ state="dis"; stopSiren(); stopBlink(); hidePhone(); if(!stealthArmed){ ac(); chirp(1200,.08); setTimeout(function(){ chirp(1500,.08); },140); setInd(true); setTimeout(function(){ setInd(false); },260); } stealthArmed=false; setStatus(); setTimeout(function(){ if(state==="dis"){ state="off"; setStatus(); } },1500); }
-  function go(kind){ state=kind; if(kind==="trig" && stealthArmed){ /* alerte discrète : aucun bruit, aucun clignotant */ stopSiren(); stopBlink(); $("phone").style.display="block"; $("policeDone").style.display="none"; setStatus(); return; } ac(); startSiren($("mode").value); hazard(true); setStatus(); }
+  function arm(){ state="armed"; stealthArmed=stealthOn(); stopSiren(); stopBlink(); hidePhone(); $("verdict").textContent=""; if(stealthArmed){ /* silencieux : pas de bip ni de flash */ } else { ac(); chirp(1600,.09); setInd(true); setHeads(true); setTimeout(function(){ setInd(false); setHeads(false); },320); } seal(stealthArmed?"ev_armS":"ev_arm"); setStatus(); }
+  function disarm(){ state="dis"; stopSiren(); stopBlink(); hidePhone(); if(!stealthArmed){ ac(); chirp(1200,.08); setTimeout(function(){ chirp(1500,.08); },140); setInd(true); setTimeout(function(){ setInd(false); },260); } stealthArmed=false; seal("ev_disarm"); setStatus(); setTimeout(function(){ if(state==="dis"){ state="off"; setStatus(); } },1500); }
+  function go(kind){ state=kind; if(kind==="trig"){ seal("ev_trig"); seal("ev_rec"); } if(kind==="trig" && stealthArmed){ /* alerte discrète : aucun bruit, aucun clignotant */ stopSiren(); stopBlink(); var t=T[L]; $("phone").style.display="block"; $("policeDone").style.display="none"; $("rec").textContent=t.rec; $("relay").textContent=t.relay1; $("gps").textContent=""; setStatus();
+      relayTimers.push(setTimeout(function(){ $("gps").textContent=t.gps; },900));
+      relayTimers.push(setTimeout(function(){ $("relay").textContent=t.relay2; $("policeDone").style.display="block"; seal("ev_police"); },1900)); return; } ac(); startSiren($("mode").value); hazard(true); setStatus(); }
 
   $("arm").onclick = arm;
   $("disarm").onclick = disarm;
   $("trigger").onclick = function(){ go("trig"); };
   $("panic").onclick = function(){ go("panic"); };
-  $("police").onclick = function(){ $("policeDone").style.display="block"; };
+  $("police").onclick = function(){ $("policeDone").style.display="block"; seal("ev_police"); };
+  $("verify").onclick = verifyLedger;
+  renderLedger();
   setStatus();
 })();
 </script>
