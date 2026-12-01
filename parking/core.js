@@ -45,7 +45,19 @@
  // 23 Allée du village : slalom entre les cases
  { s: [200, 650, 0], p: [80, 110, 0], o: [wall(110, 520, 140, 40), wall(290, 400, 140, 40), wall(110, 280, 140, 40), cone(300, 200), cone(270, 200), car(150, 110, 0, '#c0392b')], t: [14, 24] },
  // 24 Grand final : slalom puis créneau en marche arrière à gauche
- { s: [300, 650, 0], p: [44, 200, 0], o: [cone(250, 540), cone(280, 540), cone(310, 540), cone(150, 430), cone(120, 430), cone(90, 430), car(44, 82, 0, '#e67e22'), car(44, 318, 0, '#2c3e50'), wall(4, 350, 8, 700), cone(250, 320), cone(280, 320)], t: [16, 28] }
+ { s: [300, 650, 0], p: [44, 200, 0], o: [cone(250, 540), cone(280, 540), cone(310, 540), cone(150, 430), cone(120, 430), cone(90, 430), car(44, 82, 0, '#e67e22'), car(44, 318, 0, '#2c3e50'), wall(4, 350, 8, 700), cone(250, 320), cone(280, 320)], t: [16, 28] },
+ // 25 Aéroport : dépose-minute le long du trottoir, entre deux voitures
+ { s: [200, 650, 0], p: [356, 330, 0], o: [car(356, 175, 0, '#ecf0f1'), car(356, 485, 0, '#2c3e50'), wall(396, 350, 8, 700), cone(250, 600), cone(250, 80), cone(250, 120)], t: [12, 22] },
+ // 26 Hôtel de luxe : marche arrière sous l'auvent, entre deux colonnes
+ { s: [200, 400, 0], p: [200, 610, 0], o: [wall(150, 610, 20, 20), wall(250, 610, 20, 20), wall(200, 690, 400, 16), car(80, 600, 0, '#111111'), car(320, 600, 0, '#7f8c8d'), cone(120, 300), cone(280, 300)], t: [12, 22] },
+ // 27 Parking à étages : épi entre les piliers
+ { s: [320, 650, 0], p: [120, 260, -0.5], o: [wall(60, 330, 20, 20), wall(185, 200, 20, 20), car(70, 170, -0.5, '#2980b9'), car(170, 360, -0.5, '#c0392b'), wall(300, 380, 20, 20), wall(300, 150, 20, 20)], t: [12, 22] },
+ // 28 Quai de livraison : marche arrière dans une baie étroite
+ { s: [200, 300, 0], p: [300, 600, 0], o: [wall(250, 610, 16, 150), wall(350, 610, 16, 150), wall(300, 692, 116, 16), car(160, 600, 0, '#f39c12'), cone(100, 450), cone(130, 450)], t: [14, 24] },
+ // 29 Embouteillage : se faufiler entre les voitures arrêtées
+ { s: [200, 650, 0], p: [200, 90, 0], o: [car(120, 540, 0, '#e74c3c'), car(280, 560, 0, '#3498db'), car(210, 430, 0.2, '#f1c40f'), car(90, 330, 0, '#16a085'), car(310, 300, 0, '#8e44ad'), car(190, 220, -0.2, '#e67e22'), car(132, 90, 0, '#2c3e50'), car(268, 90, 0, '#bdc3c7')], t: [14, 26] },
+ // 30 Grande finale P.A Nation VIP : slalom, piliers, créneau en marche arrière à droite
+ { s: [100, 650, 0], p: [356, 250, 0], o: [cone(150, 560), cone(180, 560), cone(210, 560), cone(250, 450), cone(280, 450), cone(310, 450), wall(150, 330, 20, 20), wall(150, 180, 20, 20), car(356, 110, 0, '#d4af37'), car(356, 390, 0, '#111111'), wall(396, 350, 8, 700)], t: [18, 30] }
   ];
   const corners = (o) => { const c = Math.cos(o.a), s = Math.sin(o.a), hw = o.w / 2, hh = o.h / 2; return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [o.x + x * c - y * s, o.y + x * s + y * c]); };
   function sat(A, B) {
