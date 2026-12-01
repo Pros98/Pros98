@@ -14,7 +14,7 @@ Vue publique et volontairement générale. Les détails des projets restent priv
 ## Comment je travaille
 
 1. Je pose l'idée et les règles (sécurité, budget, qualité).
-2. Je conçois avec un assistant IA (Claude), étape par étape.
+2. Je conçois et développe étape par étape.
 3. Chaque version est testée avant d'être publiée.
 4. Rien de privé n'est publié : les vitrines utilisent des données fictives.
 
