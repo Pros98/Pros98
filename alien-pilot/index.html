@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://pros98.github.io; script-src 'self' 'unsafe-inline' https://pros98.github.io; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#05050a">
 <title>Alien Pilot 3D — P.A Nation</title>
-<meta name="description" content="Alien Pilot 3D : pilote la soucoupe P.A à travers 10 missions spatiales. Attrape les étoiles d'or, évite les astéroïdes, bouclier et ralenti. Gratuit, sans pub. FR / EN.">
-<meta property="og:title" content="Alien Pilot 3D — P.A Nation"><meta property="og:image" content="https://pros98.github.io/Pros98/alien-pilot/og.jpg"><meta property="og:description" content="10 missions spatiales en 3D. Gratuit, sans pub.">
+<meta name="description" content="Alien Pilot 3D : pilote la soucoupe P.A à travers 15 missions spatiales. Attrape les étoiles d'or, évite les astéroïdes, bouclier et ralenti. Gratuit, sans pub. FR / EN.">
+<meta property="og:title" content="Alien Pilot 3D — P.A Nation"><meta property="og:image" content="https://pros98.github.io/Pros98/alien-pilot/og.jpg"><meta property="og:description" content="15 missions spatiales en 3D. Gratuit, sans pub.">
 <link rel="icon" href="data:,">
 <style>
 :root{--gold:#f3d77a;--gold2:#d4af37;--ink:#ece6d6;--mut:#a59d88}
@@ -41,7 +41,7 @@ h1{margin:0;color:var(--gold);letter-spacing:.2em;font-size:28px}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><div class="pill">🛸 <b id="mis">1</b>/10</div><div class="pill">⭐ <b id="sc">0</b><span id="goal"></span></div><div class="pill" id="lv">❤️❤️❤️</div><div class="sp"></div><button id="lang" type="button">EN</button><button id="pause" type="button" aria-label="Pause">⏸</button></div>
+<div id="hud"><div class="pill">🛸 <b id="mis">1</b>/15</div><div class="pill">⭐ <b id="sc">0</b><span id="goal"></span></div><div class="pill" id="lv">❤️❤️❤️</div><div class="sp"></div><button id="lang" type="button">EN</button><button id="pause" type="button" aria-label="Pause">⏸</button></div>
 <div id="bar"><i id="barI"></i></div><div id="pw"></div>
 <div id="ui"><div class="card" id="card"></div></div>
 <script type="module">
@@ -49,13 +49,13 @@ import * as THREE from '../assets/vendor/three/three.module.js';
 const $ = (id) => document.getElementById(id), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const T = {
-  fr: { tag: 'Pilote la soucoupe P.A à travers 10 missions spatiales', how: 'Souris, doigt ou flèches ← → ↑ ↓ · attrape les ⭐ · évite les ☄️ · 🛡️ bouclier · ⏳ ralenti', go: 'Décoller', mission: 'Mission', next: 'Mission suivante', retry: 'Réessayer', menu: 'Missions', win: 'Mission réussie !', lose: 'Soucoupe touchée…', loseP: 'Les astéroïdes ont eu raison de toi. Réessaie !', fail: 'Pas assez d\'étoiles', all: 'Toutes les missions sont réussies ! Tu es un vrai pilote P.A 👽', need: 'Attrape au moins', stars: 'étoiles', shield: '🛡️ Bouclier', slow: '⏳ Ralenti', paused: 'Pause', resume: 'Reprendre', free: 'Gratuit · sans pub · sans compte', more: 'Mes autres créations',
-    names: ['Décollage', 'Ceinture d\'astéroïdes', 'Pluie d\'étoiles', 'Comètes', 'Nébuleuse', 'Champ dense', 'Vitesse lumière', 'Anneaux de Saturne', 'Tempête cosmique', 'Retour à la Terre'] },
-  en: { tag: 'Fly the P.A saucer through 10 space missions', how: 'Mouse, finger or arrows ← → ↑ ↓ · catch the ⭐ · dodge the ☄️ · 🛡️ shield · ⏳ slow-mo', go: 'Take off', mission: 'Mission', next: 'Next mission', retry: 'Retry', menu: 'Missions', win: 'Mission complete!', lose: 'Saucer hit…', loseP: 'The asteroids got you. Try again!', fail: 'Not enough stars', all: 'Every mission complete! You are a true P.A pilot 👽', need: 'Catch at least', stars: 'stars', shield: '🛡️ Shield', slow: '⏳ Slow-mo', paused: 'Paused', resume: 'Resume', free: 'Free · no ads · no account', more: 'More of my creations',
-    names: ['Lift-off', 'Asteroid belt', 'Star shower', 'Comets', 'Nebula', 'Dense field', 'Light speed', 'Saturn rings', 'Cosmic storm', 'Back to Earth'] }
+  fr: { tag: 'Pilote la soucoupe P.A à travers 15 missions spatiales', how: 'Souris, doigt ou flèches ← → ↑ ↓ · attrape les ⭐ · évite les ☄️ · 🛡️ bouclier · ⏳ ralenti', go: 'Décoller', mission: 'Mission', next: 'Mission suivante', retry: 'Réessayer', menu: 'Missions', win: 'Mission réussie !', lose: 'Soucoupe touchée…', loseP: 'Les astéroïdes ont eu raison de toi. Réessaie !', fail: 'Pas assez d\'étoiles', all: 'Toutes les missions sont réussies ! Tu es un vrai pilote P.A 👽', need: 'Attrape au moins', stars: 'étoiles', shield: '🛡️ Bouclier', slow: '⏳ Ralenti', paused: 'Pause', resume: 'Reprendre', free: 'Gratuit · sans pub · sans compte', more: 'Mes autres créations',
+    names: ['Décollage', 'Ceinture d\'astéroïdes', 'Pluie d\'étoiles', 'Comètes', 'Nébuleuse', 'Champ dense', 'Vitesse lumière', 'Anneaux de Saturne', 'Tempête cosmique', 'Retour à la Terre', 'Lune de glace', 'Volcans de Io', 'Trou noir', 'Galaxie d\'or', 'Planète P.A'] },
+  en: { tag: 'Fly the P.A saucer through 15 space missions', how: 'Mouse, finger or arrows ← → ↑ ↓ · catch the ⭐ · dodge the ☄️ · 🛡️ shield · ⏳ slow-mo', go: 'Take off', mission: 'Mission', next: 'Next mission', retry: 'Retry', menu: 'Missions', win: 'Mission complete!', lose: 'Saucer hit…', loseP: 'The asteroids got you. Try again!', fail: 'Not enough stars', all: 'Every mission complete! You are a true P.A pilot 👽', need: 'Catch at least', stars: 'stars', shield: '🛡️ Shield', slow: '⏳ Slow-mo', paused: 'Paused', resume: 'Resume', free: 'Free · no ads · no account', more: 'More of my creations',
+    names: ['Lift-off', 'Asteroid belt', 'Star shower', 'Comets', 'Nebula', 'Dense field', 'Light speed', 'Saturn rings', 'Cosmic storm', 'Back to Earth', 'Ice moon', 'Volcanoes of Io', 'Black hole', 'Golden galaxy', 'Planet P.A'] }
 };
 // mission : durée (s), étoiles requises, densité d'astéroïdes, vitesse, comètes, couleur de nébuleuse
-const M = [[40, 10, .6, 1, 0, 0x2a1a5a], [45, 14, 1.1, 1.05, 0, 0x14304a], [45, 24, .8, 1.1, 0, 0x4a2a10], [50, 18, 1.1, 1.15, 1, 0x3a1030], [50, 20, 1.2, 1.2, 0, 0x103a3a], [55, 22, 1.6, 1.2, 1, 0x2a2a10], [55, 24, 1.3, 1.45, 1, 0x101a4a], [60, 26, 1.6, 1.3, 1, 0x3a2a14], [60, 28, 1.9, 1.4, 1, 0x40101a], [65, 32, 2.1, 1.5, 1, 0x0e2a50]];
+const M = [[40, 10, .6, 1, 0, 0x2a1a5a], [45, 14, 1.1, 1.05, 0, 0x14304a], [45, 24, .8, 1.1, 0, 0x4a2a10], [50, 18, 1.1, 1.15, 1, 0x3a1030], [50, 20, 1.2, 1.2, 0, 0x103a3a], [55, 22, 1.6, 1.2, 1, 0x2a2a10], [55, 24, 1.3, 1.45, 1, 0x101a4a], [60, 26, 1.6, 1.3, 1, 0x3a2a14], [60, 28, 1.9, 1.4, 1, 0x40101a], [65, 32, 2.1, 1.5, 1, 0x0e2a50], [60, 30, 2.0, 1.55, 1, 0x103a4a], [65, 34, 2.2, 1.6, 1, 0x4a1a08], [65, 34, 2.4, 1.65, 1, 0x1a0a2a], [70, 38, 2.4, 1.7, 1, 0x3a2a05], [75, 42, 2.6, 1.8, 1, 0x2a1a05]];
 let L = (() => { try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {} const s = store.get('pa-lang', null); if (s === 'fr' || s === 'en') return s; return (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en'; })();
 const t = () => T[L];
 let prog = store.get('ap3-progress', []); if (!Array.isArray(prog)) prog = [];
@@ -95,7 +95,12 @@ const PL = [
   ['Glace', ['#dff6ff', '#9fd8f0', '#ffffff'], 'swirl', 0, 25, 72, 14],
   ['Saturne', ['#c9a35a', '#6a4a22', '#e8cf90'], 'bands', 1, 30, 70, 10],
   ['Tempête', ['#3a3a5a', '#7a7aa8', '#1a1a2a'], 'swirl', 0, 34, -70, 10],
-  ['Terre', ['#1f5fbf', '#2f9a4a', '#ffffff'], 'earth', 0, 30, 0, 18]
+  ['Terre', ['#1f5fbf', '#2f9a4a', '#ffffff'], 'earth', 0, 30, 0, 18],
+  ['Europe', ['#e8f4ff', '#a8c8e0', '#ffffff'], 'crater', 0, 24, -70, 12],
+  ['Io', ['#e8c84a', '#ff7a2a', '#8a5a10'], 'lava', 0, 26, 72, 12],
+  ['Trou noir', ['#050505', '#ff9a3a', '#ffd27a'], 'swirl', 1, 30, -70, 14],
+  ['Galaxie', ['#3a2a05', '#f3d77a', '#fff2c0'], 'swirl', 1, 36, 70, 12],
+  ['P.A', ['#121216', '#d4af37', '#f3d77a'], 'bands', 1, 34, 0, 18]
 ];
 function paintPlanet(cfg) {
   const [, col, kind] = cfg, c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
@@ -174,7 +179,7 @@ function hud() { $('sc').textContent = score; $('lv').textContent = '❤️'.rep
 function end(won) {
   run = false; const x = t(), m = M[mis]; let h;
   if (won) { const st = lives >= 3 ? 3 : lives === 2 ? 2 : 1; if (!prog[mis] || st > prog[mis]) prog[mis] = st; store.set('ap3-progress', prog); [523, 659, 784, 1046].forEach((f, k) => tone(f, .25, .1, 'triangle', k * .1));
-    h = `<h1>${x.win}</h1><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div><p>${x.mission} ${mis + 1} · ${x.names[mis]} · ⭐ ${score}</p>${mis === 9 ? `<p>${x.all}</p>` : ''}<div class="row"><button type="button" data-a="menu">${x.menu}</button>${mis < 9 ? `<button class="main" type="button" data-a="next">${x.next}</button>` : `<button class="main" type="button" data-a="retry">${x.retry}</button>`}</div>`; }
+    h = `<h1>${x.win}</h1><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div><p>${x.mission} ${mis + 1} · ${x.names[mis]} · ⭐ ${score}</p>${mis === M.length - 1 ? `<p>${x.all}</p>` : ''}<div class="row"><button type="button" data-a="menu">${x.menu}</button>${mis < M.length - 1 ? `<button class="main" type="button" data-a="next">${x.next}</button>` : `<button class="main" type="button" data-a="retry">${x.retry}</button>`}</div>`; }
   else { tone(200, .5, .12, 'sawtooth'); h = `<h1>${lives > 0 ? x.fail : x.lose}</h1><p>${lives > 0 ? `${x.need} ${m[1]} ${x.stars} (⭐ ${score})` : x.loseP}</p><div class="row"><button type="button" data-a="menu">${x.menu}</button><button class="main" type="button" data-a="retry">${x.retry}</button></div>`; }
   $('card').innerHTML = h; $('ui').hidden = false; setTimeout(() => { const b = $('card').querySelector('.main'); if (b) b.focus(); }, 30);
 }
@@ -183,7 +188,7 @@ function menu() {
   $('card').innerHTML = `<h1>ALIEN PILOT 3D</h1><p>${x.tag}</p><p style="font-size:13px">${x.how}</p><div class="lv">${M.map((m, i) => `<button type="button" data-m="${i}" ${i > prog.filter(Boolean).length ? 'disabled' : ''} aria-label="${x.mission} ${i + 1} · ${x.names[i]}">${i + 1}<small>${prog[i] ? '★'.repeat(prog[i]) : i > prog.filter(Boolean).length ? '🔒' : '·'}</small></button>`).join('')}</div><div class="row"><button class="main" type="button" data-a="go">${x.go}</button></div><p class="foot">© 2026 P.A Nation · ${x.free} · <a href="https://pros98.github.io/Pros98/univers/">${x.more}</a></p>`;
   $('ui').hidden = false;
 }
-$('card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return start(+b.dataset.m); const a = b.dataset.a; if (a === 'go') { const i = prog.findIndex((v) => !v); start(i < 0 ? Math.min(prog.length, 9) : i); } else if (a === 'next') start(Math.min(9, mis + 1)); else if (a === 'retry') start(mis); else if (a === 'menu') menu(); else if (a === 'resume') togglePause(); });
+$('card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) return start(+b.dataset.m); const a = b.dataset.a; if (a === 'go') { const i = prog.findIndex((v) => !v); start(i < 0 ? Math.min(prog.length, M.length - 1) : i); } else if (a === 'next') start(Math.min(M.length - 1, mis + 1)); else if (a === 'retry') start(mis); else if (a === 'menu') menu(); else if (a === 'resume') togglePause(); });
 function togglePause() { if (!run) return; paused = !paused; if (paused) { $('card').innerHTML = `<h1>${t().paused}</h1><div class="row"><button type="button" data-a="menu">${t().menu}</button><button class="main" type="button" data-a="resume">${t().resume}</button></div>`; $('ui').hidden = false; } else $('ui').hidden = true; }
 $('pause').addEventListener('click', togglePause);
 document.addEventListener('visibilitychange', () => { if (document.hidden && run && !paused) togglePause(); });

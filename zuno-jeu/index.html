@@ -78,7 +78,7 @@ const ding=()=>{tone(660,.12);setTimeout(()=>tone(990,.18),90)},boop=()=>tone(22
 document.getElementById("snd").onclick=e=>{mute=!mute;e.currentTarget.textContent=mute?"🔇":"🔊"};
 
 /* ---------- état du jeu ---------- */
-const PER_ROUND=6,ROUNDS=5,MAXL=6;let LVL=1,unlocked=1;try{unlocked=Math.min(MAXL,Math.max(1,+localStorage.getItem("zj-unl")||1));LVL=unlocked}catch(e){}
+const PER_ROUND=6,ROUNDS=5,MAXL=10;let LVL=1,unlocked=1;try{unlocked=Math.min(MAXL,Math.max(1,+localStorage.getItem("zj-unl")||1));LVL=unlocked}catch(e){}
 function lvlChips(){const h=Array.from({length:MAXL},(_,i)=>`<button type="button" class="lvb${i+1===LVL?" on":""}" data-lv="${i+1}" ${i+1>unlocked?"disabled":""} aria-label="${T[L].lvl} ${i+1}">${i+1>unlocked?"🔒":i+1}</button>`).join("");document.querySelectorAll(".lvls").forEach(e=>e.innerHTML=`<div class="lvt">${T[L].lvl}</div>`+h)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b||b.disabled)return;LVL=+b.dataset.lv;lvlChips()});
 let run=false,zx=0,tx=0,seeds=[],parts=[],fruits=[],target,round,got,streak,best,total,msg=null,keys={},tSpawn=0,last=0,order=[];
@@ -128,7 +128,7 @@ function loop(ts){const t=ts/1000,dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  const S=Math.min(1,Math.max(.6,H/800)),zy=H-95*S;
  if(run){
   if(keys.ArrowLeft)tx-=520*dt;if(keys.ArrowRight)tx+=520*dt;tx=Math.max(60,Math.min(W-60,tx));zx+=(tx-zx)*Math.min(1,dt*10);
-  tSpawn-=dt;const speed=(95+LVL*15+round*14)*S;
+  tSpawn-=dt;const speed=(95+LVL*13+round*13)*S;
   if(tSpawn<=0){tSpawn=Math.max(.45,1.2-LVL*.06-round*.08);const good=Math.random()<Math.max(.3,.5-LVL*.03);const k=good?target:COLORS.filter(q=>q!==target)[Math.floor(Math.random()*5)];
    seeds.push({x:40+Math.random()*(W*.68-40),y:-30,k,r:22*S,w:Math.random()*6})}
   seeds.forEach(sd=>{sd.y+=speed*dt;sd.x+=Math.sin(t*2+sd.w)*20*dt;
