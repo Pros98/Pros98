@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#05050a">
 <title>Alien Pilot 3D — P.A Nation</title>
 <meta name="description" content="Alien Pilot 3D : pilote la soucoupe P.A à travers 10 missions spatiales. Attrape les étoiles d'or, évite les astéroïdes, bouclier et ralenti. Gratuit, sans pub. FR / EN.">
-<meta property="og:title" content="Alien Pilot 3D — P.A Nation"><meta property="og:description" content="10 missions spatiales en 3D. Gratuit, sans pub.">
+<meta property="og:title" content="Alien Pilot 3D — P.A Nation"><meta property="og:image" content="https://pros98.github.io/Pros98/alien-pilot/og.jpg"><meta property="og:description" content="10 missions spatiales en 3D. Gratuit, sans pub.">
 <link rel="icon" href="data:,">
 <style>
 :root{--gold:#f3d77a;--gold2:#d4af37;--ink:#ece6d6;--mut:#a59d88}
@@ -67,7 +67,7 @@ function tone(f, d, v, type, w) { const a = ac(); if (!a) return; const o = a.cr
 /* rendu */
 const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05050a); scene.fog = new THREE.FogExp2(0x05050a, .012);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05050a); scene.fog = new THREE.FogExp2(0x05050a, .007);
 const camera = new THREE.PerspectiveCamera(62, 1, .1, 600); camera.position.set(0, 3.2, 9); camera.lookAt(0, .6, -10);
 scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x201810, 1.1));
 const key = new THREE.DirectionalLight(0xfff0d0, 2.4); key.position.set(-6, 10, 6); scene.add(key);
@@ -101,7 +101,7 @@ const shieldS = new THREE.Mesh(new THREE.SphereGeometry(2.1, 32, 20), shieldM); 
 
 /* objets */
 const rockGeo = []; for (let k = 0; k < 4; k++) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = .75 + Math.random() * .45; p.setXYZ(i, p.getX(i) * f, p.getY(i) * f, p.getZ(i) * f); } g.computeVertexNormals(); rockGeo.push(g); }
-const rockM = new THREE.MeshStandardMaterial({ color: 0x7a6552, roughness: .95, flatShading: true });
+const rockM = new THREE.MeshStandardMaterial({ color: 0xa08a74, roughness: .9, flatShading: true, emissive: 0x24180c });
 const starShape = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .25 : .6, a = i / 10 * Math.PI * 2 + Math.PI / 2; i ? starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
 const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 2 }); starGeo.center();
 const starM = new THREE.MeshStandardMaterial({ color: 0xf3d77a, metalness: .8, roughness: .25, emissive: 0x6a4a08 });
