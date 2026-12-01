@@ -26,7 +26,7 @@ const T = {
     title: ["Chef abron d'Amanvi", "Le malin du marché", "La reine des semailles rapides", "Le pêcheur patient", "Le planteur d'igname", "Le conteur", "Le jeune champion de l'école", "La tantie du maquis", "Le sage forgeron", "La tisserande", "Le gardien des traditions", "Le Grand Maître du Gontougo"],
     story: ["Issu d'une lignée venue du Ghana actuel au temps du royaume abron, il est le meilleur joueur d'Amanvi. Il accueille chaque visiteur par une partie, avec calme et respect.", "Commerçant rusé, il compte plus vite que tout le monde et ne laisse jamais passer une bonne affaire.", "Elle sème si vite qu'on voit à peine ses mains. Gare à ceux qui la croient distraite !", "Au bord de l'eau, il a appris à attendre le bon moment. Il ne se presse jamais.", "Ses champs d'igname sont les plus beaux de Sandégué : il prépare ses coups comme ses récoltes, longtemps à l'avance.", "Il raconte une histoire à chaque coup… pendant que ses graines avancent en silence.", "Premier de sa classe, il rêve de battre tous les anciens du Gontougo.", "Dans son maquis, rien n'est gratuit : chaque graine se paie ! Elle ne fait jamais crédit.", "Au rythme de son marteau, il réfléchit longtemps et frappe juste.", "Elle tisse ses coups comme ses pagnes : fil après fil, sans un seul faux pas.", "Il connaît toutes les règles anciennes et ne pardonne aucune erreur.", "Le dernier défi : le plus fort joueur de toute la région. Seuls les vrais champions l'ont battu."],
     trait: ["Patient : idéal pour apprendre.", "Gourmand : il prend toujours la plus grosse prise du moment.", "Rapide : elle joue presque sans attendre.", "Prudent : il garde ses graines à l'abri.", "Prévoyant : il voit 3 coups à l'avance.", "Bavard : il commente toute la partie.", "Ambitieux : il attaque sans relâche.", "Dure en affaires : elle ne rate aucune prise.", "Réfléchi : il prend son temps pour frapper fort.", "Précise : presque aucune erreur.", "Redoutable : il calcule très loin.", "Le plus fort : il calcule le plus loin de tous."],
-    fact: ["Le royaume abron du Gyaman, fondé à la fin du XVIIe siècle, s'étendait sur le nord-est de la Côte d'Ivoire et le nord-ouest du Ghana actuels.", "Chez les Akan, Kofi (Koffi) est le prénom donné à un garçon né un vendredi.", "Akua (Akoua) est un prénom akan donné à une fille née un mercredi.", "Gouméré, aussi appelée Gombélé, est une sous-préfecture du département de Bondoukou.", "Les Akan du Ghana, de Côte d'Ivoire et du Togo donnent souvent un prénom selon le jour et l'ordre de naissance.", "Chez les Fanti du Ghana, un garçon né un mardi s'appelle Kobena.", "Kwaku (Kouakou) est, chez les Akan, le prénom d'un garçon né un mercredi.", "Amanvi et Tabagne sont voisins : Tabagne se trouve à environ 8 km à l'est d'Amanvi.", "Amanvi est une sous-préfecture du département de Tanda, dans la région du Gontougo.", "Sorobango est une sous-préfecture du département de Bondoukou.", "Hérébo, village de la sous-préfecture de Gouméré, se trouve à environ 9 km d'Amanvi.", "Bondoukou, à environ 420 km au nord-est d'Abidjan, est devenue un grand centre de commerce et d'islam."],
+    fact: ["Le royaume abron du Gyaman, fondé à la fin du XVIIe siècle, s'étendait sur le nord-est de la Côte d'Ivoire et le nord-ouest du Ghana actuels. Amanvi est aussi une terre de grands serviteurs du pays : Kobenan Kouassi Adjoumani y est né en 1963. Ancien professeur de français au lycée moderne de Dabou, député de Tanda pendant plus de trente ans, ministre des Ressources animales et halieutiques puis de l'Agriculture, il est depuis janvier 2026 ministre d'État, conseiller spécial du président de la République, et préside le Conseil régional du Gontougo. Le Gontougo, c'est aussi ses autorités traditionnelles : le roi des Bron (Abron) et le chef suprême des Koulango. Un clin d'œil d'Amanvi à l'un de ses fils.", "Chez les Akan, Kofi (Koffi) est le prénom donné à un garçon né un vendredi.", "Akua (Akoua) est un prénom akan donné à une fille née un mercredi.", "Gouméré, aussi appelée Gombélé, est une sous-préfecture du département de Bondoukou.", "Les Akan du Ghana, de Côte d'Ivoire et du Togo donnent souvent un prénom selon le jour et l'ordre de naissance.", "Chez les Fanti du Ghana, un garçon né un mardi s'appelle Kobena.", "Kwaku (Kouakou) est, chez les Akan, le prénom d'un garçon né un mercredi.", "Amanvi et Tabagne sont voisins : Tabagne se trouve à environ 8 km à l'est d'Amanvi.", "Dans la commune de Tanda, les poissons sacrés de Bokoré font partie des sites visités lors du Festival du Zanzan. Amanvi, elle, est une sous-préfecture du département de Tanda.", "La mosquée de style soudanais de Sorobango fait partie des huit mosquées du Nord ivoirien inscrites au patrimoine mondial de l'UNESCO en 2021.", "Hérébo, village de la sous-préfecture de Gouméré, se trouve à environ 9 km d'Amanvi.", "Surnommée « la ville aux mille mosquées », Bondoukou (à environ 420 km au nord-est d'Abidjan) abrite notamment la maison de l'explorateur Binger et le Musée des Arts et des Traditions."],
     greet: 'Bonjour, viens jouer avec moi !', challenge: 'Défi', legend: 'Personnages imaginaires inspirés des prénoms et de la région ; les faits culturels sont vérifiés.', face: 'Affronter', factT: 'Le saviez-vous ?', traitT: 'Particularité',
     friend: 'Ton ami', onlineT: 'En ligne avec un ami', create: 'Créer une partie', join: 'Rejoindre', codeL: 'Code à 6 chiffres', yourCode: 'Ton code de partie', waiting: "En attente de ton ami… Donne-lui ce code.", share: 'Partager le lien', copied: 'Lien copié', connecting: 'Connexion…', connected: 'Ami connecté ! La partie commence.', lost: "Ton ami s'est déconnecté.", badCode: 'Code introuvable ou partie déjà pleine.', netErr: 'Connexion impossible pour le moment. Vérifie Internet et réessaie.', friendTurn: 'Au tour de ton ami', youWin: 'Tu gagnes ! 🎉', friendWins: 'Ton ami gagne', cancel: 'Annuler', onlineNote: 'Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.',
     welcome: 'Bienvenue à', hint: 'Conseil', hintT: "Conseil de l'ancien", tapAgain: 'Touche encore pour jouer', lands: 'Dernière graine', willCap: 'Prise : +',
@@ -54,7 +54,7 @@ const T = {
     title: ["Abron chief of Amanvi", "The market trickster", "The queen of fast sowing", "The patient fisherman", "The yam farmer", "The storyteller", "The young school champion", "The maquis auntie", "The wise blacksmith", "The weaver", "The keeper of traditions", "The Grand Master of Gontougo"],
     story: ["From a lineage that came from present-day Ghana in the time of the Abron kingdom, he is the best player in Amanvi. He welcomes every visitor with a game, calmly and respectfully.", "A crafty trader, he counts faster than anyone and never misses a good deal.", "She sows so fast you can barely see her hands. Beware if you think she's distracted!", "By the water, he learned to wait for the right moment. He never hurries.", "His yam fields are the finest in Sandégué: he plans his moves like his harvests, long in advance.", "He tells a story with every move… while his seeds advance in silence.", "Top of his class, he dreams of beating every elder in Gontougo.", "In her maquis nothing is free: every seed has a price! She never gives credit.", "To the beat of his hammer, he thinks long and strikes true.", "She weaves her moves like her cloth: thread by thread, without a single slip.", "He knows every old rule and forgives no mistake.", "The final challenge: the strongest player in the whole region. Only true champions have beaten him."],
     trait: ["Patient: perfect for learning.", "Greedy: always takes the biggest capture available.", "Fast: plays almost without waiting.", "Careful: keeps his seeds safe.", "Far-sighted: sees 3 moves ahead.", "Chatty: comments on the whole game.", "Ambitious: attacks relentlessly.", "Tough bargainer: never misses a capture.", "Thoughtful: takes his time to strike hard.", "Precise: almost no mistakes.", "Formidable: calculates very far ahead.", "The strongest: calculates further than anyone."],
-    fact: ["The Abron kingdom of Gyaman, founded in the late 17th century, stretched across what is now north-eastern Côte d'Ivoire and north-western Ghana.", "Among the Akan, Kofi (Koffi) is the name given to a boy born on a Friday.", "Akua (Akoua) is an Akan name given to a girl born on a Wednesday.", "Gouméré, also called Gombélé, is a sub-prefecture of the Bondoukou department.", "The Akan of Ghana, Côte d'Ivoire and Togo often name children after the day and order of their birth.", "Among the Fante of Ghana, a boy born on a Tuesday is named Kobena.", "Among the Akan, Kwaku (Kouakou) is the name of a boy born on a Wednesday.", "Amanvi and Tabagne are neighbours: Tabagne lies about 8 km east of Amanvi.", "Amanvi is a sub-prefecture of the Tanda department, in the Gontougo region.", "Sorobango is a sub-prefecture of the Bondoukou department.", "Hérébo, a village of the Gouméré sub-prefecture, lies about 9 km from Amanvi.", "Bondoukou, about 420 km north-east of Abidjan, became a major centre of trade and Islam."],
+    fact: ["The Abron kingdom of Gyaman, founded in the late 17th century, stretched across what is now north-eastern Côte d'Ivoire and north-western Ghana. Amanvi has also given the country great public servants: Kobenan Kouassi Adjoumani was born there in 1963. A former French teacher at the Dabou high school, member of parliament for Tanda for more than thirty years, Minister of Animal and Fishery Resources and then of Agriculture, he has been Minister of State and Special Adviser to the President of the Republic since January 2026, and he chairs the Gontougo Regional Council. Gontougo also has its traditional authorities: the King of the Bron (Abron) and the Supreme Chief of the Koulango. A nod from Amanvi to one of its sons.", "Among the Akan, Kofi (Koffi) is the name given to a boy born on a Friday.", "Akua (Akoua) is an Akan name given to a girl born on a Wednesday.", "Gouméré, also called Gombélé, is a sub-prefecture of the Bondoukou department.", "The Akan of Ghana, Côte d'Ivoire and Togo often name children after the day and order of their birth.", "Among the Fante of Ghana, a boy born on a Tuesday is named Kobena.", "Among the Akan, Kwaku (Kouakou) is the name of a boy born on a Wednesday.", "Amanvi and Tabagne are neighbours: Tabagne lies about 8 km east of Amanvi.", "In the Tanda commune, the sacred fish of Bokoré are among the sites visited during the Zanzan Festival. Amanvi is a sub-prefecture of the Tanda department.", "The Sudanese-style mosque of Sorobango is one of the eight mosques of northern Côte d'Ivoire inscribed on the UNESCO World Heritage List in 2021.", "Hérébo, a village of the Gouméré sub-prefecture, lies about 9 km from Amanvi.", "Nicknamed “the city of a thousand mosques”, Bondoukou (about 420 km north-east of Abidjan) is home to explorer Binger's house and the Museum of Arts and Traditions."],
     greet: 'Hello, come and play with me!', challenge: 'Challenge', legend: 'Imaginary characters inspired by local names and the region; cultural facts are verified.', face: 'Take the challenge', factT: 'Did you know?', traitT: 'Trait',
     friend: 'Your friend', onlineT: 'Online with a friend', create: 'Create a game', join: 'Join', codeL: '6-digit code', yourCode: 'Your game code', waiting: 'Waiting for your friend… Give them this code.', share: 'Share link', copied: 'Link copied', connecting: 'Connecting…', connected: 'Friend connected! The game starts.', lost: 'Your friend disconnected.', badCode: 'Code not found or game already full.', netErr: 'Unable to connect right now. Check your internet and try again.', friendTurn: "Your friend's turn", youWin: 'You win! 🎉', friendWins: 'Your friend wins', cancel: 'Cancel', onlineNote: 'Direct connection between your two devices. No personal data, no account.',
     welcome: 'Welcome to', hint: 'Hint', hintT: "Elder's advice", tapAgain: 'Tap again to play', lands: 'Last seed', willCap: 'Capture: +',
@@ -432,6 +432,123 @@ for (let k = 0; k < 4; k++) {
   });
 }
 
+/* ---------------- Un paysage par niveau (villages et villes du Gontougo) ---------------- */
+const decor = new THREE.Group(); scene.add(decor);
+const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .9 }, o || {}));
+const banco = M(0xb27a4a), bancoD = M(0x8a5a32), beam = M(0x5a3a1e), white = M(0xf2efe6), tin = M(0x9aa3ad, { metalness: .5, roughness: .45 }), water = M(0x3f8fb8, { roughness: .15, metalness: .2, transparent: true, opacity: .88 });
+const LM_A = 5.5, LM_R = 28;              // zone du monument : visible en paysage comme en portrait
+const place = (o, r, a, rotFace) => { const [x, z] = at(r, a); o.position.set(x, 0, z); o.rotation.y = rotFace === false ? 0 : -a - Math.PI / 2; decor.add(o); return o; };
+function box(w, h, d, m, x, y, z) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x || 0, (y || 0) + h / 2, z || 0); b.castShadow = true; return b; }
+/* Mosquée de style soudanais : terre, poutres en saillie, contreforts coiffés de pinacles */
+function sudaneseMosque(scale) {
+  const g = new THREE.Group(); g.scale.setScalar(scale || 1);
+  g.add(box(11, 5, 7, banco));
+  for (let k = 0; k < 7; k++) { const x = -5 + k * 1.66, c = new THREE.Mesh(new THREE.CylinderGeometry(.22, .55, 7, 6), bancoD); c.position.set(x, 3.5, 3.6); g.add(c); const tip = new THREE.Mesh(new THREE.ConeGeometry(.24, .9, 6), bancoD); tip.position.set(x, 7.4, 3.6); g.add(tip); }
+  const tower = new THREE.Mesh(new THREE.CylinderGeometry(.9, 2.1, 12, 4), banco); tower.rotation.y = Math.PI / 4; tower.position.set(-3.5, 6, 0); g.add(tower);
+  const tTip = new THREE.Mesh(new THREE.ConeGeometry(.9, 1.6, 4), bancoD); tTip.rotation.y = Math.PI / 4; tTip.position.set(-3.5, 12.8, 0); g.add(tTip);
+  const t2 = new THREE.Mesh(new THREE.CylinderGeometry(.6, 1.4, 8.5, 4), banco); t2.rotation.y = Math.PI / 4; t2.position.set(3.8, 4.25, -1); g.add(t2);
+  for (let k = 0; k < 60; k++) { const b2 = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 1.1, 5), beam); const onTower = k < 24; b2.rotation.z = Math.PI / 2;
+    if (onTower) { const lv = (k % 6) * 1.7 + 1.5, side = Math.floor(k / 6) % 4, rr = 2.1 - lv * .1; b2.position.set(-3.5 + [rr, -rr, 0, 0][side], lv, [0, 0, rr, -rr][side]); if (side > 1) b2.rotation.set(Math.PI / 2, 0, 0); }
+    else { b2.rotation.set(Math.PI / 2, 0, 0); b2.position.set(-5.2 + ((k - 24) % 12) * .95, 1.6 + Math.floor((k - 24) / 12) * 1.1, 3.8); }
+    g.add(b2); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+function cityHouse(w, d, col) { const g = new THREE.Group(); g.add(box(w, 2.6, d, M(col))); const roof = new THREE.Mesh(new THREE.BoxGeometry(w + .5, .12, d + .5), tin); roof.position.y = 2.7; roof.rotation.z = .06; g.add(roof); g.add(box(.8, 1.6, .05, M(0x3a2a1a), 0, 0, d / 2 + .03)); return g; }
+function umbrella(col1, col2) { const g = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 4.2, 6), beam); pole.position.y = 2.1; g.add(pole);
+  const top = new THREE.Mesh(new THREE.ConeGeometry(2.4, 1, 12, 1, true), M(col1, { side: THREE.DoubleSide })); top.position.y = 4.3; g.add(top);
+  const fr = new THREE.Mesh(new THREE.CylinderGeometry(2.42, 2.42, .45, 12, 1, true), M(col2, { side: THREE.DoubleSide })); fr.position.y = 3.6; g.add(fr); return g; }
+function drum(h, r, col) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .75, h, 14), M(col)); b.position.y = h / 2; b.castShadow = true; g.add(b); const sk = new THREE.Mesh(new THREE.CircleGeometry(r, 14), M(0xe8d6b0)); sk.rotation.x = -Math.PI / 2; sk.position.y = h + .01; g.add(sk); return g; }
+function stall(col) { const g = new THREE.Group(); g.add(box(2.4, .9, 1.2, M(0x8a5a32))); const par = umbrella(col, 0xffffff); par.scale.setScalar(.55); g.add(par);
+  for (let k = 0; k < 5; k++) { const y = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 6), M(0x8a5a32)); y.scale.set(1.6, .8, .8); y.position.set(-.8 + k * .4, 1.05, (k % 2) * .3 - .15); g.add(y); } return g; }
+function canoe() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 5, 10, 1, false, 0, Math.PI), M(0x6a4422, { side: THREE.DoubleSide })); c.rotation.set(Math.PI / 2, 0, Math.PI); c.position.y = .3; g.add(c); return g; }
+function stool() { const g = new THREE.Group(); g.add(box(.8, .12, .5, M(0x6a4422), 0, .45, 0)); g.add(box(.5, .45, .3, M(0x5a3a1e))); return g; }
+function flag() { const g = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 6, 6), white); pole.position.y = 3; g.add(pole);
+  ['#f77f00', '#ffffff', '#009e60'].forEach((c, k) => { const s = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1.4), M(new THREE.Color(c).getHex(), { side: THREE.DoubleSide })); s.position.set(.35 + k * .7, 5.2, 0); g.add(s); }); return g; }
+const lights = [];
+function stringLights(from, to, n) { for (let k = 0; k <= n; k++) { const u = k / n, b = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshStandardMaterial({ color: [0xffd36b, 0xff6a6a, 0x7ae0ff, 0x9dff7a][k % 4], emissive: [0xffd36b, 0xff6a6a, 0x7ae0ff, 0x9dff7a][k % 4], emissiveIntensity: 1.6 })); b.position.lerpVectors(from, to, u); b.position.y -= Math.sin(u * Math.PI) * .6; decor.add(b); lights.push(b); } }
+/* palettes : ciel (haut, milieu, horizon), brume, lumière, teinte du sol */
+const THEMES = [
+  { sky: [0x4f8fd6, 0xa9cde8, 0xffd59a], fog: 0xf2cf9a, li: [0xffdcaa, 2.7], gr: 0xffffff },   // Amanvi : après-midi doré
+  { sky: [0x3f86e0, 0x9fd0f0, 0xfff0c8], fog: 0xeedfb8, li: [0xfff4dc, 3.0], gr: 0xfff2e0 },   // Tabagne : matin de marché
+  { sky: [0x4a90d0, 0xb0e0c8, 0xf0f0c0], fog: 0xd8e6c0, li: [0xfff0d0, 2.6], gr: 0xc8dca0 },   // Hérébo : palmeraie verte
+  { sky: [0x4a7ec8, 0xa8c8e0, 0xffc890], fog: 0xf0c8a0, li: [0xffd0a0, 2.5], gr: 0xe8e0c0 },   // Gouméré : bord de l'eau
+  { sky: [0x2f7ad8, 0x9cc8f0, 0xfff6d8], fog: 0xf2e2bc, li: [0xffffff, 3.1], gr: 0xffd8b0 },   // Sandégué : plein midi
+  { sky: [0x3a3a7a, 0xd97a5a, 0xffa040], fog: 0xe09060, li: [0xff9a50, 2.0], gr: 0xffc8a0 },   // Transua : coucher de soleil
+  { sky: [0x4f8fd6, 0xb8dcf0, 0xfff4d0], fog: 0xeee4c8, li: [0xfff6e0, 2.9], gr: 0xf0f0d8 },   // Assuéfry : matin d'école
+  { sky: [0x2a2a60, 0x8a5a8a, 0xff9a6a], fog: 0xb07a80, li: [0xffb080, 1.6], gr: 0xd8b8b0 },   // Koun-Fao : soirée au maquis
+  { sky: [0x5a8ec8, 0xb8cce0, 0xf8d8a8], fog: 0xe8d4b0, li: [0xffe0b0, 2.6], gr: 0xffffff },   // Tanda : ville l'après-midi
+  { sky: [0x7aa0c8, 0xd8c8a8, 0xf0c090], fog: 0xe8c898, li: [0xffd8a0, 2.4], gr: 0xffe0c0 },   // Sorobango : ciel d'harmattan
+  { sky: [0x5a6ab0, 0xf0b0a0, 0xffd0a0], fog: 0xe8c0b0, li: [0xffc8a8, 2.2], gr: 0xf8e8d8 },   // Laoudi-Ba : aube
+  { sky: [0x4a5ea8, 0xe8a070, 0xffb860], fog: 0xe8a878, li: [0xffb070, 2.3], gr: 0xffe8d0 }    // Bondoukou : soir doré
+];
+let themeIdx = 0;
+const groundMat = ground.material;
+function hideNear(on) { village.children.forEach((o) => { const r = Math.hypot(o.position.x, o.position.z); if (r < 12 || r > 40) return; let a = Math.atan2(o.position.z, o.position.x); if (a < 0) a += Math.PI * 2; const d = Math.abs(((a - LM_A + Math.PI * 3) % (Math.PI * 2)) - Math.PI); o.visible = !(on && d < .55); }); }
+function buildDecor(k) {
+  while (decor.children.length) decor.remove(decor.children[0]); lights.length = 0; decorAnim.length = 0;
+  let lm = true;
+  if (k === 0) { /* Amanvi : la cour du chef abron */
+    const pal = new THREE.Group(); pal.add(box(10, 3.4, 5, banco)); const roof = new THREE.Mesh(new THREE.BoxGeometry(11, .5, 6), thatch); roof.position.y = 3.6; pal.add(roof);
+    pal.add(box(10.2, .3, 5.2, M(0xd4af37, { metalness: .6, roughness: .3 }), 0, 2.9, 0)); pal.add(box(1.6, 2.4, .1, M(0x3a1e0a), 0, 0, 2.55)); place(pal, LM_R, LM_A);
+    const u = umbrella(0xc0392b, 0xd4af37); place(u, LM_R - 6, LM_A + .12, false);
+    [[-1.2, 2.2], [0, 2.8], [1.2, 1.8]].forEach(([dx, h], i) => { const d = drum(h, .45, [0x6a3a1a, 0x7a4a22, 0x5a2a12][i]); place(d, LM_R - 7.5, LM_A - .1 + dx * .04, false); });
+  } else if (k === 1) { /* Tabagne : jour de marché */
+    [0xe74c3c, 0xf1c40f, 0x27ae60, 0x2980b9, 0x8e44ad, 0xe67e22, 0x16a085].forEach((c, i) => place(stall(c), 20 + (i % 2) * 3, LM_A - .45 + i * .15));
+    for (let i = 0; i < 8; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(.5, 10, 8, 0, Math.PI * 2, .3, 2.4), M(0x9a5a2a)); p.scale.y = 1.2; place(p, 17.5, LM_A - .4 + i * .1, false).position.y = .6; }
+  } else if (k === 2) { /* Hérébo : la palmeraie */
+    for (let i = 0; i < 9; i++) { const g = new THREE.Group(); place(g, 0, 0, false); palmInto(g, 20 + (i % 3) * 4, LM_A - .5 + i * .12, 8 + (i % 4)); }
+  } else if (k === 3) { /* Gouméré : la rivière et les pirogues */
+    const riv = new THREE.Mesh(new THREE.PlaneGeometry(120, 9), water); riv.rotation.x = -Math.PI / 2; riv.position.y = .03; const rg = new THREE.Group(); rg.add(riv); place(rg, 26, LM_A);
+    [[-.12, .2], [.05, -.3], [.18, .5]].forEach(([da, rot]) => { const c = canoe(); c.rotation.y = rot; place(c, 25, LM_A + da, false); });
+    for (let i = 0; i < 30; i++) { const r = new THREE.Mesh(new THREE.ConeGeometry(.08, 1.4, 4), leaf2); place(r, 21 + rnd() * 1.5, LM_A - .6 + i * .04, false).position.y = .7; }
+    decorAnim.push((tm) => { riv.material.opacity = .82 + Math.sin(tm * 1.5) * .05; });
+  } else if (k === 4) { /* Sandégué : les champs d'igname */
+    for (let rr = 0; rr < 4; rr++) for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.7, .9, 8), M(0x8a5a32)); place(m, 18 + rr * 2.2, LM_A - .35 + i * .07, false); const st = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 2.2, 4), beam); const s2 = place(st, 18 + rr * 2.2, LM_A - .35 + i * .07, false); s2.position.y = 1.1; s2.rotation.z = .2; }
+  } else if (k === 5) { /* Transua : la veillée du conteur */
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, s = stool(); const [x, z] = at(LM_R - 8, LM_A); s.position.set(x + Math.cos(a) * 2.8, 0, z + Math.sin(a) * 2.8); s.rotation.y = -a; decor.add(s); }
+    const [fx, fz] = at(LM_R - 8, LM_A); const fl = new THREE.Mesh(new THREE.ConeGeometry(.5, 1.4, 10), new THREE.MeshBasicMaterial({ color: 0xff9a30 })); fl.position.set(fx, .7, fz); decor.add(fl);
+    const pl = new THREE.PointLight(0xff9a40, 14, 14, 2); pl.position.set(fx, 1.6, fz); decor.add(pl);
+    decorAnim.push((tm) => { fl.scale.y = 1 + Math.sin(tm * 18) * .12; pl.intensity = 12 + Math.sin(tm * 23) * 3; });
+  } else if (k === 6) { /* Assuéfry : l'école et le terrain */
+    const sc = new THREE.Group(); sc.add(box(14, 3, 4, M(0xf0e6d0))); const rf = new THREE.Mesh(new THREE.BoxGeometry(14.6, .2, 4.8), tin); rf.position.y = 3.1; sc.add(rf);
+    for (let i = 0; i < 6; i++) sc.add(box(1, 1.8, .05, M(0x2f6fb0), -5.8 + i * 2.3, .3, 2.03)); place(sc, LM_R, LM_A); place(flag(), LM_R - 5, LM_A + .2, false);
+    [-1, 1].forEach((sd) => { const gl = new THREE.Group(); gl.add(box(.12, 2, .12, white, -1.5)); gl.add(box(.12, 2, .12, white, 1.5)); gl.add(box(3.1, .12, .12, white, 0, 2)); place(gl, LM_R - 10 + sd * 4, LM_A - .35); });
+  } else if (k === 7) { /* Koun-Fao : le maquis */
+    const kq = new THREE.Group(); kq.add(box(5, 2.8, 3, M(0xe8c070))); const rf = new THREE.Mesh(new THREE.BoxGeometry(5.6, .2, 3.6), tin); rf.position.y = 2.9; kq.add(rf); place(kq, LM_R - 2, LM_A);
+    for (let i = 0; i < 4; i++) { const t2 = new THREE.Group(); t2.add(box(1.2, .8, 1.2, M(0xc0392b))); [-.9, .9].forEach((dx) => t2.add(box(.45, .45, .45, M(0x2980b9), dx))); place(t2, LM_R - 7 + (i % 2) * 2, LM_A - .25 + i * .15); }
+    const [ax, az] = at(LM_R - 9, LM_A - .35), [bx, bz] = at(LM_R - 9, LM_A + .35); stringLights(new THREE.Vector3(ax, 3.2, az), new THREE.Vector3(bx, 3.2, bz), 14);
+    decorAnim.push((tm) => lights.forEach((b, i) => (b.material.emissiveIntensity = 1.2 + Math.sin(tm * 3 + i) * .6)));
+  } else if (k === 8) { /* Tanda : la ville, la forge et les poissons sacrés de Bokoré */
+    [[0, 6, 4, 0xe8d8b8], [-.2, 5, 4, 0xd8a878], [.2, 5.5, 4, 0xc8d8e0], [-.38, 4.5, 3.5, 0xf0c8a0], [.36, 4.5, 3.5, 0xe0e0c8]].forEach(([da, w, d, c]) => place(cityHouse(w, d, c), LM_R + 2, LM_A + da));
+    const pond = new THREE.Mesh(new THREE.CircleGeometry(4, 32), water); pond.rotation.x = -Math.PI / 2; pond.position.y = .04; const pg = new THREE.Group(); pg.add(pond); place(pg, LM_R - 10, LM_A - .15, false);
+    const fish = []; for (let i = 0; i < 6; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 6), M(0xff8a3a, { emissive: 0x3a1a05 })); f.scale.set(1.8, .5, .8); pg.add(f); fish.push(f); }
+    decorAnim.push((tm) => fish.forEach((f, i) => { const a = tm * (.4 + i * .07) + i; f.position.set(Math.cos(a) * (1.2 + i * .4), .12, Math.sin(a) * (1.2 + i * .4)); f.rotation.y = -a - Math.PI / 2; }));
+    const forge = new THREE.Group(); forge.add(box(2.2, 1, 1.6, M(0x4a3a30))); const glow = new THREE.Mesh(new THREE.SphereGeometry(.5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff7a20 })); glow.position.y = 1.1; forge.add(glow); place(forge, LM_R - 9, LM_A + .3);
+    decorAnim.push((tm) => glow.scale.setScalar(1 + Math.sin(tm * 9) * .15));
+  } else if (k === 9) { /* Sorobango : la mosquée de style soudanais (patrimoine mondial UNESCO) */
+    place(sudaneseMosque(1.25), LM_R + 2, LM_A);
+  } else if (k === 10) { /* Laoudi-Ba : le cercle des tam-tams sous le grand arbre */
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, d = drum(1.3 + (i % 3) * .4, .4, [0x6a3a1a, 0x7a4a22, 0x5a2a12][i % 3]); const [x, z] = at(LM_R - 7, LM_A); d.position.set(x + Math.cos(a) * 2.6, 0, z + Math.sin(a) * 2.6); decor.add(d); }
+    const tr = new THREE.Group(); place(tr, 0, 0, false); baobabInto(tr, LM_R + 2, LM_A, 1.6);
+  } else if (k === 11) { /* Bondoukou : la ville, ses mosquées et le musée */
+    place(sudaneseMosque(1.05), LM_R + 4, LM_A + .12);
+    [[-.32, 6, 4, 0xe8d8b8], [-.2, 5, 4, 0xd8a878], [.36, 5, 4, 0xc8d8e0], [.48, 4.5, 3.5, 0xf0c8a0], [-.45, 4.5, 3.5, 0xe0e0c8]].forEach(([da, w, d, c]) => place(cityHouse(w, d, c), LM_R - 3, LM_A + da));
+    const mus = new THREE.Group(); mus.add(box(7, 3.2, 4, M(0xd8c098))); for (let i = 0; i < 5; i++) mus.add(box(.5, 3.2, .5, white, -3 + i * 1.5, 0, 2.1)); const rf = new THREE.Mesh(new THREE.BoxGeometry(7.6, .3, 4.8), M(0x8a3a1a)); rf.position.y = 3.35; mus.add(rf);
+    place(mus, LM_R - 9, LM_A - .25); const sg = plank([L === 'fr' ? 'Musée des Arts et des Traditions' : 'Museum of Arts and Traditions'], 4.4, .6); sg.position.set(0, 3.9, 2.45); mus.add(sg);
+  } else lm = false;
+  hideNear(lm);
+}
+const decorAnim = [];
+anim.push((tm, dt) => decorAnim.forEach((f) => f(tm, dt)));
+function palmInto(g, r, a, h) { palm(r, a, h); decor.add(village.children.pop()); }
+function baobabInto(g, r, a, s) { baobab(r, a, s); const p = village.children.pop(); decor.add(p); }
+function applyTheme(k) {
+  themeIdx = Math.max(0, Math.min(THEMES.length - 1, k)); const th = THEMES[themeIdx];
+  if (groundMat) groundMat.color.set(th.gr);
+  buildDecor(themeIdx); nightNow = null; applyAmbiance();
+}
+
 /* ---------------- Panneaux des villages (région du Gontougo) ---------------- */
 const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Gouméré', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro'];
 const plankSide = new THREE.MeshStandardMaterial({ color: 0x6e4220, roughness: .9 });
@@ -489,8 +606,8 @@ function applyAmbiance() {
     hemi.color.set(0x9fb0e8); hemi.groundColor.set(0x3a2414); hemi.intensity = .7; light.color.set(0xb8c6ff); light.intensity = .8; lamp.intensity = 38;
     sun.material.color.set(0xdfe8ff); sun.scale.set(30, 30, 1); stars.visible = true; dark.emissive.set(0x5a2a08); renderer.toneMappingExposure = 1.2;
   } else {
-    U.top.value.set(0x4f8fd6); U.mid.value.set(0xa9cde8); U.hor.value.set(0xffd59a); scene.fog.color.set(0xf2cf9a); scene.fog.near = 24; scene.fog.far = 95;
-    hemi.color.set(0xfff0d6); hemi.groundColor.set(0x7a5532); hemi.intensity = 1.25; light.color.set(0xffdcaa); light.intensity = 2.7; lamp.intensity = 0;
+    const th = THEMES[themeIdx]; U.top.value.set(th.sky[0]); U.mid.value.set(th.sky[1]); U.hor.value.set(th.sky[2]); scene.fog.color.set(th.fog); scene.fog.near = 24; scene.fog.far = 95;
+    hemi.color.set(0xfff0d6); hemi.groundColor.set(0x7a5532); hemi.intensity = 1.25; light.color.set(th.li[0]); light.intensity = th.li[1]; lamp.intensity = 0;
     sun.material.color.set(0xffffff); sun.scale.set(70, 70, 1); stars.visible = false; dark.emissive.set(0x000000); renderer.toneMappingExposure = 1.05;
   }
 }
@@ -507,7 +624,7 @@ function fit() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
   camera.aspect = w / h; portrait = w / h < 0.85;
   const fl = me === 1 ? -1 : 1;
-  const dir = portrait ? new THREE.Vector3(-0.5 * fl, 1, 0).normalize() : new THREE.Vector3(0, 1.05, fl).normalize();
+  const dir = portrait ? new THREE.Vector3(-0.62 * fl, 1, 0).normalize() : new THREE.Vector3(0, 0.82, fl).normalize();
   camera.up.set(portrait ? fl : 0, portrait ? 0 : 1, 0);
   camera.fov = portrait ? 44 : 38; camera.updateProjectionMatrix();
   /* le plateau occupe le bas de l'écran ; le haut montre le village et le ciel */
@@ -533,7 +650,7 @@ function fit() {
   if (portrait) { welcome.position.set(8.6 * fl, 0, 0); welcome.rotation.y = -Math.PI / 2 * fl; } else { welcome.position.set(0, 0, -5.3 * fl); welcome.rotation.y = fl > 0 ? 0 : Math.PI; }
   layoutButtons();
 }
-const camFinal = new THREE.Vector3(); let introT0 = performance.now();
+const camFinal = new THREE.Vector3(); let introT0 = performance.now(), tour = 0;
 
 /* ---------------- Boutons de trous (accessibles) ---------------- */
 const pitsDiv = $('pits'), pb = [], stLbl = [], cnt = [];
@@ -690,10 +807,11 @@ function start(m) {
   hintPit = -1; armed = -1; hintsLeft = m.kind === 'level' ? 3 : Infinity; updateHint();
   if (m.kind !== 'online') { me = 0; } remoteQ.length = 0; fit();
   setWelcome(m.kind === 'level' ? t().lv[m.lvl] : t().freePlace);
+  applyTheme(m.kind === 'level' ? m.lvl : 11);
   $('end').hidden = true; closeMenu(); resetSeeds(st); render();
   if (m.kind === 'level') { const x = t(), k = m.lvl, ib = $('intro');
     ib.innerHTML = `<div class="av av${k % 6}" aria-hidden="true">${k === 0 || k === 11 ? '<i>👑</i>' : ''}${x.opp[k].replace('Nanan ', '').replace('Tanti ', '').replace('Auntie ', '').charAt(0)}</div><small>${x.challenge} ${k + 1} · ${x.lv[k]}</small><b>${x.opp[k]}</b><em>${x.title[k]}</em><span>${x.story[k]}</span><p class="tr"><strong>${x.traitT}</strong> ${x.trait[k]}</p><p class="ft"><strong>${x.factT}</strong> ${x.fact[k]}</p><button type="button" class="cta" id="faceBtn">${x.face}</button>`;
-    ib.hidden = false; $('faceBtn').onclick = () => { ib.hidden = true; say(L === 'fr' ? 'Akwaba ! À toi de commencer.' : 'Akwaba! You go first.'); }; setTimeout(() => $('faceBtn').focus(), 60);
+    ib.hidden = false; tour = performance.now(); $('faceBtn').onclick = () => { ib.hidden = true; tour = 0; fit(); introT0 = performance.now(); say(L === 'fr' ? 'Akwaba ! À toi de commencer.' : 'Akwaba! You go first.'); }; setTimeout(() => $('faceBtn').focus(), 60);
   } else $('intro').hidden = true;
   window.__awk = { get state() { return st; }, get busy() { return busy; }, mode };
 }
@@ -875,7 +993,12 @@ function frame(now) {
   capRings.forEach((r, i) => { r.position.copy(pitPos[i]).y += .04; fade(r, !!pv && pv.captured.includes(i), .75 + Math.sin(time * 8) * .2); });
   if (hintPit >= 0) hintRing.position.copy(pitPos[hintPit]).y += .05;
   fade(hintRing, hintPit >= 0 && ms.includes(hintPit), .6 + Math.sin(time * 5) * .35);
-  if (introT0 > 0) {
+  pitsDiv.style.visibility = tour > 0 || introT0 > 0 ? 'hidden' : '';
+  if (tour > 0) { /* visite du paysage pendant la présentation de l'adversaire */
+    const w = (now - tour) / 1000, sw = Math.sin(w * .25) * .35, [lx, lz] = at(LM_R, LM_A + sw * .4), [cx, cz] = at(9, LM_A + Math.PI + sw);
+    camera.up.set(0, 1, 0); const fv = portrait ? 64 : 50; if (camera.fov !== fv) { camera.fov = fv; camera.updateProjectionMatrix(); }
+    camera.position.set(cx, 5.5 + Math.sin(w * .3) * .8, cz); camera.lookAt(lx, portrait ? 5.5 : 4.5, lz);
+  } else if (introT0 > 0) {
     const u = Math.min(1, (now - introT0) / 2600), e = 1 - Math.pow(1 - u, 3);
     const rel = camFinal.clone().sub(target), ang = (1 - e) * 1.1, len = rel.length() * (1 + (1 - e) * 1.4);
     rel.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).setLength(len); rel.y += (1 - e) * 6;
@@ -891,7 +1014,7 @@ addEventListener('resize', fit);
 if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 
 window.__dbg = { camera, target, fit, contents, seeds };
-setLang(L); resetSeeds(st); fit(); buildLevels(); render();
+applyTheme(11); setLang(L); resetSeeds(st); fit(); buildLevels(); applyTheme(0); render();
 requestAnimationFrame(frame);
 requestAnimationFrame(() => $('load').classList.add('off'));
 window.__awk = { get state() { return st; }, get busy() { return busy; }, mode };
