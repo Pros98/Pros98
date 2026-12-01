@@ -21,7 +21,10 @@ const T = {
     cap: 'Prise de ', seeds: ' graines', lvlWin: 'Niveau réussi ! ⭐', lvlLose: 'Presque ! Essaie encore.', next: 'Niveau suivant',
     retry: 'Rejouer', again: 'Nouvelle partie', toMenu: 'Menu', allDone: 'Tu as conquis tout le village ! 👑',
     level: 'Niveau', locked: 'Verrouillé', sndOn: 'Son activé', sndOff: 'Son coupé',
-    lv: ['Amanvi', 'Goumère', 'Sandégué', 'Transua', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Champion du Gontougo'],
+    lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
+    opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'Le Grand Maître'],
+    story: ["Le petit malin d'Amanvi : il joue vite, parfois trop vite.", "La reine des graines de Goumère : elle compte tout, tout le temps.", "Le plus fort de Sorobango : il ne laisse rien au hasard.", "La Tantie du marché de Tabagne : elle négocie chaque graine.", "Le sage de Sandégué : patient comme le baobab.", "La stratège d'Assuéfry : elle prépare ses prises trois coups à l'avance.", "Le poète de Transua : calme, précis, élégant.", "Le champion des fêtes de Kouassi-Datékro.", "La gardienne des récoltes de Koun-Fao : elle ne perd jamais une graine.", "Le grand penseur de Tanda : il voit loin.", "Le maître de Bondoukou : très peu l'ont battu.", "La légende du Gontougo. Bonne chance !"],
+    challenge: 'Défi', legend: 'Personnages imaginaires : les plus forts joueurs de chaque village.',
     friend: 'Ton ami', onlineT: 'En ligne avec un ami', create: 'Créer une partie', join: 'Rejoindre', codeL: 'Code à 6 chiffres', yourCode: 'Ton code de partie', waiting: "En attente de ton ami… Donne-lui ce code.", share: 'Partager le lien', copied: 'Lien copié', connecting: 'Connexion…', connected: 'Ami connecté ! La partie commence.', lost: "Ton ami s'est déconnecté.", badCode: 'Code introuvable ou partie déjà pleine.', netErr: 'Connexion impossible pour le moment. Vérifie Internet et réessaie.', friendTurn: 'Au tour de ton ami', youWin: 'Tu gagnes ! 🎉', friendWins: 'Ton ami gagne', cancel: 'Annuler', onlineNote: 'Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.',
     welcome: 'Bienvenue à', hint: 'Conseil', hintT: "Conseil de l'ancien", tapAgain: 'Touche encore pour jouer', lands: 'Dernière graine', willCap: 'Prise : +',
     opts: 'Réglages', preview: 'Aperçu du coup', on: 'Oui', off: 'Non', amb: 'Ambiance', auto: 'Auto', day: 'Jour', night: 'Nuit', freePlace: 'Bondoukou',
@@ -43,7 +46,10 @@ const T = {
     cap: 'Captured ', seeds: ' seeds', lvlWin: 'Level complete! ⭐', lvlLose: 'So close! Try again.', next: 'Next level',
     retry: 'Play again', again: 'New game', toMenu: 'Menu', allDone: 'You conquered the whole village! 👑',
     level: 'Level', locked: 'Locked', sndOn: 'Sound on', sndOff: 'Sound off',
-    lv: ['Amanvi', 'Goumère', 'Sandégué', 'Transua', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo champion'],
+    lv: ['Amanvi', 'Goumère', 'Sorobango', 'Tabagne', 'Sandégué', 'Assuéfry', 'Transua', 'Kouassi-Datékro', 'Koun-Fao', 'Tanda', 'Bondoukou', 'Gontougo'],
+    opp: ['Haiku', 'Akissi', 'Kouadio', 'Tantie', 'Yao', 'Affoué', 'Sonnet', 'Kouamé', 'Adjoua', 'Claude', 'Opus', 'The Grand Master'],
+    story: ["The little trickster of Amanvi: he plays fast, sometimes too fast.", "The seed queen of Goumère: she counts everything, all the time.", "The strongest player in Sorobango: he leaves nothing to chance.", "The market Tantie of Tabagne: she bargains for every seed.", "The sage of Sandégué: patient as the baobab.", "The strategist of Assuéfry: she plans her captures three moves ahead.", "The poet of Transua: calm, precise, elegant.", "The festival champion of Kouassi-Datékro.", "The harvest keeper of Koun-Fao: she never loses a seed.", "The great thinker of Tanda: he sees far ahead.", "The master of Bondoukou: very few have beaten him.", "The legend of Gontougo. Good luck!"],
+    challenge: 'Challenge', legend: 'Imaginary characters: the strongest players of each village.',
     friend: 'Your friend', onlineT: 'Online with a friend', create: 'Create a game', join: 'Join', codeL: '6-digit code', yourCode: 'Your game code', waiting: 'Waiting for your friend… Give them this code.', share: 'Share link', copied: 'Link copied', connecting: 'Connecting…', connected: 'Friend connected! The game starts.', lost: 'Your friend disconnected.', badCode: 'Code not found or game already full.', netErr: 'Unable to connect right now. Check your internet and try again.', friendTurn: "Your friend's turn", youWin: 'You win! 🎉', friendWins: 'Your friend wins', cancel: 'Cancel', onlineNote: 'Direct connection between your two devices. No personal data, no account.',
     welcome: 'Welcome to', hint: 'Hint', hintT: "Elder's advice", tapAgain: 'Tap again to play', lands: 'Last seed', willCap: 'Capture: +',
     opts: 'Settings', preview: 'Move preview', on: 'On', off: 'Off', amb: 'Mood', auto: 'Auto', day: 'Day', night: 'Night', freePlace: 'Bondoukou',
@@ -56,7 +62,8 @@ const T = {
       'First to 25 seeds wins. If nobody can feed the other, each keeps the seeds on their side.']
   }
 };
-const DEPTH = [0, 1, 2, 3, 4, 5, 6, 8];
+const DEPTH = [0, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8];
+const LAST = DEPTH.length - 1;
 let L = (() => {
   try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {}
   const s = store.get('pa-lang', null); if (s === 'fr' || s === 'en') return s;
@@ -410,7 +417,7 @@ for (let k = 0; k < 4; k++) {
 }
 
 /* ---------------- Panneaux des villages (région du Gontougo) ---------------- */
-const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Goumère', 'Koun-Fao', 'Transua', 'Sandégué'];
+const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Goumère', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro'];
 const plankSide = new THREE.MeshStandardMaterial({ color: 0x6e4220, roughness: .9 });
 function signCanvas(lines, w, h, arrow) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
@@ -440,11 +447,11 @@ function signpost(x, z, rotY, names) {
   g.userData.n = names; names.forEach((nm, k) => { const right = k % 2 === 0; const pl = plank([right ? nm + '  ➜' : '⬅  ' + nm], 2.3, .46); pl.position.set(right ? .95 : -.95, 2.55 - k * .58, .07); pl.rotation.y = (right ? -1 : 1) * .12; pl.castShadow = true; g.add(pl); });
   return g;
 }
-const postL = signpost(-8.4, -1.6, .35, ['Bondoukou', 'Tanda', 'Amanvi']);
+const postL = signpost(-8.4, -1.6, .35, ['Bondoukou', 'Tanda', 'Amanvi', 'Sorobango']);
 const postR = signpost(8.4, -1.6, -.35, ['Goumère', 'Koun-Fao', 'Transua', 'Sandégué']);
 /* Noms peints sur quelques cases */
 {
-  const spots = [[17, 3.75], [16, 4.75], [17, 5.85], [17, 1.65], [16.5, 3.05], [19, .35], [22, 1.0]];
+  const spots = [[17, 3.75], [16, 4.75], [17, 5.85], [17, 1.65], [16.5, 3.05], [19, .35], [22, 1.0], [21, 4.2], [21, 5.25], [21, 2.45], [26, 4.5]];
   spots.forEach(([r, a], k) => { const pl = plank([PLACES[k % PLACES.length]], 2.6, .62); const [x, z] = at(r - 2.1, a); pl.position.set(x, 1.0, z); pl.lookAt(0, 1, 0); village.add(pl); });
 }
 
@@ -558,7 +565,7 @@ function think(s, d) {
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, RM ? Math.min(ms, 60) : ms));
 
-function names() { const x = t(); if (isOnline()) return me === 0 ? [x.you, x.friend] : [x.friend, x.you]; return isTwo() ? [x.p1, x.p2] : [x.you, x.cpu]; }
+function names() { const x = t(); if (isOnline()) return me === 0 ? [x.you, x.friend] : [x.friend, x.you]; return isTwo() ? [x.p1, x.p2] : [x.you, mode.kind === 'level' ? x.opp[mode.lvl] : x.cpu]; }
 function render(msgExtra) {
   setTimeout(updateHint, 0);
   const x = t(), two = isTwo(), ms = st.over ? [] : A.legalMoves(st), nm = names();
@@ -643,7 +650,7 @@ function finished() {
     if (mode.kind === 'level') {
       if (mode.lvl + 1 > progress) { progress = mode.lvl + 1; store.set('awk-progress', progress); }
       buildLevels();
-      if (mode.lvl < 7) { text = x.lvlWin; a = [x.next, () => start({ kind: 'level', lvl: mode.lvl + 1 })]; }
+      if (mode.lvl < LAST) { text = x.lvlWin; a = [x.next, () => start({ kind: 'level', lvl: mode.lvl + 1 })]; }
       else { text = x.allDone; a = [x.again, () => start(mode)]; }
     } else { text = x.win; a = [x.again, () => start(mode)]; }
     b = [x.toMenu, openMenu];
@@ -658,8 +665,9 @@ function start(m) {
   gen++; mode = m; st = A.newGame(); busy = false; last = -1; playing = true; stBefore = null;
   hintPit = -1; armed = -1; hintsLeft = m.kind === 'level' ? 3 : Infinity; updateHint();
   if (m.kind !== 'online') { me = 0; } remoteQ.length = 0; fit();
-  setWelcome(m.kind === 'level' ? (m.lvl === 7 ? 'Gontougo' : t().lv[m.lvl]) : t().freePlace);
+  setWelcome(m.kind === 'level' ? t().lv[m.lvl] : t().freePlace);
   $('end').hidden = true; closeMenu(); resetSeeds(st); render();
+  if (m.kind === 'level') { const x = t(), ib = $('intro'); ib.innerHTML = `<small>${x.challenge} · ${x.lv[m.lvl]}</small><b>${x.opp[m.lvl]}</b><span>${x.story[m.lvl]}</span>`; ib.hidden = false; clearTimeout(start.it); start.it = setTimeout(() => (ib.hidden = true), 4200); } else $('intro').hidden = true;
   window.__awk = { get state() { return st; }, get busy() { return busy; }, mode };
 }
 
@@ -772,11 +780,13 @@ try { const j = (new URLSearchParams(location.search).get('join') || '').replace
 /* ---------------- Menu ---------------- */
 function buildLevels() {
   const box = $('levels'), x = t(); box.innerHTML = '';
+  $('legend').textContent = x.legend;
   x.lv.forEach((name, k) => {
     const b = document.createElement('button'); b.type = 'button';
     const open = k <= progress; b.disabled = !open; b.classList.toggle('done', k < progress);
-    b.innerHTML = `<b>${k < progress ? '⭐' : open ? k + 1 : '🔒'}</b><small>${name}</small>`;
-    b.setAttribute('aria-label', `${x.level} ${k + 1} · ${name}${open ? '' : ' · ' + x.locked}`);
+    b.innerHTML = `<b>${k < progress ? '⭐' : open ? k + 1 : '🔒'}</b><small>${name}</small><small class="op">${x.challenge} : ${x.opp[k]}</small>`;
+    b.title = x.opp[k] + ' — ' + x.story[k];
+    b.setAttribute('aria-label', `${x.level} ${k + 1} · ${name} · ${x.challenge} ${x.opp[k]}${open ? '' : ' · ' + x.locked}`);
     b.addEventListener('click', () => start({ kind: 'level', lvl: k })); box.appendChild(b);
   });
 }
@@ -790,7 +800,7 @@ function setLang(l) {
   L = l; store.set('pa-lang', l); const x = t(); document.documentElement.lang = l; $('lang').textContent = l === 'fr' ? 'EN' : 'FR';
   document.querySelectorAll('[data-t]').forEach((e) => { if (x[e.dataset.t]) e.textContent = x[e.dataset.t]; });
   $('rules').innerHTML = x.rules.map((r) => '<li>' + r + '</li>').join(''); buildLevels(); buildOpts(); render();
-  setWelcome(mode.kind === 'level' ? (mode.lvl === 7 ? 'Gontougo' : x.lv[mode.lvl]) : x.freePlace);
+  setWelcome(mode.kind === 'level' ? x.lv[mode.lvl] : x.freePlace);
   $('snd').setAttribute('aria-label', soundOn ? x.sndOn : x.sndOff);
 }
 $('lang').addEventListener('click', () => setLang(L === 'fr' ? 'en' : 'fr'));

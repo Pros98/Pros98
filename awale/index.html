@@ -90,6 +90,10 @@ details li{color:var(--mut);margin:4px 0;font-size:14px}
 #onCode{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:rgba(244,198,90,.14);border:1px solid rgba(244,198,90,.4)}
 #onCode[hidden]{display:none}#onCode b{font:800 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--gold);flex:1}
 #onStatus{margin:0;color:var(--gold);font-weight:700;min-height:1em}.note{margin:0;font-size:12px;color:var(--mut)}
+#intro{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;border-radius:22px;padding:18px 24px;text-align:center;display:flex;flex-direction:column;gap:4px;width:min(440px,calc(100% - 32px));pointer-events:none;animation:inpop .5s ease-out}
+#intro[hidden]{display:none}#intro small{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-weight:700;font-size:12px}#intro b{font-size:30px}#intro span{color:var(--mut)}
+@keyframes inpop{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.lv button small.op{color:var(--gold);font-size:10.5px}
 #load{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#e7b877;color:#3a2210;font-weight:800;letter-spacing:.1em;transition:opacity .6s}
 #load.off{opacity:0;pointer-events:none}
 @media(max-width:560px){.brand small{display:none}.pl b{font-size:22px}.pl{padding:6px 9px;gap:7px}.pl span{font-size:11.5px}#msg{font-size:12.5px;max-width:40vw}.card h1{font-size:26px}.lv{grid-template-columns:repeat(4,1fr)}}
@@ -121,6 +125,7 @@ details li{color:var(--mut);margin:4px 0;font-size:14px}
     <p class="tag" data-t="tag">Le jeu des graines, au cœur du village. Un clin d'œil à ma langue, le koulango.</p>
     <h2 data-t="path">Parcours du village</h2>
     <div class="lv" id="levels"></div>
+    <p class="note" id="legend"></p>
     <h2 data-t="freeT">Partie libre</h2>
     <div class="free">
       <button type="button" data-free="0" data-t="easy">Facile</button>
@@ -151,6 +156,7 @@ details li{color:var(--mut);margin:4px 0;font-size:14px}
 </div>
 
 <button id="hint" class="glass" type="button" hidden><span>💡</span><b id="hintL">Conseil</b><i id="hintN">3</i></button>
+<div id="intro" class="glass" hidden></div>
 <div id="end" class="glass" hidden><p id="endMsg"></p><button class="cta" id="endA" type="button"></button><button class="free-b cta" id="endB" type="button" style="background:rgba(255,255,255,.12);color:inherit;border:1px solid var(--line)"></button></div>
 <div id="load">KOULANGO AWALÉ</div>
 <script src="engine.js"></script>
