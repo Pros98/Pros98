@@ -97,9 +97,17 @@
   </label>
   <label><span data-t="vol">Volume</span> <input type="range" id="vol" min="0" max="100" value="55"></label>
   <label><input type="checkbox" id="snd" checked> <span data-t="sndon">Son activé</span></label>
+  <label style="color:var(--gold2)"><input type="checkbox" id="stealth"> <span data-t="stealth">🤫 Mode silencieux (discret)</span></label>
 </div>
 
-<p class="note" data-t="note">Ceci est une démonstration ludique : sirène et clignotants à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel.</p>
+<div id="phone" style="width:100%;max-width:560px;display:none;background:#10210f;border:1px solid #2e5a2a;border-radius:16px;padding:16px;text-align:center">
+  <div style="font-size:14px;color:#9fe1b0" data-t="ph_hdr">📱 Alerte discrète reçue sur le téléphone du propriétaire</div>
+  <div style="font-size:16px;font-weight:600;margin:6px 0" data-t="ph_msg">Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.</div>
+  <button class="key panic wide" id="police" type="button" style="margin-top:8px"><span class="emo">📞</span><span data-t="police">Prévenir la police</span></button>
+  <div id="policeDone" style="display:none;color:#9fe1b0;font-size:14px;margin-top:8px" data-t="ph_done">✅ (Démo) Police prévenue discrètement. Position du véhicule partagée.</div>
+</div>
+
+<p class="note" data-t="note">Ceci est une démonstration ludique : sirène, clignotants et alerte discrète à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel. Une vraie installation passe par un professionnel.</p>
 
 <footer>
   <span data-t="free">Gratuit · sans pub</span> · <a href="../auto/" data-t="back">← Fiche véhicule</a> · <a href="../univers/">P.A Universe</a>
@@ -116,13 +124,15 @@
     fr:{title:"Démo alarme",arm:"Verrouiller",disarm:"Déverrouiller",trigger:"Simuler une effraction",panic:"Panique (sirène)",
       siren:"Sirène",vol:"Volume",sndon:"Son activé",m_wail:"Classique (wail)",m_yelp:"Rapide (yelp)",m_pulse:"Pulsée",m_euro:"Deux tons",
       free:"Gratuit · sans pub",back:"← Fiche véhicule",
-      note:"Ceci est une démonstration ludique : sirène et clignotants à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel.",
-      s_off:"Véhicule déverrouillé.",s_armed:"🔒 Alarme armée. Véhicule verrouillé.",s_trig:"🚨 Effraction détectée ! Sirène en marche.",s_panic:"🚨 Mode panique !",s_dis:"🔓 Alarme désarmée."},
+      stealth:"🤫 Mode silencieux (discret)",ph_hdr:"📱 Alerte discrète reçue sur le téléphone du propriétaire",ph_msg:"Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.",police:"Prévenir la police",ph_done:"✅ (Démo) Police prévenue discrètement. Position du véhicule partagée.",
+      note:"Ceci est une démonstration ludique : sirène, clignotants et alerte discrète à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel. Une vraie installation passe par un professionnel.",
+      s_off:"Véhicule déverrouillé.",s_armed:"🔒 Alarme armée. Véhicule verrouillé.",s_armedS:"🤫 Alarme armée en mode silencieux. Verrouillé.",s_trig:"🚨 Effraction détectée ! Sirène en marche.",s_trigS:"🤫 Effraction détectée — en silence. Le propriétaire est prévenu.",s_panic:"🚨 Mode panique !",s_dis:"🔓 Alarme désarmée."},
     en:{title:"Alarm demo",arm:"Lock",disarm:"Unlock",trigger:"Simulate a break-in",panic:"Panic (siren)",
       siren:"Siren",vol:"Volume",sndon:"Sound on",m_wail:"Classic (wail)",m_yelp:"Fast (yelp)",m_pulse:"Pulsed",m_euro:"Two-tone",
       free:"Free · no ads",back:"← Vehicle sheet",
-      note:"This is a playful demonstration: on-screen siren and indicators. It is not a real security device and does not protect any real vehicle.",
-      s_off:"Vehicle unlocked.",s_armed:"🔒 Alarm armed. Vehicle locked.",s_trig:"🚨 Break-in detected! Siren running.",s_panic:"🚨 Panic mode!",s_dis:"🔓 Alarm disarmed."}
+      stealth:"🤫 Silent mode (discreet)",ph_hdr:"📱 Discreet alert received on the owner's phone",ph_msg:"Suspicious movement detected on your vehicle. The thief does not know they have been spotted.",police:"Alert the police",ph_done:"✅ (Demo) Police alerted discreetly. Vehicle location shared.",
+      note:"This is a playful demonstration: on-screen siren, indicators and a discreet alert. It is not a real security device and does not protect any real vehicle. A real installation is done by a professional.",
+      s_off:"Vehicle unlocked.",s_armed:"🔒 Alarm armed. Vehicle locked.",s_armedS:"🤫 Alarm armed in silent mode. Locked.",s_trig:"🚨 Break-in detected! Siren running.",s_trigS:"🤫 Break-in detected — silently. The owner has been alerted.",s_panic:"🚨 Panic mode!",s_dis:"🔓 Alarm disarmed."}
   };
   var $ = function(id){ return document.getElementById(id); };
   function apply(){
@@ -167,17 +177,20 @@
   function hazard(fast){ stopBlink(); var s=false; blinkTimer=setInterval(function(){ s=!s; setInd(s); setHeads(s); }, fast?180:450); }
 
   // --- states ---
-  var state="off";
-  function setStatus(){ var t=T[L]; $("status").innerHTML = state==="armed"?("<b>"+t.s_armed+"</b>"):state==="trig"?("<b>"+t.s_trig+"</b>"):state==="panic"?("<b>"+t.s_panic+"</b>"):(state==="dis"?t.s_dis:t.s_off); }
+  var state="off", stealthArmed=false;
+  function stealthOn(){ return $("stealth").checked; }
+  function hidePhone(){ $("phone").style.display="none"; $("policeDone").style.display="none"; }
+  function setStatus(){ var t=T[L]; var m = state==="armed"?(stealthArmed?t.s_armedS:t.s_armed):state==="trig"?(stealthArmed?t.s_trigS:t.s_trig):state==="panic"?t.s_panic:(state==="dis"?t.s_dis:t.s_off); $("status").innerHTML = (state==="off")?m:("<b>"+m+"</b>"); }
 
-  function arm(){ state="armed"; stopSiren(); stopBlink(); ac(); chirp(1600,.09); setInd(true); setHeads(true); setTimeout(function(){ setInd(false); setHeads(false); },320); setStatus(); }
-  function disarm(){ var was=state; state="dis"; stopSiren(); stopBlink(); ac(); chirp(1200,.08); setTimeout(function(){ chirp(1500,.08); },140); setInd(true); setTimeout(function(){ setInd(false); },260); setStatus(); setTimeout(function(){ if(state==="dis"){ state="off"; setStatus(); } },1500); }
-  function go(kind){ state=kind; ac(); startSiren($("mode").value); hazard(true); setStatus(); }
+  function arm(){ state="armed"; stealthArmed=stealthOn(); stopSiren(); stopBlink(); hidePhone(); if(stealthArmed){ /* silencieux : pas de bip ni de flash */ } else { ac(); chirp(1600,.09); setInd(true); setHeads(true); setTimeout(function(){ setInd(false); setHeads(false); },320); } setStatus(); }
+  function disarm(){ state="dis"; stopSiren(); stopBlink(); hidePhone(); if(!stealthArmed){ ac(); chirp(1200,.08); setTimeout(function(){ chirp(1500,.08); },140); setInd(true); setTimeout(function(){ setInd(false); },260); } stealthArmed=false; setStatus(); setTimeout(function(){ if(state==="dis"){ state="off"; setStatus(); } },1500); }
+  function go(kind){ state=kind; if(kind==="trig" && stealthArmed){ /* alerte discrète : aucun bruit, aucun clignotant */ stopSiren(); stopBlink(); $("phone").style.display="block"; $("policeDone").style.display="none"; setStatus(); return; } ac(); startSiren($("mode").value); hazard(true); setStatus(); }
 
   $("arm").onclick = arm;
   $("disarm").onclick = disarm;
   $("trigger").onclick = function(){ go("trig"); };
   $("panic").onclick = function(){ go("panic"); };
+  $("police").onclick = function(){ $("policeDone").style.display="block"; };
   setStatus();
 })();
 </script>
