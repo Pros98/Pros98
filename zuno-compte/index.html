@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#7dd3fc">
+<title>Zuno Compte — les chiffres en jouant (4 à 8 ans)</title>
+<meta name="description" content="Compter, additionner, comparer avec Zuno. Pour les 4 à 8 ans. Gratuit, sans pub, sans achat, sans collecte de données. Français / English.">
+<meta property="og:title" content="Zuno Compte"><meta property="og:description" content="Les chiffres en jouant avec Zuno — 4 à 8 ans, gratuit et sans pub.">
+<meta property="og:image" content="https://pros98.github.io/Pros98/zuno-compte/og.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ink:#1e2a78;--mut:#4b5a9e;--ok:#16a34a;--no:#e11d48;--card:#ffffffd9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.4 "Trebuchet MS","Avenir Next",Arial,sans-serif;background:linear-gradient(180deg,#7dd3fc,#c7e9ff 35%,#fbcfe8 75%,#fdba74);display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 24px}
+header{width:100%;max-width:720px;display:flex;align-items:center;gap:8px}
+h1{margin:0;font-size:26px}h1 span{color:#e11d74}
+.sp{flex:1}
+button{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:18px;min-height:48px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(30,42,120,.18)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(30,42,120,.18)}
+button:focus-visible{outline:3px solid #e11d74;outline-offset:2px}
+main{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center}
+.zuno{width:min(150px,32vw);height:auto;margin:6px 0}
+.zuno.hop{animation:hop .5s}@keyframes hop{40%{transform:translateY(-16px) scale(1.04)}}
+.bubble{background:#fff;border-radius:22px;padding:12px 18px;font-size:22px;font-weight:700;text-align:center;box-shadow:0 6px 0 rgba(30,42,120,.12);max-width:600px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;width:100%;margin-top:16px}
+.mode{padding:18px;min-height:110px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:22px}.mode small{color:var(--mut);font-size:15px}
+.age{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.age button.on{background:var(--ink);color:#fff}
+.stage{width:100%;background:var(--card);border-radius:26px;padding:16px;margin-top:12px;min-height:200px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:300px;padding:8px;border-radius:20px}
+button.grp{background:#fff}
+.op{font-size:44px;font-weight:800}
+.obj{width:46px;height:46px}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;margin-top:14px}
+.ans button{min-height:86px;font-size:44px;font-weight:800}
+.ans button.ok,.grp.ok{background:#bbf7d0}.ans button.no,.grp.no{background:#fecdd3}
+.stars{display:flex;gap:4px;margin-top:12px;font-size:26px}
+.stars i{font-style:normal;opacity:.25}.stars i.on{opacity:1}
+.parent{margin-top:20px;font-size:14px;color:var(--mut);text-align:center;max-width:560px}
+.parent a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.zuno.hop{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>Zuno <span data-t="title">Compte</span></h1><div class="sp"></div>
+<button id="home" type="button" aria-label="Accueil" hidden>🏠</button>
+<button id="voice" type="button" aria-pressed="true" aria-label="Voix">🔊</button>
+<button id="lang" type="button">EN</button></header>
+<main>
+<svg class="zuno" id="zuno" viewBox="-80 -80 160 170" aria-hidden="true">
+  <defs><radialGradient id="zb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7f97ff"/><stop offset=".55" stop-color="#3c51b4"/><stop offset="1" stop-color="#1f2c80"/></radialGradient></defs>
+  <ellipse cx="0" cy="76" rx="56" ry="9" fill="rgba(0,0,0,.15)"/>
+  <ellipse cx="-28" cy="66" rx="22" ry="12" fill="#121a4c"/><ellipse cx="28" cy="66" rx="22" ry="12" fill="#121a4c"/>
+  <circle r="66" fill="url(#zb)"/>
+  <g fill="#ffcd46"><circle cx="-40" cy="-36" r="4"/><circle cx="34" cy="-44" r="3.5"/><circle cx="46" cy="10" r="4"/><circle cx="-48" cy="18" r="3"/><circle cx="-12" cy="-54" r="3"/></g>
+  <ellipse cx="-40" cy="10" rx="10" ry="5" fill="rgba(240,120,190,.45)"/><ellipse cx="40" cy="10" rx="10" ry="5" fill="rgba(240,120,190,.45)"/>
+  <ellipse cx="-22" cy="-16" rx="17" ry="21" fill="#fffaf0"/><ellipse cx="22" cy="-16" rx="17" ry="21" fill="#fffaf0"/>
+  <circle cx="-22" cy="-12" r="9" fill="#1b1640"/><circle cx="22" cy="-12" r="9" fill="#1b1640"/>
+  <circle cx="-19" cy="-16" r="3" fill="#fff"/><circle cx="25" cy="-16" r="3" fill="#fff"/>
+  <path id="mouth" d="M-13 18 Q0 32 13 18" fill="none" stroke="#1b1640" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<div class="bubble" id="say" aria-live="polite"></div>
+<div id="view"></div>
+<p class="parent" data-t="parent">Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil.</p>
+<p class="parent">© 2026 P.A Nation · <a href="../univers/" data-t="more">Autres créations</a></p>
+</main>
+<script>
+{
+const T={fr:{title:"Compte",hello:"Salut ! Je suis Zuno. On joue avec les chiffres ?",count:"Compter",countS:"Combien de graines ?",add:"Additionner",addS:"Rassemble les graines",cmp:"Le plus grand",cmpS:"Où y en a-t-il le plus ?",a45:"4 – 5 ans",a68:"6 – 8 ans",qCount:"Combien de graines vois-tu ?",qAdd:"Combien en tout ?",qCmp:"Touche le groupe qui en a le plus !",good:["Bravo !","Super !","Génial !","Tu es fort !","Parfait !"],retry:"Presque ! Essaie encore.",show:"C'était ",end:n=>`Bravo ! Tu as gagné ${n} étoile${n>1?"s":""} sur 10 !`,again:"Rejouer",menu:"Autres jeux",parent:"Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil.",more:"Autres créations",nums:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"]},
+en:{title:"Count",hello:"Hi! I'm Zuno. Shall we play with numbers?",count:"Count",countS:"How many seeds?",add:"Add up",addS:"Put the seeds together",cmp:"Which is more",cmpS:"Where are there more?",a45:"Ages 4 – 5",a68:"Ages 6 – 8",qCount:"How many seeds can you see?",qAdd:"How many altogether?",qCmp:"Tap the group with more!",good:["Well done!","Super!","Great!","You're good!","Perfect!"],retry:"Almost! Try again.",show:"It was ",end:n=>`Well done! You earned ${n} star${n>1?"s":""} out of 10!`,again:"Play again",menu:"Other games",parent:"For parents: no ads, no purchases, no account and no data collection. Everything stays on the device.",more:"More creations",nums:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]}};
+let L=(()=>{try{const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);if(q)return q==="fr"?"fr":"en"}catch(e){}return (navigator.language||"fr").startsWith("fr")?"fr":"en"})();
+let age=45,voice=true,mode=null,q=0,stars=0,tries=0,cur=null;
+try{age=+localStorage.getItem("zc-age")||45}catch(e){}
+const $=id=>document.getElementById(id),view=$("view");
+const COL=["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
+const seed=c=>`<svg class="obj" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="13" ry="16" fill="${c}"/><ellipse cx="15" cy="15" rx="4" ry="6" fill="#fff" opacity=".55"/></svg>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function speak(s){if(!voice||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=L==="fr"?"fr-FR":"en-US";u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function say(s,talk=true){$("say").textContent=s;if(talk)speak(s);}
+function mood(h){$("mouth").setAttribute("d",h?"M-15 14 Q0 34 15 14":"M-9 22 Q0 16 9 22");const z=$("zuno");z.classList.remove("hop");void z.offsetWidth;if(h)z.classList.add("hop");}
+const group=(n,c)=>Array.from({length:n},()=>seed(c)).join("");
+function choices(ans,max){const s=new Set([ans]);while(s.size<3){const v=Math.max(0,Math.min(max,ans+rnd(-3,3)));s.add(v)}return [...s].sort(()=>Math.random()-.5)}
+function starBar(){return `<div class="stars" aria-label="${stars}/10">${Array.from({length:10},(_,i)=>`<i class="${i<stars?"on":""}">⭐</i>`).join("")}</div>`}
+function home(){mode=null;$("home").hidden=true;mood(true);const t=T[L];say(t.hello,false);
+  view.innerHTML=`<div class="modes">
+  <button class="mode" type="button" data-m="count"><b>🔢 ${t.count}</b><small>${t.countS}</small></button>
+  <button class="mode" type="button" data-m="add"><b>➕ ${t.add}</b><small>${t.addS}</small></button>
+  <button class="mode" type="button" data-m="cmp"><b>⚖️ ${t.cmp}</b><small>${t.cmpS}</small></button></div>
+  <div class="age" role="group"><button type="button" data-a="45" class="${age===45?"on":""}">${t.a45}</button><button type="button" data-a="68" class="${age===68?"on":""}">${t.a68}</button></div>`;}
+function start(m){mode=m;q=0;stars=0;$("home").hidden=false;next();}
+function next(){if(q>=10)return end();q++;tries=0;const t=T[L],max=age===45?5:10;
+  if(mode==="count"){const n=rnd(1,max);cur={ans:n};say(t.qCount);view.innerHTML=`<div class="stage"><div class="grp">${group(n,COL[rnd(0,4)])}</div></div><div class="ans">${choices(n,max).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>${starBar()}`;}
+  else if(mode==="add"){const a=rnd(1,max-1),b=rnd(1,max-a);cur={ans:a+b};say(t.qAdd);view.innerHTML=`<div class="stage"><div class="grp">${group(a,COL[0])}</div><span class="op">+</span><div class="grp">${group(b,COL[3])}</div></div><div class="ans">${choices(a+b,max).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>${starBar()}`;}
+  else{let a=rnd(1,max),b=rnd(1,max);while(a===b)b=rnd(1,max);cur={ans:a>b?0:1,a,b};say(t.qCmp);view.innerHTML=`<div class="stage"><button type="button" class="grp" data-g="0" aria-label="${a}">${group(a,COL[1])}</button><button type="button" class="grp" data-g="1" aria-label="${b}">${group(b,COL[4])}</button></div>${starBar()}`;}
+}
+function answer(btn,val){const t=T[L];if(btn.classList.contains("no")||btn.classList.contains("ok"))return;
+  const right=mode==="cmp"?val===cur.ans:val===cur.ans;
+  if(right){btn.classList.add("ok");if(tries===0)stars++;mood(true);const n=mode==="cmp"?Math.max(cur.a,cur.b):cur.ans;say(t.good[rnd(0,4)]+(mode==="cmp"?"":" "+t.nums[n]));view.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(next,1400);}
+  else{btn.classList.add("no");tries++;mood(false);
+    if(tries>=2){const okb=mode==="cmp"?view.querySelector(`[data-g="${cur.ans}"]`):view.querySelector(`[data-v="${cur.ans}"]`);okb.classList.add("ok");say(t.show+(mode==="cmp"?"":cur.ans));view.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(next,1800);}
+    else say(t.retry);}
+  const sb=view.querySelector(".stars");if(sb)sb.outerHTML=starBar();}
+function end(){const t=T[L];mood(true);say(t.end(stars));view.innerHTML=`<div class="stage" style="flex-direction:column">${starBar()}<div class="age"><button type="button" data-x="again">🔁 ${t.again}</button><button type="button" data-x="menu">🏠 ${t.menu}</button></div></div>`;}
+view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m)start(b.dataset.m);else if(b.dataset.a){age=+b.dataset.a;try{localStorage.setItem("zc-age",age)}catch(x){}home();}
+  else if(b.dataset.v!==undefined)answer(b,+b.dataset.v);else if(b.dataset.g!==undefined)answer(b,+b.dataset.g);
+  else if(b.dataset.x==="again")start(mode);else if(b.dataset.x==="menu")home();});
+$("home").addEventListener("click",home);
+$("voice").addEventListener("click",()=>{voice=!voice;$("voice").textContent=voice?"🔊":"🔇";$("voice").setAttribute("aria-pressed",voice);if(!voice&&"speechSynthesis" in window)speechSynthesis.cancel();});
+function setLang(l){L=l;document.documentElement.lang=l;$("lang").textContent=l==="fr"?"EN":"FR";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);if(!mode)home();else{q--;next();}}
+$("lang").addEventListener("click",()=>setLang(L==="fr"?"en":"fr"));
+setLang(L);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
