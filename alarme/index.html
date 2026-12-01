@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Démo — Alarme de voiture | P.A Nation</title>
+<title>Le Gardien — Alarme de voiture | P.A Nation</title>
 <meta name="description" content="Démonstration ludique d'une alarme de voiture : télécommande, sirène et clignotants. Gratuit, sans pub. Ce n'est pas un vrai dispositif de sécurité.">
 <style>
   :root{--bg:#0b0b0f;--card:#15151c;--line:#2a2a36;--gold:#d4af37;--gold2:#f3d77a;--txt:#f2f2f5;--mut:#9a9aa8;--red:#e23b3b;--green:#2ec56b}
@@ -46,7 +46,7 @@
 </head>
 <body>
 <header>
-  <h1>P.A <b>Nation</b> — <span data-t="title">Démo alarme</span></h1>
+  <h1>P.A <b>Nation</b> — <span data-t="title">Le Gardien</span></h1>
   <button class="lang" id="lang" type="button" aria-label="Langue">EN</button>
 </header>
 
@@ -134,7 +134,7 @@
   var L = (location.search.match(/lang=(en|fr)/)||[])[1] || (navigator.language||"fr").slice(0,2);
   if (L !== "en") L = "fr";
   var T = {
-    fr:{title:"Démo alarme",arm:"Verrouiller",disarm:"Déverrouiller",trigger:"Simuler une effraction",panic:"Panique (sirène)",
+    fr:{title:"Le Gardien",arm:"Verrouiller",disarm:"Déverrouiller",trigger:"Simuler une effraction",panic:"Panique (sirène)",
       siren:"Sirène",vol:"Volume",sndon:"Son activé",m_wail:"Classique (wail)",m_yelp:"Rapide (yelp)",m_pulse:"Pulsée",m_euro:"Deux tons",
       free:"Gratuit · sans pub",back:"← Fiche véhicule",
       stealth:"🤫 Mode silencieux (discret)",ph_hdr:"📱 Alerte discrète reçue sur le téléphone du propriétaire",ph_msg:"Mouvement suspect détecté sur votre véhicule. Le voleur ne sait pas qu'il est repéré.",police:"Confirmer à la police maintenant",ph_done:"✅ (Démo) Police prévenue avec la position du véhicule.",
@@ -145,7 +145,7 @@
       bb_ok:"✅ Chaîne intègre — preuve non modifiable (%n événements).",bb_bad:"⛔ Chaîne rompue — preuve altérée !",bb_empty:"Aucun événement scellé pour l'instant.",
       note:"Ceci est une démonstration ludique : sirène, clignotants et alerte discrète à l'écran. Ce n'est pas un vrai dispositif de sécurité et cela ne protège aucun véhicule réel. Une vraie installation passe par un professionnel.",
       s_off:"Véhicule déverrouillé.",s_armed:"🔒 Alarme armée. Véhicule verrouillé.",s_armedS:"🤫 Alarme armée en mode silencieux. Verrouillé.",s_trig:"🚨 Effraction détectée ! Sirène en marche.",s_trigS:"🤫 Effraction détectée — en silence. Le propriétaire est prévenu.",s_panic:"🚨 Mode panique !",s_dis:"🔓 Alarme désarmée."},
-    en:{title:"Alarm demo",arm:"Lock",disarm:"Unlock",trigger:"Simulate a break-in",panic:"Panic (siren)",
+    en:{title:"Le Gardien",arm:"Lock",disarm:"Unlock",trigger:"Simulate a break-in",panic:"Panic (siren)",
       siren:"Siren",vol:"Volume",sndon:"Sound on",m_wail:"Classic (wail)",m_yelp:"Fast (yelp)",m_pulse:"Pulsed",m_euro:"Two-tone",
       free:"Free · no ads",back:"← Vehicle sheet",
       stealth:"🤫 Silent mode (discreet)",ph_hdr:"📱 Discreet alert received on the owner's phone",ph_msg:"Suspicious movement detected on your vehicle. The thief does not know they have been spotted.",police:"Confirm to police now",ph_done:"✅ (Demo) Police alerted with the vehicle's location.",
