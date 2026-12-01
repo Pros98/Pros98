@@ -1,12 +1,12 @@
 {
- "name": "P.A Parking",
- "short_name": "Parking",
- "description": "Gare le SUV au millimètre — 8 niveaux.",
+ "name": "P.A Parking 3D",
+ "short_name": "Parking 3D",
+ "description": "Gare le SUV au millimètre — 16 niveaux en 3D.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#0b0c10",
  "theme_color": "#0b0c10",
  "icons": [
