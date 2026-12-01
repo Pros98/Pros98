@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#7dd3fc">
-<title>Zuno Compte — les chiffres en jouant (4 à 8 ans)</title>
-<meta name="description" content="Compter, additionner, comparer avec Zuno. Pour les 4 à 8 ans. Gratuit, sans pub, sans achat, sans collecte de données. Français / English.">
-<meta property="og:title" content="Zuno Compte"><meta property="og:description" content="Les chiffres en jouant avec Zuno — 4 à 8 ans, gratuit et sans pub.">
+<title>Zuno Compte — chiffres et lettres en jouant (4 à 8 ans)</title>
+<meta name="description" content="Compter, additionner, comparer et apprendre l'alphabet avec Zuno : 20 niveaux pour les 4 à 8 ans. Gratuit, sans pub, sans achat, sans collecte de données. Français / English.">
+<meta property="og:title" content="Zuno Compte"><meta property="og:description" content="Les chiffres et les lettres en jouant avec Zuno — 4 à 8 ans, gratuit et sans pub.">
 <meta property="og:image" content="https://pros98.github.io/Pros98/zuno-compte/og.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -44,6 +44,11 @@ button.grp{background:#fff}
 .parent a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.zuno.hop{animation:none}}
 .ph{width:100%;margin:18px 0 6px;font-size:18px}.lvmap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}.lvn{min-height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.lvn b{font-size:20px}.lvn small{font-size:12px;opacity:.8}.lvn.done{background:#dcfce7;border-color:#22c55e}.lvn:disabled{opacity:.45;cursor:not-allowed}
+.worlds{display:flex;gap:10px;width:100%;margin-top:12px}.world{flex:1;min-height:64px;font-size:22px;font-weight:800}.world.on{background:var(--ink);color:#fff}
+.big{font-size:84px}.pic{display:flex;flex-direction:column;align-items:center;gap:6px}.emo{font-size:96px;line-height:1}.pic b{font-size:34px;letter-spacing:.04em}.blank{display:inline-block;min-width:34px;border-bottom:4px solid var(--ink);color:#e11d74}
+.bigL{font-size:120px;font-weight:900;line-height:1}.seq{display:flex;gap:18px;font-size:96px;font-weight:900}.seq .q{color:#e11d74}
+.ans.abc{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.ans.abc button{font-size:52px;text-transform:none}
+.listen{margin-top:12px;font-size:16px;min-height:44px}
 </style>
 </head>
 <body>
@@ -71,54 +76,121 @@ button.grp{background:#fff}
 </main>
 <script>
 {
-const T={fr:{title:"Compte",hello:"Salut ! Je suis Zuno. On joue avec les chiffres ?",count:"Compter",countS:"Combien de graines ?",add:"Additionner",addS:"Rassemble les graines",cmp:"Le plus grand",cmpS:"Où y en a-t-il le plus ?",a45:"4 – 5 ans",a68:"6 – 8 ans",qCount:"Combien de graines vois-tu ?",qAdd:"Combien en tout ?",qCmp:"Touche le groupe qui en a le plus !",good:["Bravo !","Super !","Génial !","Tu es fort !","Parfait !"],retry:"Presque ! Essaie encore.",show:"C'était ",end:n=>`Bravo ! Tu as gagné ${n} étoile${n>1?"s":""} sur 10 !`,again:"Rejouer",menu:"Autres jeux",parent:"Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil.",more:"Autres créations",path:"Parcours de Zuno",lvl:"Niveau",need:"Il faut 5 étoiles pour débloquer la suite.",unl:"Niveau suivant débloqué !",nextL:"Niveau suivant",nums:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"]},
-en:{title:"Count",hello:"Hi! I'm Zuno. Shall we play with numbers?",count:"Count",countS:"How many seeds?",add:"Add up",addS:"Put the seeds together",cmp:"Which is more",cmpS:"Where are there more?",a45:"Ages 4 – 5",a68:"Ages 6 – 8",qCount:"How many seeds can you see?",qAdd:"How many altogether?",qCmp:"Tap the group with more!",good:["Well done!","Super!","Great!","You're good!","Perfect!"],retry:"Almost! Try again.",show:"It was ",end:n=>`Well done! You earned ${n} star${n>1?"s":""} out of 10!`,again:"Play again",menu:"Other games",parent:"For parents: no ads, no purchases, no account and no data collection. Everything stays on the device.",more:"More creations",path:"Zuno's journey",lvl:"Level",need:"You need 5 stars to unlock the next one.",unl:"Next level unlocked!",nextL:"Next level",nums:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]}};
-let L=(()=>{try{const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);if(q)return q==="fr"?"fr":"en"}catch(e){}return (navigator.language||"fr").startsWith("fr")?"fr":"en"})();
-let age=45,voice=true,mode=null,q=0,stars=0,tries=0,cur=null,lvl=-1,unl=1;
-const LV=[["count",3],["count",5],["add",5],["cmp",5],["count",8],["add",7],["cmp",10],["count",10],["add",10],["mix",10]],NQ=()=>lvl>=0?8:10;
-try{unl=Math.max(1,Math.min(10,+localStorage.getItem("zc-unl")||1))}catch(e){}
-try{age=+localStorage.getItem("zc-age")||45}catch(e){}
+/* Zuno Compte — chiffres et lettres. Tout reste sur l'appareil. */
+const T={fr:{title:"Compte",hello:"Salut ! Je suis Zuno. On joue avec les chiffres et les lettres ?",wNum:"Chiffres",wAbc:"Lettres",count:"Compter",countS:"Combien de graines ?",add:"Additionner",addS:"Rassemble les graines",cmp:"Le plus grand",cmpS:"Où y en a-t-il le plus ?",find:"Trouver la lettre",findS:"Écoute et touche",first:"Première lettre",firstS:"Par quelle lettre ça commence ?",caseM:"Grande et petite",caseS:"A va avec a",after:"Et après ?",afterS:"Quelle lettre vient ensuite ?",
+ a45:"4 – 5 ans",a68:"6 – 8 ans",qCount:"Combien de graines vois-tu ?",qAdd:"Combien en tout ?",qCmp:"Touche le groupe qui en a le plus !",qFind:l=>`Touche la lettre… ${l}.`,qFirst:w=>`${w}. Par quelle lettre commence ce mot ?`,qCase:l=>`Trouve la petite lettre qui va avec le grand ${l}.`,qAfter:l=>`Quelle lettre vient après ${l} ?`,
+ good:["Bravo !","Super !","Génial !","Tu es fort !","Parfait !"],retry:"Presque ! Essaie encore.",show:"C'était ",asIn:"comme",end:(n,m)=>`Bravo ! Tu as gagné ${n} étoile${n>1?"s":""} sur ${m} !`,again:"Rejouer",menu:"Accueil",listen:"Réécouter",
+ parent:"Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil. La voix utilise la synthèse vocale de votre appareil.",more:"Autres créations",pathN:"Parcours des chiffres",pathA:"Parcours des lettres",free:"Jeu libre",lvl:"Niveau",need:"Il faut 5 étoiles pour débloquer la suite.",unl:"Niveau suivant débloqué !",nextL:"Niveau suivant",
+ nums:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"],
+ /* nom des lettres tel qu'on le prononce en français */
+ say:{A:"a",B:"bé",C:"cé",D:"dé",E:"e",F:"èf",G:"gé",H:"ache",I:"i",J:"ji",K:"ka",L:"èl",M:"èm",N:"èn",O:"o",P:"pé",Q:"ku",R:"èr",S:"èss",T:"té",U:"u",V:"vé",W:"double vé",X:"ix",Y:"i grec",Z:"zèd"},
+ words:[["A","Abeille","🐝"],["B","Ballon","🎈"],["C","Chat","🐱"],["D","Dauphin","🐬"],["E","Escargot","🐌"],["F","Fraise","🍓"],["G","Girafe","🦒"],["H","Hibou","🦉"],["I","Île","🏝️"],["J","Jus","🧃"],["K","Koala","🐨"],["L","Lion","🦁"],["M","Maison","🏠"],["N","Nuage","☁️"],["O","Orange","🍊"],["P","Pomme","🍎"],["R","Robot","🤖"],["S","Soleil","☀️"],["T","Tortue","🐢"],["U","Usine","🏭"],["V","Vache","🐄"],["Z","Zèbre","🦓"]]},
+en:{title:"Count",hello:"Hi! I'm Zuno. Shall we play with numbers and letters?",wNum:"Numbers",wAbc:"Letters",count:"Count",countS:"How many seeds?",add:"Add up",addS:"Put the seeds together",cmp:"Which is more",cmpS:"Where are there more?",find:"Find the letter",findS:"Listen and tap",first:"First letter",firstS:"Which letter does it start with?",caseM:"Big and small",caseS:"A goes with a",after:"What comes next?",afterS:"Which letter comes next?",
+ a45:"Ages 4 – 5",a68:"Ages 6 – 8",qCount:"How many seeds can you see?",qAdd:"How many altogether?",qCmp:"Tap the group with more!",qFind:l=>`Tap the letter… ${l}.`,qFirst:w=>`${w}. Which letter does this word start with?`,qCase:l=>`Find the small letter that goes with big ${l}.`,qAfter:l=>`Which letter comes after ${l}?`,
+ good:["Well done!","Super!","Great!","You're good!","Perfect!"],retry:"Almost! Try again.",show:"It was ",asIn:"as in",end:(n,m)=>`Well done! You earned ${n} star${n>1?"s":""} out of ${m}!`,again:"Play again",menu:"Home",listen:"Listen again",
+ parent:"For parents: no ads, no purchases, no account and no data collection. Everything stays on the device. The voice uses your device's speech synthesis.",more:"More creations",pathN:"Numbers journey",pathA:"Letters journey",free:"Free play",lvl:"Level",need:"You need 5 stars to unlock the next one.",unl:"Next level unlocked!",nextL:"Next level",
+ nums:["zero","one","two","three","four","five","six","seven","eight","nine","ten"],
+ say:{A:"A",B:"B",C:"C",D:"D",E:"E",F:"F",G:"G",H:"H",I:"I",J:"J",K:"K",L:"L",M:"M",N:"N",O:"O",P:"P",Q:"Q",R:"R",S:"S",T:"T",U:"U",V:"V",W:"W",X:"X",Y:"Y",Z:"Z"},
+ words:[["A","Apple","🍎"],["B","Balloon","🎈"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐟"],["G","Giraffe","🦒"],["H","House","🏠"],["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kangaroo","🦘"],["L","Lion","🦁"],["M","Moon","🌙"],["O","Owl","🦉"],["P","Pig","🐷"],["Q","Queen","👸"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Turtle","🐢"],["U","Umbrella","☂️"],["W","Whale","🐳"],["Z","Zebra","🦓"]]}};
+let L=(()=>{try{const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);if(q)return q==="fr"?"fr":"en"}catch(e){}try{const s=JSON.parse(localStorage.getItem("pa-lang"));if(s==="fr"||s==="en")return s}catch(e){}return (navigator.language||"fr").startsWith("fr")?"fr":"en"})();
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:+v||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let age=ls.get("zc-age",45),voice=true,mode=null,q=0,stars=0,tries=0,cur=null,lvl=-1,world="num",lastQ="";
+const LVN=[["count",3],["count",5],["add",5],["cmp",5],["count",8],["add",7],["cmp",10],["count",10],["add",10],["mix",10]];
+const LVA=[["find","AE"],["find","FJ"],["find","KO"],["find","PT"],["find","UZ"],["first",""],["case","AM"],["case","NZ"],["after",""],["amix",""]];
+const unl={num:Math.max(1,Math.min(10,ls.get("zc-unl",1))),abc:Math.max(1,Math.min(10,ls.get("zc-unl-abc",1)))};
+const NQ=()=>lvl>=0?8:10, LVS=()=>world==="abc"?LVA:LVN;
 const $=id=>document.getElementById(id),view=$("view");
 const COL=["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
+const ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const seed=c=>`<svg class="obj" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="13" ry="16" fill="${c}"/><ellipse cx="15" cy="15" rx="4" ry="6" fill="#fff" opacity=".55"/></svg>`;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function speak(s){if(!voice||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=L==="fr"?"fr-FR":"en-US";u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
-function say(s,talk=true){$("say").textContent=s;if(talk)speak(s);}
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+
+/* ---------- Voix de Zuno : meilleure voix disponible, débit posé, phrases découpées ---------- */
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function bestVoice(){const lang=L==="fr"?"fr":"en";const pref=L==="fr"?["amélie","amelie","audrey","marie","thomas","aurélie","google français","denise","henri","eloise","vivienne"]:["samantha","ava","allison","susan","google us english","aria","jenny","guy","karen","daniel"];
+ let best=null,bs=-1;for(const v of VOICES){if(!(v.lang||"").toLowerCase().startsWith(lang))continue;const n=(v.name||"").toLowerCase();let s=0;
+  if(/premium|enhanced|natural|neural|online/.test(n))s+=50;const i=pref.findIndex(p=>n.includes(p));if(i>=0)s+=30-i;
+  if(L==="fr"&&/fr[-_](fr|ca)/i.test(v.lang))s+=10;if(L==="en"&&/en[-_](us|gb|ca)/i.test(v.lang))s+=10;if(v.localService)s+=3;if(s>bs){bs=s;best=v}}
+ return best}
+function speak(s){if(!voice||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const v=bestVoice();
+  const parts=String(s).replace(/[🔢➕⚖️⭐🔤]/g,"").split(/(?<=[.!?…])\s+/).filter(Boolean);
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang=L==="fr"?"fr-FR":"en-US";if(v)u.voice=v;u.rate=.82;u.pitch=1.12;u.volume=1;speechSynthesis.speak(u)})}catch(e){}}
+function say(txt,spoken){$("say").textContent=txt;lastQ=spoken||txt;speak(lastQ)}
 function mood(h){$("mouth").setAttribute("d",h?"M-15 14 Q0 34 15 14":"M-9 22 Q0 16 9 22");const z=$("zuno");z.classList.remove("hop");void z.offsetWidth;if(h)z.classList.add("hop");}
 const group=(n,c)=>Array.from({length:n},()=>seed(c)).join("");
-function choices(ans,max){const s=new Set([ans]);while(s.size<3){const v=Math.max(0,Math.min(max,ans+rnd(-3,3)));s.add(v)}return [...s].sort(()=>Math.random()-.5)}
+function choices(ans,max){const s=new Set([ans]);while(s.size<3){const v=Math.max(0,Math.min(max,ans+rnd(-3,3)));s.add(v)}return shuffle([...s])}
+function letterChoices(ans,pool,n){const s=new Set([ans]);let guard=0;while(s.size<n&&guard++<200){s.add(pool[rnd(0,pool.length-1)])}return shuffle([...s])}
 function starBar(){return `<div class="stars" aria-label="${stars}/${NQ()}">${Array.from({length:NQ()},(_,i)=>`<i class="${i<stars?"on":""}">⭐</i>`).join("")}</div>`}
-function home(){mode=null;$("home").hidden=true;mood(true);const t=T[L];say(t.hello,false);
-  view.innerHTML=`<div class="modes">
+function listenBtn(){return `<button type="button" class="listen" data-x="listen" aria-label="${T[L].listen}">🔁 ${T[L].listen}</button>`}
+
+function home(){mode=null;lvl=-1;$("home").hidden=true;mood(true);const t=T[L];$("say").textContent=t.hello;lastQ=t.hello;
+  const map=(LV,key)=>`<div class="lvmap">${LV.map((l,i)=>`<button type="button" class="lvn${i<unl[key]-1?" done":""}" data-w="${key}" data-l="${i}" ${i>=unl[key]?"disabled":""} aria-label="${t.lvl} ${i+1}"><b>${i>=unl[key]?"🔒":i+1}</b><small>${key==="num"?(l[0]==="count"?"🔢":l[0]==="add"?"➕":l[0]==="cmp"?"⚖️":"🎲")+" ≤"+l[1]:(l[0]==="find"?"👂 "+l[1][0]+"–"+l[1][1]:l[0]==="first"?"🍎 A…":l[0]==="case"?"Aa "+l[1][0]+"–"+l[1][1]:l[0]==="after"?"➡️":"🎲")}</small></button>`).join("")}</div>`;
+  view.innerHTML=`<div class="worlds"><button type="button" class="world${world==="num"?" on":""}" data-world="num">🔢 ${t.wNum}</button><button type="button" class="world${world==="abc"?" on":""}" data-world="abc">🔤 ${t.wAbc}</button></div>
+  ${world==="num"?`<h2 class="ph">🗺️ ${t.pathN}</h2>${map(LVN,"num")}<h2 class="ph">🎈 ${t.free}</h2><div class="modes">
   <button class="mode" type="button" data-m="count"><b>🔢 ${t.count}</b><small>${t.countS}</small></button>
   <button class="mode" type="button" data-m="add"><b>➕ ${t.add}</b><small>${t.addS}</small></button>
-  <button class="mode" type="button" data-m="cmp"><b>⚖️ ${t.cmp}</b><small>${t.cmpS}</small></button></div>
-  <h2 class="ph">🗺️ ${t.path}</h2><div class="lvmap">${LV.map((l,i)=>`<button type="button" class="lvn${i<unl-1?" done":""}" data-l="${i}" ${i>=unl?"disabled":""} aria-label="${t.lvl} ${i+1}"><b>${i>=unl?"🔒":i+1}</b><small>${l[0]==="count"?"🔢":l[0]==="add"?"➕":l[0]==="cmp"?"⚖️":"🎲"} ≤${l[1]}</small></button>`).join("")}</div>
+  <button class="mode" type="button" data-m="cmp"><b>⚖️ ${t.cmp}</b><small>${t.cmpS}</small></button></div>`
+  :`<h2 class="ph">🗺️ ${t.pathA}</h2>${map(LVA,"abc")}<h2 class="ph">🎈 ${t.free}</h2><div class="modes">
+  <button class="mode" type="button" data-m="find"><b>👂 ${t.find}</b><small>${t.findS}</small></button>
+  <button class="mode" type="button" data-m="first"><b>🍎 ${t.first}</b><small>${t.firstS}</small></button>
+  <button class="mode" type="button" data-m="case"><b>🔠 ${t.caseM}</b><small>${t.caseS}</small></button>
+  <button class="mode" type="button" data-m="after"><b>➡️ ${t.after}</b><small>${t.afterS}</small></button></div>`}
   <div class="age" role="group"><button type="button" data-a="45" class="${age===45?"on":""}">${t.a45}</button><button type="button" data-a="68" class="${age===68?"on":""}">${t.a68}</button></div>`;}
 function start(m,l){lvl=l===undefined?-1:l;mode=m;q=0;stars=0;$("home").hidden=false;next();}
-function next(){if(q>=NQ())return end();q++;tries=0;const t=T[L],max=lvl>=0?LV[lvl][1]:age===45?5:10;if(lvl>=0){mode=LV[lvl][0]==="mix"?["count","add","cmp"][rnd(0,2)]:LV[lvl][0];}
-  if(mode==="count"){const n=rnd(1,max);cur={ans:n};say(t.qCount);view.innerHTML=`<div class="stage"><div class="grp">${group(n,COL[rnd(0,4)])}</div></div><div class="ans">${choices(n,max).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>${starBar()}`;}
-  else if(mode==="add"){const a=rnd(1,max-1),b=rnd(1,max-a);cur={ans:a+b};say(t.qAdd);view.innerHTML=`<div class="stage"><div class="grp">${group(a,COL[0])}</div><span class="op">+</span><div class="grp">${group(b,COL[3])}</div></div><div class="ans">${choices(a+b,max).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>${starBar()}`;}
-  else{let a=rnd(1,max),b=rnd(1,max);while(a===b)b=rnd(1,max);cur={ans:a>b?0:1,a,b};say(t.qCmp);view.innerHTML=`<div class="stage"><button type="button" class="grp" data-g="0" aria-label="${a}">${group(a,COL[1])}</button><button type="button" class="grp" data-g="1" aria-label="${b}">${group(b,COL[4])}</button></div>${starBar()}`;}
+function ansRow(vals,big){return `<div class="ans${big?" abc":""}">${vals.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>`}
+function next(){if(q>=NQ())return end();q++;tries=0;const t=T[L];
+  let m=mode;const lv=lvl>=0?LVS()[lvl]:null;
+  if(lv){m=lv[0];if(m==="mix")m=["count","add","cmp"][rnd(0,2)];if(m==="amix")m=["find","first","case","after"][rnd(0,3)]}
+  if(["count","add","cmp"].includes(m)){const max=lv?lv[1]:age===45?5:10;
+   if(m==="count"){const n=rnd(1,max);cur={ans:n,m};say(t.qCount);view.innerHTML=`<div class="stage"><div class="grp">${group(n,COL[rnd(0,4)])}</div></div>${ansRow(choices(n,max))}${starBar()}${listenBtn()}`;}
+   else if(m==="add"){const a=rnd(1,max-1),b=rnd(1,max-a);cur={ans:a+b,m};say(t.qAdd);view.innerHTML=`<div class="stage"><div class="grp">${group(a,COL[0])}</div><span class="op">+</span><div class="grp">${group(b,COL[3])}</div></div>${ansRow(choices(a+b,max))}${starBar()}${listenBtn()}`;}
+   else{let a=rnd(1,max),b=rnd(1,max);while(a===b)b=rnd(1,max);cur={ans:a>b?0:1,a,b,m};say(t.qCmp);view.innerHTML=`<div class="stage"><button type="button" class="grp" data-g="0" aria-label="${a}">${group(a,COL[1])}</button><button type="button" class="grp" data-g="1" aria-label="${b}">${group(b,COL[4])}</button></div>${starBar()}${listenBtn()}`;}
+   return}
+  /* lettres */
+  const range=lv&&lv[1]?ABC.slice(ABC.indexOf(lv[1][0]),ABC.indexOf(lv[1][1])+1):(age===45?"ABCDEFGHIJKLM":ABC);
+  const nCh=age===45&&!lv?3:4;
+  if(m==="find"){const L1=range[rnd(0,range.length-1)];cur={ans:L1,m};const sp=t.say[L1];say(t.qFind(L1),t.qFind(sp));view.innerHTML=`<div class="stage"><div class="big">👂</div></div>${ansRow(letterChoices(L1,range.split(""),nCh),1)}${starBar()}${listenBtn()}`;}
+  else if(m==="first"){const w=t.words[rnd(0,t.words.length-1)];cur={ans:w[0],m,w};const pool=t.words.map(x=>x[0]);say(t.qFirst(w[1]));view.innerHTML=`<div class="stage"><div class="pic"><span class="emo">${w[2]}</span><b><span class="blank">?</span>${w[1].slice(1)}</b></div></div>${ansRow(letterChoices(w[0],pool,nCh),1)}${starBar()}${listenBtn()}`;}
+  else if(m==="case"){const L1=range[rnd(0,range.length-1)];cur={ans:L1.toLowerCase(),m};say(t.qCase(L1),t.qCase(t.say[L1]));view.innerHTML=`<div class="stage"><div class="bigL">${L1}</div></div>${ansRow(letterChoices(L1.toLowerCase(),range.toLowerCase().split(""),nCh),1)}${starBar()}${listenBtn()}`;}
+  else{const i=rnd(0,24),L1=ABC[i];cur={ans:ABC[i+1],m};say(t.qAfter(L1),t.qAfter(t.say[L1]));view.innerHTML=`<div class="stage"><div class="seq"><span>${L1}</span><span class="q">?</span></div></div>${ansRow(letterChoices(ABC[i+1],ABC.slice(Math.max(0,i-3),i+5).split(""),nCh),1)}${starBar()}${listenBtn()}`;}
 }
 function answer(btn,val){const t=T[L];if(btn.classList.contains("no")||btn.classList.contains("ok"))return;
-  const right=mode==="cmp"?val===cur.ans:val===cur.ans;
-  if(right){btn.classList.add("ok");if(tries===0)stars++;mood(true);const n=mode==="cmp"?Math.max(cur.a,cur.b):cur.ans;say(t.good[rnd(0,4)]+(mode==="cmp"?"":" "+t.nums[n]));view.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(next,1400);}
+  const right=String(val)===String(cur.ans);
+  if(right){btn.classList.add("ok");if(tries===0)stars++;mood(true);let extra="";
+    if(cur.m==="count"||cur.m==="add")extra=" "+t.nums[cur.ans];
+    else if(cur.m==="find"||cur.m==="after")extra=" "+t.say[cur.ans];
+    else if(cur.m==="case")extra=" "+t.say[cur.ans.toUpperCase()];
+    else if(cur.m==="first")extra=` ${t.say[cur.ans]}, ${t.asIn} ${cur.w[1]}.`;
+    const g=t.good[rnd(0,4)];$("say").textContent=g+(cur.m==="cmp"?"":" "+(cur.m==="first"?cur.ans+" — "+cur.w[1]:cur.m==="count"||cur.m==="add"?cur.ans:cur.ans));speak(g+extra);
+    view.querySelectorAll("button:not(.listen)").forEach(b=>b.disabled=true);setTimeout(next,1700);}
   else{btn.classList.add("no");tries++;mood(false);
-    if(tries>=2){const okb=mode==="cmp"?view.querySelector(`[data-g="${cur.ans}"]`):view.querySelector(`[data-v="${cur.ans}"]`);okb.classList.add("ok");say(t.show+(mode==="cmp"?"":cur.ans));view.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(next,1800);}
-    else say(t.retry);}
+    if(tries>=2){const okb=cur.m==="cmp"?view.querySelector(`[data-g="${cur.ans}"]`):view.querySelector(`[data-v="${cur.ans}"]`);okb.classList.add("ok");
+      const sp=cur.m==="cmp"?"":cur.m==="count"||cur.m==="add"?t.nums[cur.ans]:cur.m==="case"?t.say[cur.ans.toUpperCase()]:t.say[cur.ans];$("say").textContent=t.show+(cur.m==="cmp"?"":cur.ans);speak(t.show+sp);
+      view.querySelectorAll("button:not(.listen)").forEach(b=>b.disabled=true);setTimeout(next,2000);}
+    else{$("say").textContent=t.retry;speak(t.retry)}}
   const sb=view.querySelector(".stars");if(sb)sb.outerHTML=starBar();}
-function end(){const t=T[L];mood(true);let extra="",nxt="";if(lvl>=0){if(stars>=5){if(lvl+1>=unl&&lvl<9){unl=lvl+2;try{localStorage.setItem("zc-unl",unl)}catch(e){}extra=t.unl}if(lvl<9)nxt=`<button type="button" data-x="nextL">⏭️ ${t.nextL}</button>`}else extra=t.need}
-  say(t.end(stars).replace("10",String(NQ()))+(extra?" "+extra:""));view.innerHTML=`<div class="stage" style="flex-direction:column">${starBar()}<div class="age">${nxt}<button type="button" data-x="again">🔁 ${t.again}</button><button type="button" data-x="menu">🏠 ${t.menu}</button></div></div>`;}
+function end(){const t=T[L];mood(true);let extra="",nxt="";
+  if(lvl>=0){const key=world==="abc"?"abc":"num";if(stars>=5){if(lvl+1>=unl[key]&&lvl<9){unl[key]=lvl+2;ls.set(key==="abc"?"zc-unl-abc":"zc-unl",unl[key]);extra=t.unl}if(lvl<9)nxt=`<button type="button" data-x="nextL">⏭️ ${t.nextL}</button>`}else extra=t.need}
+  const msg=t.end(stars,NQ())+(extra?" "+extra:"");say(msg);
+  view.innerHTML=`<div class="stage" style="flex-direction:column">${starBar()}<div class="age">${nxt}<button type="button" data-x="again">🔁 ${t.again}</button><button type="button" data-x="menu">🏠 ${t.menu}</button></div></div>`;}
 view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.l!==undefined)start(LV[+b.dataset.l][0],+b.dataset.l);else if(b.dataset.m)start(b.dataset.m);else if(b.dataset.a){age=+b.dataset.a;try{localStorage.setItem("zc-age",age)}catch(x){}home();}
-  else if(b.dataset.v!==undefined)answer(b,+b.dataset.v);else if(b.dataset.g!==undefined)answer(b,+b.dataset.g);
-  else if(b.dataset.x==="again")lvl>=0?start(LV[lvl][0],lvl):start(mode);else if(b.dataset.x==="nextL")start(LV[lvl+1][0],lvl+1);else if(b.dataset.x==="menu")home();});
+  if(b.dataset.world){world=b.dataset.world;home();speak(world==="abc"?T[L].pathA:T[L].pathN)}
+  else if(b.dataset.l!==undefined){world=b.dataset.w;start(LVS()[+b.dataset.l][0],+b.dataset.l)}
+  else if(b.dataset.m)start(b.dataset.m);
+  else if(b.dataset.a){age=+b.dataset.a;ls.set("zc-age",age);home();}
+  else if(b.dataset.x==="listen")speak(lastQ);
+  else if(b.dataset.v!==undefined)answer(b,b.dataset.v);else if(b.dataset.g!==undefined)answer(b,+b.dataset.g);
+  else if(b.dataset.x==="again")lvl>=0?start(LVS()[lvl][0],lvl):start(mode);else if(b.dataset.x==="nextL")start(LVS()[lvl+1][0],lvl+1);
+  else if(b.dataset.x==="menu")home();});
 $("home").addEventListener("click",home);
 $("voice").addEventListener("click",()=>{voice=!voice;$("voice").textContent=voice?"🔊":"🔇";$("voice").setAttribute("aria-pressed",voice);if(!voice&&"speechSynthesis" in window)speechSynthesis.cancel();});
-function setLang(l){L=l;document.documentElement.lang=l;$("lang").textContent=l==="fr"?"EN":"FR";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);if(!mode)home();else{q--;next();}}
+function setLang(l){L=l;try{localStorage.setItem("pa-lang",JSON.stringify(l))}catch(e){}document.documentElement.lang=l;$("lang").textContent=l==="fr"?"EN":"FR";document.querySelectorAll("[data-t]").forEach(e=>{if(typeof T[l][e.dataset.t]==="string")e.textContent=T[l][e.dataset.t]});if(!mode)home();else{q--;next();}}
 $("lang").addEventListener("click",()=>setLang(L==="fr"?"en":"fr"));
 setLang(L);
+window.__zc={get cur(){return cur},get state(){return {q,stars,lvl,world,mode}},start,home};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>

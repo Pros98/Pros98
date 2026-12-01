@@ -1,7 +1,7 @@
 {
  "name": "Zuno Compte",
  "short_name": "Zuno Compte",
- "description": "Les chiffres en jouant, 4 à 8 ans.",
+ "description": "Les chiffres et les lettres en jouant avec Zuno — 20 niveaux, 4 à 8 ans.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
