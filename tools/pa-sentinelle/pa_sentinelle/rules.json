@@ -1,5 +1,5 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "protected_brands": {
   "shopify": [
    "shopify.com",
@@ -313,7 +313,10 @@
     "final notice",
     "last chance",
     "account will be (suspended|locked|closed)",
-    "right away"
+    "right away",
+    "sous 24 ?h",
+    "sous 48 ?h",
+    "c'est urgent"
    ]
   },
   "credentials": {
@@ -334,7 +337,13 @@
     "envoyez[- ]moi le code",
     "send me the code",
     "identifiants",
-    "login details"
+    "login details",
+    "coordonnées bancaires",
+    "coordonnees bancaires",
+    "(banking|bank|card) details",
+    "numéro de (carte|compte)",
+    "numero de (carte|compte)",
+    "card number"
    ]
   },
   "payment": {
@@ -359,7 +368,14 @@
     "pay(er|ez) (des |les )?frais",
     "pay (a|the) (small )?fee",
     "orange money",
-    "mtn momo"
+    "mtn momo",
+    "frais de livraison",
+    "virement interac",
+    "interac e-?transfer",
+    "envoy(er|ez)[- ]moi \\d",
+    "send me \\$?\\d",
+    "pay(ez|er) (désormais|dorénavant|dorenavant|desormais)",
+    "from now on,? (please )?pay"
    ]
   },
   "authority": {
@@ -413,7 +429,13 @@
     "guaranteed (return|profit)",
     "doublez votre argent",
     "double your money",
-    "argent facile"
+    "argent facile",
+    "droit (à|a) un remboursement",
+    "entitled to an? \\$?\\d* ?refund",
+    "doubler (votre|ton) argent",
+    "(gain|profit|rendement) garanti",
+    "« ?garanti ?»",
+    "“?guaranteed”?"
    ]
   },
   "secrecy": {
@@ -485,7 +507,24 @@
     "new bank account",
     "new account details",
     "(bank|banking) details (have )?(changed|been updated)",
-    "updated (bank|banking) (details|information)"
+    "updated (bank|banking) (details|information)",
+    "(avons|a|ont) chang(é|e) de banque",
+    "changed banks?"
+   ]
+  },
+  "family_impersonation": {
+   "weight": 20,
+   "label_fr": "Se fait passer pour un proche (nouveau numéro)",
+   "label_en": "Pretends to be a relative (new number)",
+   "patterns": [
+    "c'est (maman|papa|moi|ta (mère|mere|sœur|soeur)|ton (père|pere|fils|frère|frere))\\b",
+    "j'ai chang(é|e) de num(é|e)ro",
+    "nouveau num(é|e)ro",
+    "j'ai perdu mon (téléphone|telephone|portable)",
+    "it'?s (mom|mum|dad|me),",
+    "i (have )?changed my (phone )?number",
+    "(this is )?my new number",
+    "i lost my phone"
    ]
   }
  },

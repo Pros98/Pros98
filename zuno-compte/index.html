@@ -47,6 +47,11 @@ button.grp{background:#fff}
 .worlds{display:flex;gap:10px;width:100%;margin-top:12px}.world{flex:1;min-height:64px;font-size:22px;font-weight:800}.world.on{background:var(--ink);color:#fff}
 .big{font-size:84px}.pic{display:flex;flex-direction:column;align-items:center;gap:6px}.emo{font-size:96px;line-height:1}.pic b{font-size:34px;letter-spacing:.04em}.blank{display:inline-block;min-width:34px;border-bottom:4px solid var(--ink);color:#e11d74}
 .bigL{font-size:120px;font-weight:900;line-height:1}.seq{display:flex;gap:18px;font-size:96px;font-weight:900}.seq .q{color:#e11d74}
+.ans.pics button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;min-height:110px}.ans.pics span{font-size:52px;line-height:1}.ans.pics b{font-size:20px}
+.sent{font-size:30px;font-weight:800;text-align:center;line-height:1.35;max-width:560px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}.slots span{min-width:54px;height:62px;border-bottom:5px solid var(--ink);font-size:46px;font-weight:900;text-align:center;line-height:62px}.slots span.on{color:#16a34a}.slots.words span{min-width:70px;font-size:24px;height:44px;line-height:44px;padding:0 6px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;margin-top:14px}.tiles button{min-width:72px;min-height:72px;font-size:40px;font-weight:900}.tiles.words button{font-size:22px;min-height:58px;padding:0 14px}.tiles button.no{background:#fecdd3;animation:shk .4s}.tiles button.ok{background:#bbf7d0;opacity:.5}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .ans.abc{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.ans.abc button{font-size:52px;text-transform:none}
 .listen{margin-top:12px;font-size:16px;min-height:44px}
 </style>
@@ -72,32 +77,36 @@ button.grp{background:#fff}
 <div class="bubble" id="say" aria-live="polite"></div>
 <div id="view"></div>
 <p class="parent" data-t="parent">Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil.</p>
-<p class="parent">© 2026 P.A Nation · <a href="../univers/" data-t="more">Autres créations</a></p>
+<p class="parent"><span class="pa-motto" translate="no" style="display:block;font-size:11px;letter-spacing:.12em;font-weight:700;opacity:.85;margin-top:4px">THINK BEYOND. CREATE DIFFERENTLY. BUILD YOUR LEGACY.</span>© 2026 P.A Nation · <a href="../univers/" data-t="more">Autres créations</a></p>
 </main>
 <script>
 {
 /* Zuno Compte — chiffres et lettres. Tout reste sur l'appareil. */
-const T={fr:{title:"Compte",hello:"Salut ! Je suis Zuno. On joue avec les chiffres et les lettres ?",wNum:"Chiffres",wAbc:"Lettres",count:"Compter",countS:"Combien de graines ?",add:"Additionner",addS:"Rassemble les graines",cmp:"Le plus grand",cmpS:"Où y en a-t-il le plus ?",find:"Trouver la lettre",findS:"Écoute et touche",first:"Première lettre",firstS:"Par quelle lettre ça commence ?",caseM:"Grande et petite",caseS:"A va avec a",after:"Et après ?",afterS:"Quelle lettre vient ensuite ?",
+const T={fr:{title:"Compte",hello:"Salut ! Je suis Zuno. On joue avec les chiffres et les lettres ?",wNum:"Chiffres",wAbc:"Lettres",count:"Compter",countS:"Combien de graines ?",add:"Additionner",addS:"Rassemble les graines",cmp:"Le plus grand",cmpS:"Où y en a-t-il le plus ?",find:"Trouver la lettre",findS:"Écoute et touche",first:"Première lettre",firstS:"Par quelle lettre ça commence ?",caseM:"Grande et petite",caseS:"A va avec a",after:"Et après ?",afterS:"Quelle lettre vient ensuite ?",begin:"Le bon mot",beginS:"Quel mot commence par… ?",build:"Écris le mot",buildS:"Mets les lettres dans l'ordre",phrase:"Finis la phrase",phraseS:"Choisis le mot qui manque",order:"Fais une phrase",orderS:"Range les mots",qBegin:l=>`Quel mot commence par la lettre ${l} ?`,qBuild:w=>`Écris le mot ${w}. Touche les lettres dans l'ordre.`,qPhrase:"Quel mot manque dans la phrase ?",qOrder:"Range les mots pour faire une belle phrase.",wrongL:"Pas cette lettre. Écoute bien.",wrongW:"Pas ce mot-là. Réessaie.",spellIs:"Ça s'écrit :",
  a45:"4 – 5 ans",a68:"6 – 8 ans",qCount:"Combien de graines vois-tu ?",qAdd:"Combien en tout ?",qCmp:"Touche le groupe qui en a le plus !",qFind:l=>`Touche la lettre… ${l}.`,qFirst:w=>`${w}. Par quelle lettre commence ce mot ?`,qCase:l=>`Trouve la petite lettre qui va avec le grand ${l}.`,qAfter:l=>`Quelle lettre vient après ${l} ?`,
  good:["Bravo !","Super !","Génial !","Tu es fort !","Parfait !"],retry:"Presque ! Essaie encore.",show:"C'était ",asIn:"comme",end:(n,m)=>`Bravo ! Tu as gagné ${n} étoile${n>1?"s":""} sur ${m} !`,again:"Rejouer",menu:"Accueil",listen:"Réécouter",
  parent:"Pour les parents : sans pub, sans achat, sans compte et sans collecte de données. Tout se passe sur l'appareil. La voix utilise la synthèse vocale de votre appareil.",more:"Autres créations",pathN:"Parcours des chiffres",pathA:"Parcours des lettres",free:"Jeu libre",lvl:"Niveau",need:"Il faut 5 étoiles pour débloquer la suite.",unl:"Niveau suivant débloqué !",nextL:"Niveau suivant",
  nums:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"],
  /* nom des lettres tel qu'on le prononce en français */
  say:{A:"a",B:"bé",C:"cé",D:"dé",E:"e",F:"èf",G:"gé",H:"ache",I:"i",J:"ji",K:"ka",L:"èl",M:"èm",N:"èn",O:"o",P:"pé",Q:"ku",R:"èr",S:"èss",T:"té",U:"u",V:"vé",W:"double vé",X:"ix",Y:"i grec",Z:"zèd"},
+ spellW:[["LIT","🛏️"],["BUS","🚌"],["RIZ","🍚"],["NEZ","👃"],["SAC","🎒"],["ROI","🤴"],["CHAT","🐱"],["LION","🦁"],["LUNE","🌙"],["PAIN","🍞"],["LAIT","🥛"],["LOUP","🐺"],["ROSE","🌹"],["POMME","🍎"],["VACHE","🐄"],["TIGRE","🐯"],["LAPIN","🐰"],["PIANO","🎹"],["ROBOT","🤖"]],
+ phrases:[["Le chat boit du","lait","🥛"],["La vache mange de l'","herbe","🌿"],["La nuit, on voit la","lune","🌙"],["Je dors dans mon","lit","🛏️"],["Le poisson nage dans l'","eau","💧"],["Le singe mange une","banane","🍌"],["Il pleut, je prends mon","parapluie","☂️"],["Le lapin mange une","carotte","🥕"],["Je croque une","pomme","🍎"],["Le bébé boit son","biberon","🍼"],["Le soleil brille dans le","ciel","🌤️"]],
  words:[["A","Abeille","🐝"],["B","Ballon","🎈"],["C","Chat","🐱"],["D","Dauphin","🐬"],["E","Escargot","🐌"],["F","Fraise","🍓"],["G","Girafe","🦒"],["H","Hibou","🦉"],["I","Île","🏝️"],["J","Jus","🧃"],["K","Koala","🐨"],["L","Lion","🦁"],["M","Maison","🏠"],["N","Nuage","☁️"],["O","Orange","🍊"],["P","Pomme","🍎"],["R","Robot","🤖"],["S","Soleil","☀️"],["T","Tortue","🐢"],["U","Usine","🏭"],["V","Vache","🐄"],["Z","Zèbre","🦓"]]},
-en:{title:"Count",hello:"Hi! I'm Zuno. Shall we play with numbers and letters?",wNum:"Numbers",wAbc:"Letters",count:"Count",countS:"How many seeds?",add:"Add up",addS:"Put the seeds together",cmp:"Which is more",cmpS:"Where are there more?",find:"Find the letter",findS:"Listen and tap",first:"First letter",firstS:"Which letter does it start with?",caseM:"Big and small",caseS:"A goes with a",after:"What comes next?",afterS:"Which letter comes next?",
+en:{title:"Count",hello:"Hi! I'm Zuno. Shall we play with numbers and letters?",wNum:"Numbers",wAbc:"Letters",count:"Count",countS:"How many seeds?",add:"Add up",addS:"Put the seeds together",cmp:"Which is more",cmpS:"Where are there more?",find:"Find the letter",findS:"Listen and tap",first:"First letter",firstS:"Which letter does it start with?",caseM:"Big and small",caseS:"A goes with a",after:"What comes next?",afterS:"Which letter comes next?",begin:"The right word",beginS:"Which word starts with… ?",build:"Spell the word",buildS:"Put the letters in order",phrase:"Finish the sentence",phraseS:"Pick the missing word",order:"Make a sentence",orderS:"Put the words in order",qBegin:l=>`Which word starts with the letter ${l}?`,qBuild:w=>`Spell the word ${w}. Tap the letters in order.`,qPhrase:"Which word is missing from the sentence?",qOrder:"Put the words in order to make a nice sentence.",wrongL:"Not that letter. Listen carefully.",wrongW:"Not that word. Try again.",spellIs:"It is spelled:",
  a45:"Ages 4 – 5",a68:"Ages 6 – 8",qCount:"How many seeds can you see?",qAdd:"How many altogether?",qCmp:"Tap the group with more!",qFind:l=>`Tap the letter… ${l}.`,qFirst:w=>`${w}. Which letter does this word start with?`,qCase:l=>`Find the small letter that goes with big ${l}.`,qAfter:l=>`Which letter comes after ${l}?`,
  good:["Well done!","Super!","Great!","You're good!","Perfect!"],retry:"Almost! Try again.",show:"It was ",asIn:"as in",end:(n,m)=>`Well done! You earned ${n} star${n>1?"s":""} out of ${m}!`,again:"Play again",menu:"Home",listen:"Listen again",
  parent:"For parents: no ads, no purchases, no account and no data collection. Everything stays on the device. The voice uses your device's speech synthesis.",more:"More creations",pathN:"Numbers journey",pathA:"Letters journey",free:"Free play",lvl:"Level",need:"You need 5 stars to unlock the next one.",unl:"Next level unlocked!",nextL:"Next level",
  nums:["zero","one","two","three","four","five","six","seven","eight","nine","ten"],
  say:{A:"A",B:"B",C:"C",D:"D",E:"E",F:"F",G:"G",H:"H",I:"I",J:"J",K:"K",L:"L",M:"M",N:"N",O:"O",P:"P",Q:"Q",R:"R",S:"S",T:"T",U:"U",V:"V",W:"W",X:"X",Y:"Y",Z:"Z"},
+ spellW:[["CAT","🐱"],["DOG","🐶"],["SUN","☀️"],["BUS","🚌"],["PIG","🐷"],["BED","🛏️"],["HAT","🎩"],["CUP","☕"],["LION","🦁"],["MOON","🌙"],["FISH","🐟"],["DUCK","🦆"],["CAKE","🎂"],["BOAT","⛵"],["FROG","🐸"],["APPLE","🍎"],["HOUSE","🏠"],["TIGER","🐯"],["ROBOT","🤖"],["PIANO","🎹"],["HORSE","🐴"]],
+ phrases:[["The cat drinks","milk","🥛"],["The cow eats","grass","🌿"],["At night we see the","moon","🌙"],["I sleep in my","bed","🛏️"],["The fish swims in the","water","💧"],["The monkey eats a","banana","🍌"],["It is raining, I take my","umbrella","☂️"],["The rabbit eats a","carrot","🥕"],["I bite into an","apple","🍎"],["The baby drinks from a","bottle","🍼"],["The sun shines in the","sky","🌤️"]],
  words:[["A","Apple","🍎"],["B","Balloon","🎈"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐟"],["G","Giraffe","🦒"],["H","House","🏠"],["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kangaroo","🦘"],["L","Lion","🦁"],["M","Moon","🌙"],["O","Owl","🦉"],["P","Pig","🐷"],["Q","Queen","👸"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Turtle","🐢"],["U","Umbrella","☂️"],["W","Whale","🐳"],["Z","Zebra","🦓"]]}};
 let L=(()=>{try{const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2);if(q)return q==="fr"?"fr":"en"}catch(e){}try{const s=JSON.parse(localStorage.getItem("pa-lang"));if(s==="fr"||s==="en")return s}catch(e){}return (navigator.language||"fr").startsWith("fr")?"fr":"en"})();
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:+v||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let age=ls.get("zc-age",45),voice=true,mode=null,q=0,stars=0,tries=0,cur=null,lvl=-1,world="num",lastQ="";
 const LVN=[["count",3],["count",5],["add",5],["cmp",5],["count",8],["add",7],["cmp",10],["count",10],["add",10],["mix",10]];
-const LVA=[["find","AE"],["find","FJ"],["find","KO"],["find","PT"],["find","UZ"],["first",""],["case","AM"],["case","NZ"],["after",""],["amix",""]];
-const unl={num:Math.max(1,Math.min(10,ls.get("zc-unl",1))),abc:Math.max(1,Math.min(10,ls.get("zc-unl-abc",1)))};
+const LVA=[["find","AE"],["find","FJ"],["find","KO"],["find","PT"],["find","UZ"],["first",""],["case","AM"],["case","NZ"],["after",""],["amix",""],["begin",""],["build",3],["build",4],["phrase",""],["order",""],["wmix",""]];
+const unl={num:Math.max(1,Math.min(10,ls.get("zc-unl",1))),abc:Math.max(1,Math.min(16,ls.get("zc-unl-abc",1)))};
 const NQ=()=>lvl>=0?8:10, LVS=()=>world==="abc"?LVA:LVN;
 const $=id=>document.getElementById(id),view=$("view");
 const COL=["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
@@ -127,7 +136,7 @@ function starBar(){return `<div class="stars" aria-label="${stars}/${NQ()}">${Ar
 function listenBtn(){return `<button type="button" class="listen" data-x="listen" aria-label="${T[L].listen}">🔁 ${T[L].listen}</button>`}
 
 function home(){mode=null;lvl=-1;$("home").hidden=true;mood(true);const t=T[L];$("say").textContent=t.hello;lastQ=t.hello;
-  const map=(LV,key)=>`<div class="lvmap">${LV.map((l,i)=>`<button type="button" class="lvn${i<unl[key]-1?" done":""}" data-w="${key}" data-l="${i}" ${i>=unl[key]?"disabled":""} aria-label="${t.lvl} ${i+1}"><b>${i>=unl[key]?"🔒":i+1}</b><small>${key==="num"?(l[0]==="count"?"🔢":l[0]==="add"?"➕":l[0]==="cmp"?"⚖️":"🎲")+" ≤"+l[1]:(l[0]==="find"?"👂 "+l[1][0]+"–"+l[1][1]:l[0]==="first"?"🍎 A…":l[0]==="case"?"Aa "+l[1][0]+"–"+l[1][1]:l[0]==="after"?"➡️":"🎲")}</small></button>`).join("")}</div>`;
+  const map=(LV,key)=>`<div class="lvmap">${LV.map((l,i)=>`<button type="button" class="lvn${i<unl[key]-1?" done":""}" data-w="${key}" data-l="${i}" ${i>=unl[key]?"disabled":""} aria-label="${t.lvl} ${i+1}"><b>${i>=unl[key]?"🔒":i+1}</b><small>${key==="num"?(l[0]==="count"?"🔢":l[0]==="add"?"➕":l[0]==="cmp"?"⚖️":"🎲")+" ≤"+l[1]:(l[0]==="find"?"👂 "+l[1][0]+"–"+l[1][1]:l[0]==="first"?"🍎 A…":l[0]==="case"?"Aa "+l[1][0]+"–"+l[1][1]:l[0]==="after"?"➡️":l[0]==="begin"?"🔎 Mot":l[0]==="build"?"✏️ "+l[1]+"+":l[0]==="phrase"?"💬 ___":l[0]==="order"?"🧩 Phrase":"🎲")}</small></button>`).join("")}</div>`;
   view.innerHTML=`<div class="worlds"><button type="button" class="world${world==="num"?" on":""}" data-world="num">🔢 ${t.wNum}</button><button type="button" class="world${world==="abc"?" on":""}" data-world="abc">🔤 ${t.wAbc}</button></div>
   ${world==="num"?`<h2 class="ph">🗺️ ${t.pathN}</h2>${map(LVN,"num")}<h2 class="ph">🎈 ${t.free}</h2><div class="modes">
   <button class="mode" type="button" data-m="count"><b>🔢 ${t.count}</b><small>${t.countS}</small></button>
@@ -137,13 +146,17 @@ function home(){mode=null;lvl=-1;$("home").hidden=true;mood(true);const t=T[L];$
   <button class="mode" type="button" data-m="find"><b>👂 ${t.find}</b><small>${t.findS}</small></button>
   <button class="mode" type="button" data-m="first"><b>🍎 ${t.first}</b><small>${t.firstS}</small></button>
   <button class="mode" type="button" data-m="case"><b>🔠 ${t.caseM}</b><small>${t.caseS}</small></button>
-  <button class="mode" type="button" data-m="after"><b>➡️ ${t.after}</b><small>${t.afterS}</small></button></div>`}
+  <button class="mode" type="button" data-m="after"><b>➡️ ${t.after}</b><small>${t.afterS}</small></button>
+  <button class="mode" type="button" data-m="begin"><b>🔎 ${t.begin}</b><small>${t.beginS}</small></button>
+  <button class="mode" type="button" data-m="build"><b>✏️ ${t.build}</b><small>${t.buildS}</small></button>
+  <button class="mode" type="button" data-m="phrase"><b>💬 ${t.phrase}</b><small>${t.phraseS}</small></button>
+  <button class="mode" type="button" data-m="order"><b>🧩 ${t.order}</b><small>${t.orderS}</small></button></div>`}
   <div class="age" role="group"><button type="button" data-a="45" class="${age===45?"on":""}">${t.a45}</button><button type="button" data-a="68" class="${age===68?"on":""}">${t.a68}</button></div>`;}
 function start(m,l){lvl=l===undefined?-1:l;mode=m;q=0;stars=0;$("home").hidden=false;next();}
 function ansRow(vals,big){return `<div class="ans${big?" abc":""}">${vals.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>`}
 function next(){if(q>=NQ())return end();q++;tries=0;const t=T[L];
   let m=mode;const lv=lvl>=0?LVS()[lvl]:null;
-  if(lv){m=lv[0];if(m==="mix")m=["count","add","cmp"][rnd(0,2)];if(m==="amix")m=["find","first","case","after"][rnd(0,3)]}
+  if(lv){m=lv[0];if(m==="mix")m=["count","add","cmp"][rnd(0,2)];if(m==="amix")m=["find","first","case","after"][rnd(0,3)];if(m==="wmix")m=["begin","build","phrase","order"][rnd(0,3)]}
   if(["count","add","cmp"].includes(m)){const max=lv?lv[1]:age===45?5:10;
    if(m==="count"){const n=rnd(1,max);cur={ans:n,m};say(t.qCount);view.innerHTML=`<div class="stage"><div class="grp">${group(n,COL[rnd(0,4)])}</div></div>${ansRow(choices(n,max))}${starBar()}${listenBtn()}`;}
    else if(m==="add"){const a=rnd(1,max-1),b=rnd(1,max-a);cur={ans:a+b,m};say(t.qAdd);view.innerHTML=`<div class="stage"><div class="grp">${group(a,COL[0])}</div><span class="op">+</span><div class="grp">${group(b,COL[3])}</div></div>${ansRow(choices(a+b,max))}${starBar()}${listenBtn()}`;}
@@ -152,11 +165,32 @@ function next(){if(q>=NQ())return end();q++;tries=0;const t=T[L];
   /* lettres */
   const range=lv&&lv[1]?ABC.slice(ABC.indexOf(lv[1][0]),ABC.indexOf(lv[1][1])+1):(age===45?"ABCDEFGHIJKLM":ABC);
   const nCh=age===45&&!lv?3:4;
+  if(m==="begin"){const ws=shuffle(t.words.slice());const tg=ws[0];const others=ws.filter(w=>w[0]!==tg[0]).slice(0,nCh-1);const opts=shuffle([tg,...others]);cur={ans:tg[1],m,w:tg};
+   say(t.qBegin(tg[0]),t.qBegin(t.say[tg[0]]));view.innerHTML=`<div class="stage"><div class="bigL">${tg[0]}</div></div><div class="ans pics">${opts.map(w=>`<button type="button" data-v="${w[1]}"><span>${w[2]}</span><b>${w[1]}</b></button>`).join("")}</div>${starBar()}${listenBtn()}`;return}
+  if(m==="build"||m==="order"){let units,pic,full,spoken;
+   if(m==="build"){const minL=lv?lv[1]:age===45?3:4;const pool=t.spellW.filter(w=>minL>=4?w[0].length>=4:w[0].length===3);const w=pool[rnd(0,pool.length-1)];units=w[0].split("");pic=w[1];full=w[0];spoken=w[0].toLowerCase();
+    const extra=age===68||(lv&&lv[1]>=4)?letterChoices(ABC[rnd(0,25)],ABC.split("").filter(c=>!units.includes(c)),1):[];cur={m,units,pos:0,full,spoken,pic,tiles:shuffle(units.concat(extra))};say(t.qBuild(full),t.qBuild(spoken));}
+   else{const ph=t.phrases[rnd(0,t.phrases.length-1)];full=(ph[0]+(ph[0].endsWith("'")?"":" ")+ph[1]+".");units=full.replace(/' /g,"'").split(" ");pic=ph[2];spoken=full;cur={m,units,pos:0,full,spoken,pic,tiles:shuffle(units.slice())};say(t.qOrder);}
+   lastQ=m==="build"?t.qBuild(spoken):t.qOrder;drawBuild();return}
+  if(m==="phrase"){const ph=t.phrases[rnd(0,t.phrases.length-1)];const others=shuffle(t.phrases.filter(x=>x!==ph)).slice(0,2);const opts=shuffle([ph,...others]);cur={ans:ph[1],m,ph};
+   const sent=ph[0]+(ph[0].endsWith("'")?"":" ");say(t.qPhrase,t.qPhrase+" "+ph[0]+" … ");view.innerHTML=`<div class="stage"><div class="sent">${sent}<span class="blank">?</span>.</div></div><div class="ans pics">${opts.map(o=>`<button type="button" data-v="${o[1]}"><span>${o[2]}</span><b>${o[1]}</b></button>`).join("")}</div>${starBar()}${listenBtn()}`;return}
   if(m==="find"){const L1=range[rnd(0,range.length-1)];cur={ans:L1,m};const sp=t.say[L1];say(t.qFind(L1),t.qFind(sp));view.innerHTML=`<div class="stage"><div class="big">👂</div></div>${ansRow(letterChoices(L1,range.split(""),nCh),1)}${starBar()}${listenBtn()}`;}
   else if(m==="first"){const w=t.words[rnd(0,t.words.length-1)];cur={ans:w[0],m,w};const pool=t.words.map(x=>x[0]);say(t.qFirst(w[1]));view.innerHTML=`<div class="stage"><div class="pic"><span class="emo">${w[2]}</span><b><span class="blank">?</span>${w[1].slice(1)}</b></div></div>${ansRow(letterChoices(w[0],pool,nCh),1)}${starBar()}${listenBtn()}`;}
   else if(m==="case"){const L1=range[rnd(0,range.length-1)];cur={ans:L1.toLowerCase(),m};say(t.qCase(L1),t.qCase(t.say[L1]));view.innerHTML=`<div class="stage"><div class="bigL">${L1}</div></div>${ansRow(letterChoices(L1.toLowerCase(),range.toLowerCase().split(""),nCh),1)}${starBar()}${listenBtn()}`;}
   else{const i=rnd(0,24),L1=ABC[i];cur={ans:ABC[i+1],m};say(t.qAfter(L1),t.qAfter(t.say[L1]));view.innerHTML=`<div class="stage"><div class="seq"><span>${L1}</span><span class="q">?</span></div></div>${ansRow(letterChoices(ABC[i+1],ABC.slice(Math.max(0,i-3),i+5).split(""),nCh),1)}${starBar()}${listenBtn()}`;}
 }
+function drawBuild(){const c=cur;view.innerHTML=`<div class="stage" style="flex-direction:column"><div class="emo">${c.pic}</div><div class="slots${c.m==="order"?" words":""}">${c.units.map((u,i)=>`<span class="${i<c.pos?"on":""}">${i<c.pos?u:""}</span>`).join("")}</div></div><div class="tiles${c.m==="order"?" words":""}">${c.tiles.map((u,i)=>`<button type="button" data-k="${i}"${c.used&&c.used[i]?" disabled class=\"ok\"":""}>${u}</button>`).join("")}</div>${starBar()}${listenBtn()}`}
+function tile(b,i){const t=T[L],c=cur;c.used=c.used||[];const u=c.tiles[i];
+  if(u===c.units[c.pos]){c.used[i]=1;c.pos++;if(c.m==="build")speak(t.say[u]);
+   if(c.pos>=c.units.length){if(tries===0)stars++;mood(true);drawBuild();view.querySelectorAll("button:not(.listen)").forEach(x=>x.disabled=true);const g=t.good[rnd(0,4)];$("say").textContent=g+" "+c.full;
+    if(c.m==="build")spell(c.units,g,c.spoken);else speak(g+" "+c.spoken);setTimeout(next,c.m==="build"?3400:2600);}
+   else drawBuild()}
+  else{tries++;mood(false);b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500);$("say").textContent=c.m==="build"?t.wrongL:t.wrongW;speak(c.m==="build"?t.wrongL+" "+c.spoken:t.wrongW)}
+  const sb=view.querySelector(".stars");if(sb)sb.outerHTML=starBar();}
+/* épeler lentement et bien articuler : une lettre à la fois, puis le mot entier */
+function spell(units,pre,word){if(!voice||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const v=bestVoice(),t=T[L];
+  const q=[[pre,.84],[t.spellIs,.84],...units.map(u=>[t.say[u]+".",.62]),[word+" !",.74]];
+  q.forEach(([x,r])=>{const u=new SpeechSynthesisUtterance(x);u.lang=L==="fr"?"fr-FR":"en-US";if(v)u.voice=v;u.rate=r;u.pitch=1.08;speechSynthesis.speak(u)})}catch(e){}}
 function answer(btn,val){const t=T[L];if(btn.classList.contains("no")||btn.classList.contains("ok"))return;
   const right=String(val)===String(cur.ans);
   if(right){btn.classList.add("ok");if(tries===0)stars++;mood(true);let extra="";
@@ -164,16 +198,18 @@ function answer(btn,val){const t=T[L];if(btn.classList.contains("no")||btn.class
     else if(cur.m==="find"||cur.m==="after")extra=" "+t.say[cur.ans];
     else if(cur.m==="case")extra=" "+t.say[cur.ans.toUpperCase()];
     else if(cur.m==="first")extra=` ${t.say[cur.ans]}, ${t.asIn} ${cur.w[1]}.`;
+    else if(cur.m==="begin")extra=` ${cur.w[1]} ${L==="fr"?"commence par":"starts with"} ${t.say[cur.w[0]]}.`;
+    else if(cur.m==="phrase")extra=" "+cur.ph[0]+" "+cur.ph[1]+".";
     const g=t.good[rnd(0,4)];$("say").textContent=g+(cur.m==="cmp"?"":" "+(cur.m==="first"?cur.ans+" — "+cur.w[1]:cur.m==="count"||cur.m==="add"?cur.ans:cur.ans));speak(g+extra);
     view.querySelectorAll("button:not(.listen)").forEach(b=>b.disabled=true);setTimeout(next,1700);}
   else{btn.classList.add("no");tries++;mood(false);
     if(tries>=2){const okb=cur.m==="cmp"?view.querySelector(`[data-g="${cur.ans}"]`):view.querySelector(`[data-v="${cur.ans}"]`);okb.classList.add("ok");
-      const sp=cur.m==="cmp"?"":cur.m==="count"||cur.m==="add"?t.nums[cur.ans]:cur.m==="case"?t.say[cur.ans.toUpperCase()]:t.say[cur.ans];$("say").textContent=t.show+(cur.m==="cmp"?"":cur.ans);speak(t.show+sp);
+      const sp=cur.m==="cmp"?"":cur.m==="begin"||cur.m==="phrase"?cur.ans:cur.m==="count"||cur.m==="add"?t.nums[cur.ans]:cur.m==="case"?t.say[cur.ans.toUpperCase()]:t.say[cur.ans];$("say").textContent=t.show+(cur.m==="cmp"?"":cur.ans);speak(t.show+sp);
       view.querySelectorAll("button:not(.listen)").forEach(b=>b.disabled=true);setTimeout(next,2000);}
     else{$("say").textContent=t.retry;speak(t.retry)}}
   const sb=view.querySelector(".stars");if(sb)sb.outerHTML=starBar();}
 function end(){const t=T[L];mood(true);let extra="",nxt="";
-  if(lvl>=0){const key=world==="abc"?"abc":"num";if(stars>=5){if(lvl+1>=unl[key]&&lvl<9){unl[key]=lvl+2;ls.set(key==="abc"?"zc-unl-abc":"zc-unl",unl[key]);extra=t.unl}if(lvl<9)nxt=`<button type="button" data-x="nextL">⏭️ ${t.nextL}</button>`}else extra=t.need}
+  if(lvl>=0){const key=world==="abc"?"abc":"num";const LAST=LVS().length-1;if(stars>=5){if(lvl+1>=unl[key]&&lvl<LAST){unl[key]=lvl+2;ls.set(key==="abc"?"zc-unl-abc":"zc-unl",unl[key]);extra=t.unl}if(lvl<LAST)nxt=`<button type="button" data-x="nextL">⏭️ ${t.nextL}</button>`}else extra=t.need}
   const msg=t.end(stars,NQ())+(extra?" "+extra:"");say(msg);
   view.innerHTML=`<div class="stage" style="flex-direction:column">${starBar()}<div class="age">${nxt}<button type="button" data-x="again">🔁 ${t.again}</button><button type="button" data-x="menu">🏠 ${t.menu}</button></div></div>`;}
 view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -182,6 +218,7 @@ view.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
   else if(b.dataset.m)start(b.dataset.m);
   else if(b.dataset.a){age=+b.dataset.a;ls.set("zc-age",age);home();}
   else if(b.dataset.x==="listen")speak(lastQ);
+  else if(b.dataset.k!==undefined)tile(b,+b.dataset.k);
   else if(b.dataset.v!==undefined)answer(b,b.dataset.v);else if(b.dataset.g!==undefined)answer(b,+b.dataset.g);
   else if(b.dataset.x==="again")lvl>=0?start(LVS()[lvl][0],lvl):start(mode);else if(b.dataset.x==="nextL")start(LVS()[lvl+1][0],lvl+1);
   else if(b.dataset.x==="menu")home();});

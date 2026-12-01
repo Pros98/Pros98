@@ -216,6 +216,86 @@
     "urgency",
     "secrecy"
    ]
+  },
+  {
+   "in": "Postes Canada : votre colis est retenu. Payez 2,99 $ de frais de livraison ici : postes-canada-livraison.top",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Bonjour, c'est maman, j'ai changé de numéro. Peux-tu m'envoyer 500 $ par virement Interac ? C'est urgent, je t'explique plus tard.",
+   "level": "danger",
+   "urls": 0
+  },
+  {
+   "in": "Rappel : votre rendez-vous à la clinique est demain à 10 h. Pour annuler, appelez la clinique au numéro habituel.",
+   "level": "faible",
+   "urls": 0
+  },
+  {
+   "in": "ARC : vous avez droit à un remboursement de 480 $. Réclamez-le en entrant vos coordonnées bancaires sur arc-remboursement.com",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Courriel de votre fournisseur : « Nous avons changé de banque. Payez désormais nos factures sur ce nouveau compte. »",
+   "level": "danger",
+   "urls": 0
+  },
+  {
+   "in": "Netflix : votre paiement a échoué. Mettez à jour votre carte sous 24 h : netfIix-support.com",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Votre code de vérification est 482913. Ne le communiquez à personne. (Vous venez de vous connecter.)",
+   "level": "prudence",
+   "urls": 0
+  },
+  {
+   "in": "Un inconnu sur Instagram vous promet de doubler votre argent en cryptomonnaie en 48 heures, « garanti ».",
+   "level": "danger",
+   "urls": 0
+  },
+  {
+   "in": "Canada Post: your parcel is on hold. Pay the $2.99 delivery fee here: canadapost-delivery.top",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Hi, it's mom, I changed my number. Can you send me $500 by Interac e-Transfer? It's urgent, I'll explain later.",
+   "level": "danger",
+   "urls": 0
+  },
+  {
+   "in": "Reminder: your clinic appointment is tomorrow at 10 a.m. To cancel, call the clinic at the usual number.",
+   "level": "faible",
+   "urls": 0
+  },
+  {
+   "in": "CRA: you are entitled to a $480 refund. Claim it by entering your banking details at cra-refund.com",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Email from your supplier: “We changed banks. From now on, please pay our invoices into this new account.”",
+   "level": "danger",
+   "urls": 0
+  },
+  {
+   "in": "Netflix: your payment failed. Update your card within 24 hours: netfIix-support.com",
+   "level": "danger",
+   "urls": 1
+  },
+  {
+   "in": "Your verification code is 482913. Do not share it with anyone. (You just signed in.)",
+   "level": "prudence",
+   "urls": 0
+  },
+  {
+   "in": "A stranger on Instagram promises to double your money in crypto within 48 hours, “guaranteed”.",
+   "level": "danger",
+   "urls": 0
   }
  ]
 }

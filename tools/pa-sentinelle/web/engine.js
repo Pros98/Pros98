@@ -304,7 +304,7 @@ const Sentinelle = (function () {
     const sum = rep.signals.reduce((a, s) => a + s.weight, 0);
     const codes = new Set(rep.signals.map((s) => s.code));
     const sens = codes.has("credentials") || codes.has("payment");
-    const ctx = ["urgency", "authority", "account_problem", "too_good", "wrong_number"].some((c) => codes.has(c));
+    const ctx = ["urgency", "authority", "account_problem", "too_good", "wrong_number", "family_impersonation", "bank_change"].some((c) => codes.has(c));
     const bonus = sens && (ctx || urlMax >= 25) ? R.bonus_combo : 0;
     rep.score = Math.min(100, urlMax + sum + bonus);
     rep.level = lvl(rep.score);

@@ -440,7 +440,7 @@ def analyze_message(text: str) -> MessageReport:
     sig_sum = sum(s.weight for s in rep.signals)
     codes = {s.code for s in rep.signals}
     bonus = 0
-    if codes & {"credentials", "payment"} and (codes & {"urgency", "authority", "account_problem", "too_good", "wrong_number"} or url_max >= 25):
+    if codes & {"credentials", "payment"} and (codes & {"urgency", "authority", "account_problem", "too_good", "wrong_number", "family_impersonation", "bank_change"} or url_max >= 25):
         bonus = load_rules()["bonus_combo"]  # combinaison typique d'une arnaque : pression + demande sensible
     rep.score = min(100, url_max + sig_sum + bonus)
     rep.level = level_for(rep.score)
