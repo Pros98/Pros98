@@ -19,18 +19,18 @@ const T = {
     you: 'Toi', cpu: 'Ordinateur', p1: 'Joueur 1', p2: 'Joueur 2', yourTurn: 'À toi de jouer', thinking: 'Réflexion…',
     turnOf: 'Au tour de ', win: 'Victoire ! 🎉', lose: "L'ordinateur gagne", draw: 'Match nul', wins: ' gagne ! 🎉',
     cap: 'Prise de ', seeds: ' graines', lvlWin: 'Niveau réussi ! ⭐', lvlLose: 'Presque ! Essaie encore.', next: 'Niveau suivant',
-    retry: 'Rejouer', again: 'Nouvelle partie', toMenu: 'Menu', allDone: 'Tu as conquis tout le village ! 👑',
+    retry: 'Rejouer', again: 'Nouvelle partie', toMenu: 'Menu', allDone: 'Du Gontougo au trône de Bouna, tu as conquis toute la route ! 👑',
     level: 'Niveau', locked: 'Verrouillé', sndOn: 'Son activé', sndOff: 'Son coupé',
-    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou"],
-    opp: ["Nanan Adjoumani", "Koffi", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Tanti Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé"],
-    title: ["Chef abron d'Amanvi", "Le malin du marché", "La reine des semailles rapides", "Le pêcheur patient", "Le planteur d'igname", "Le conteur", "Le jeune champion de l'école", "La tantie du maquis", "Le sage forgeron", "La tisserande", "Le gardien des traditions", "Le Grand Maître du Gontougo"],
-    story: ["Chef issu du royaume abron, c'est le meilleur joueur d'Amanvi. Il accueille chaque visiteur par une partie.", "Commerçant rusé, il compte plus vite que tout le monde et ne laisse jamais passer une bonne affaire.", "Elle sème si vite qu'on voit à peine ses mains. Gare à ceux qui la croient distraite !", "Au bord de l'eau, il a appris à attendre le bon moment. Il ne se presse jamais.", "Ses champs d'igname sont les plus beaux de Sandégué : il prépare ses coups comme ses récoltes, longtemps à l'avance.", "Il raconte une histoire à chaque coup… pendant que ses graines avancent en silence.", "Premier de sa classe, il rêve de battre tous les anciens du Gontougo.", "Dans son maquis, rien n'est gratuit : chaque graine se paie ! Elle ne fait jamais crédit.", "Au rythme de son marteau, il réfléchit longtemps et frappe juste.", "Elle tisse ses coups comme ses pagnes : fil après fil, sans un seul faux pas.", "Il connaît toutes les règles anciennes et ne pardonne aucune erreur.", "Le dernier défi : le plus fort joueur de toute la région. Seuls les vrais champions l'ont battu."],
-    trait: ["Patient : idéal pour apprendre.", "Gourmand : il prend toujours la plus grosse prise du moment.", "Rapide : elle joue presque sans attendre.", "Prudent : il garde ses graines à l'abri.", "Prévoyant : il voit 3 coups à l'avance.", "Bavard : il commente toute la partie.", "Ambitieux : il attaque sans relâche.", "Dure en affaires : elle ne rate aucune prise.", "Réfléchi : il prend son temps pour frapper fort.", "Précise : presque aucune erreur.", "Redoutable : il calcule très loin.", "Le plus fort : il calcule le plus loin de tous."],
-    fact: ["Amanvi, terre du royaume abron, a donné au pays un grand serviteur : le ministre d'État Kobenan Kouassi Adjoumani, né ici en 1963. Un clin d'œil d'Amanvi à l'un de ses fils.", "Chez les Akan, Kofi (Koffi) est le prénom donné à un garçon né un vendredi.", "Akua (Akoua) est un prénom akan donné à une fille née un mercredi.", "Gouméré, aussi appelée Gombélé, est une sous-préfecture du département de Bondoukou.", "Les Akan du Ghana, de Côte d'Ivoire et du Togo donnent souvent un prénom selon le jour et l'ordre de naissance.", "Chez les Fanti du Ghana, un garçon né un mardi s'appelle Kobena.", "Kwaku (Kouakou) est, chez les Akan, le prénom d'un garçon né un mercredi.", "Amanvi et Tabagne sont voisins : Tabagne se trouve à environ 8 km à l'est d'Amanvi.", "Dans la commune de Tanda, les poissons sacrés de Bokoré font partie des sites visités lors du Festival du Zanzan. Amanvi, elle, est une sous-préfecture du département de Tanda.", "La mosquée de style soudanais de Sorobango fait partie des huit mosquées du Nord ivoirien inscrites au patrimoine mondial de l'UNESCO en 2021.", "Hérébo, village de la sous-préfecture de Gouméré, se trouve à environ 9 km d'Amanvi.", "Surnommée « la ville aux mille mosquées », Bondoukou (à environ 420 km au nord-est d'Abidjan) abrite notamment la maison de l'explorateur Binger et le Musée des Arts et des Traditions."],
+    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou", "Nassian", "Téhini", "Bouna"],
+    opp: ["Nanan Adjoumani", "Adingra", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Tanti Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé", "Sié", "Palé", "Nanan Bounkani"],
+    title: ["Chef abron d'Amanvi", "Le malin du marché", "La reine des semailles rapides", "Le pêcheur patient", "Le planteur d'igname", "Le conteur", "Le jeune champion de l'école", "La tantie du maquis", "Le sage forgeron", "La tisserande", "Le gardien des traditions", "Le Grand Maître du Gontougo", "Le pisteur de la Comoé", "Le veilleur du parc", "Le roi koulango de Bouna"],
+    story: ["Chef issu du royaume abron, c'est le meilleur joueur d'Amanvi. Il accueille chaque visiteur par une partie.", "Commerçant rusé, il compte plus vite que tout le monde et ne laisse jamais passer une bonne affaire.", "Elle sème si vite qu'on voit à peine ses mains. Gare à ceux qui la croient distraite !", "Au bord de l'eau, il a appris à attendre le bon moment. Il ne se presse jamais.", "Ses champs d'igname sont les plus beaux de Sandégué : il prépare ses coups comme ses récoltes, longtemps à l'avance.", "Il raconte une histoire à chaque coup… pendant que ses graines avancent en silence.", "Premier de sa classe, il rêve de battre tous les anciens du Gontougo.", "Dans son maquis, rien n'est gratuit : chaque graine se paie ! Elle ne fait jamais crédit.", "Au rythme de son marteau, il réfléchit longtemps et frappe juste.", "Elle tisse ses coups comme ses pagnes : fil après fil, sans un seul faux pas.", "Il connaît toutes les règles anciennes et ne pardonne aucune erreur.", "Le plus fort joueur de tout le Gontougo. Le vaincre ouvre la route du Nord, vers le royaume de Bouna.", "À la lisière du parc de la Comoé, il lit le jeu comme les traces des animaux sur le sable.", "Gardien de la grande savane, il protège les éléphants et ne laisse passer aucune graine sans la compter.", "Sur le trône du plus ancien royaume du pays, le maître de Bouna attend les champions. Le vaincre, c'est entrer dans la légende."],
+    trait: ["Patient : idéal pour apprendre.", "Gourmand : il prend toujours la plus grosse prise du moment.", "Rapide : elle joue presque sans attendre.", "Prudent : il garde ses graines à l'abri.", "Prévoyant : il voit 3 coups à l'avance.", "Bavard : il commente toute la partie.", "Ambitieux : il attaque sans relâche.", "Dure en affaires : elle ne rate aucune prise.", "Réfléchi : il prend son temps pour frapper fort.", "Précise : presque aucune erreur.", "Redoutable : il calcule très loin.", "Le plus fort : il calcule le plus loin de tous.", "Pisteur : il anticipe chacun de tes coups.", "Infranchissable : il défend ses graines comme un rempart.", "Légendaire : il calcule plus loin que tous les maîtres."],
+    fact: ["Amanvi, terre du royaume abron, a donné au pays un grand serviteur : le ministre d'État Kobenan Kouassi Adjoumani, né ici en 1963. Un clin d'œil d'Amanvi à l'un de ses fils.", "Selon la tradition, les symboles adinkra portent le nom du roi gyaman Nana Kofi Adinkra ; chez les Abron de Bondoukou, Adingra reste un nom de la lignée royale.", "Akua (Akoua) est un prénom akan donné à une fille née un mercredi.", "Gouméré, aussi appelée Gombélé, est une sous-préfecture du département de Bondoukou.", "Les Akan du Ghana, de Côte d'Ivoire et du Togo donnent souvent un prénom selon le jour et l'ordre de naissance.", "Chez les Fanti du Ghana, un garçon né un mardi s'appelle Kobena.", "Kwaku (Kouakou) est, chez les Akan, le prénom d'un garçon né un mercredi.", "Amanvi et Tabagne sont voisins : Tabagne se trouve à environ 8 km à l'est d'Amanvi.", "Dans la commune de Tanda, les poissons sacrés de Bokoré font partie des sites visités lors du Festival du Zanzan. Amanvi, elle, est une sous-préfecture du département de Tanda.", "La mosquée de style soudanais de Sorobango fait partie des huit mosquées du Nord ivoirien inscrites au patrimoine mondial de l'UNESCO en 2021.", "Hérébo, village de la sous-préfecture de Gouméré, se trouve à environ 9 km d'Amanvi.", "Surnommée « la ville aux mille mosquées », Bondoukou (à environ 420 km au nord-est d'Abidjan) abrite notamment la maison de l'explorateur Binger et le Musée des Arts et des Traditions.", "Nassian est l'un des quatre départements de la région du Bounkani, aux portes du parc national de la Comoé.", "Le parc national de la Comoé, à cheval sur le Bounkani, est la plus grande aire protégée de Côte d'Ivoire et un site du patrimoine mondial de l'UNESCO.", "Bouna est la capitale historique du royaume koulango, reconnu comme le plus ancien royaume de Côte d'Ivoire : il a fêté ses 400 ans en 2024. La ville est le berceau du peuple koulango."],
     greet: 'Bonjour, viens jouer avec moi !', challenge: 'Défi', legend: 'Personnages imaginaires inspirés des prénoms et de la région ; les faits culturels sont vérifiés.', face: 'Affronter', factT: 'Le saviez-vous ?', traitT: 'Particularité',
     friend: 'Ton ami', onlineT: 'En ligne avec un ami', create: 'Créer une partie', join: 'Rejoindre', codeL: 'Code à 6 chiffres', yourCode: 'Ton code de partie', waiting: "En attente de ton ami… Donne-lui ce code.", share: 'Partager le lien', copied: 'Lien copié', connecting: 'Connexion…', connected: 'Ami connecté ! La partie commence.', lost: "Ton ami s'est déconnecté.", badCode: 'Code introuvable ou partie déjà pleine.', netErr: 'Connexion impossible pour le moment. Vérifie Internet et réessaie.', friendTurn: 'Au tour de ton ami', youWin: 'Tu gagnes ! 🎉', friendWins: 'Ton ami gagne', cancel: 'Annuler', onlineNote: 'Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.',
     welcome: 'Bienvenue à', hint: 'Conseil', hintT: "Conseil de l'ancien", tapAgain: 'Touche encore pour jouer', lands: 'Dernière graine', willCap: 'Prise : +',
-    opts: 'Réglages', preview: 'Aperçu du coup', on: 'Oui', off: 'Non', amb: 'Ambiance', auto: 'Auto', day: 'Jour', night: 'Nuit', freePlace: 'Bondoukou',
+    opts: 'Réglages', preview: 'Aperçu du coup', on: 'Oui', off: 'Non', amb: 'Ambiance', auto: 'Auto', day: 'Jour', night: 'Nuit', freePlace: 'Bondoukou', music: 'Musique',
     rules: ["Chaque joueur a 6 trous (toi : la rangée de ton côté). On commence avec 4 graines par trou.",
       "Choisis un de tes trous : ses graines sont semées une à une dans le sens inverse des aiguilles d'une montre.",
       "Si la dernière graine tombe chez l'adversaire et fait 2 ou 3 graines, tu les prends, ainsi que les trous adverses précédents qui font 2 ou 3.",
@@ -47,18 +47,18 @@ const T = {
     you: 'You', cpu: 'Computer', p1: 'Player 1', p2: 'Player 2', yourTurn: 'Your turn', thinking: 'Thinking…',
     turnOf: 'Turn: ', win: 'You win! 🎉', lose: 'The computer wins', draw: 'Draw', wins: ' wins! 🎉',
     cap: 'Captured ', seeds: ' seeds', lvlWin: 'Level complete! ⭐', lvlLose: 'So close! Try again.', next: 'Next level',
-    retry: 'Play again', again: 'New game', toMenu: 'Menu', allDone: 'You conquered the whole village! 👑',
+    retry: 'Play again', again: 'New game', toMenu: 'Menu', allDone: 'From Gontougo to the throne of Bouna, you conquered the whole road! 👑',
     level: 'Level', locked: 'Locked', sndOn: 'Sound on', sndOff: 'Sound off',
-    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou"],
-    opp: ["Nanan Adjoumani", "Koffi", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Auntie Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé"],
-    title: ["Abron chief of Amanvi", "The market trickster", "The queen of fast sowing", "The patient fisherman", "The yam farmer", "The storyteller", "The young school champion", "The maquis auntie", "The wise blacksmith", "The weaver", "The keeper of traditions", "The Grand Master of Gontougo"],
-    story: ["An Abron chief, the best player in Amanvi. He welcomes every visitor with a game.", "A crafty trader, he counts faster than anyone and never misses a good deal.", "She sows so fast you can barely see her hands. Beware if you think she's distracted!", "By the water, he learned to wait for the right moment. He never hurries.", "His yam fields are the finest in Sandégué: he plans his moves like his harvests, long in advance.", "He tells a story with every move… while his seeds advance in silence.", "Top of his class, he dreams of beating every elder in Gontougo.", "In her maquis nothing is free: every seed has a price! She never gives credit.", "To the beat of his hammer, he thinks long and strikes true.", "She weaves her moves like her cloth: thread by thread, without a single slip.", "He knows every old rule and forgives no mistake.", "The final challenge: the strongest player in the whole region. Only true champions have beaten him."],
-    trait: ["Patient: perfect for learning.", "Greedy: always takes the biggest capture available.", "Fast: plays almost without waiting.", "Careful: keeps his seeds safe.", "Far-sighted: sees 3 moves ahead.", "Chatty: comments on the whole game.", "Ambitious: attacks relentlessly.", "Tough bargainer: never misses a capture.", "Thoughtful: takes his time to strike hard.", "Precise: almost no mistakes.", "Formidable: calculates very far ahead.", "The strongest: calculates further than anyone."],
-    fact: ["Amanvi, land of the Abron kingdom, gave the country a great public servant: Minister of State Kobenan Kouassi Adjoumani, born here in 1963. A nod from Amanvi to one of its sons.", "Among the Akan, Kofi (Koffi) is the name given to a boy born on a Friday.", "Akua (Akoua) is an Akan name given to a girl born on a Wednesday.", "Gouméré, also called Gombélé, is a sub-prefecture of the Bondoukou department.", "The Akan of Ghana, Côte d'Ivoire and Togo often name children after the day and order of their birth.", "Among the Fante of Ghana, a boy born on a Tuesday is named Kobena.", "Among the Akan, Kwaku (Kouakou) is the name of a boy born on a Wednesday.", "Amanvi and Tabagne are neighbours: Tabagne lies about 8 km east of Amanvi.", "In the Tanda commune, the sacred fish of Bokoré are among the sites visited during the Zanzan Festival. Amanvi is a sub-prefecture of the Tanda department.", "The Sudanese-style mosque of Sorobango is one of the eight mosques of northern Côte d'Ivoire inscribed on the UNESCO World Heritage List in 2021.", "Hérébo, a village of the Gouméré sub-prefecture, lies about 9 km from Amanvi.", "Nicknamed “the city of a thousand mosques”, Bondoukou (about 420 km north-east of Abidjan) is home to explorer Binger's house and the Museum of Arts and Traditions."],
+    lv: ["Amanvi", "Tabagne", "Hérébo", "Gouméré", "Sandégué", "Transua", "Assuéfry", "Koun-Fao", "Tanda", "Sorobango", "Laoudi-Ba", "Bondoukou", "Nassian", "Téhini", "Bouna"],
+    opp: ["Nanan Adjoumani", "Adingra", "Akoua", "Kouakou", "Kouadio", "Kobenan", "Kouassi", "Auntie Akishi", "Kouman", "Ama", "Yao", "Nanan Kouamé", "Sié", "Palé", "Nanan Bounkani"],
+    title: ["Abron chief of Amanvi", "The market trickster", "The queen of fast sowing", "The patient fisherman", "The yam farmer", "The storyteller", "The young school champion", "The maquis auntie", "The wise blacksmith", "The weaver", "The keeper of traditions", "The Grand Master of Gontougo", "The Comoé tracker", "The park watchman", "The Koulango king of Bouna"],
+    story: ["An Abron chief, the best player in Amanvi. He welcomes every visitor with a game.", "A crafty trader, he counts faster than anyone and never misses a good deal.", "She sows so fast you can barely see her hands. Beware if you think she's distracted!", "By the water, he learned to wait for the right moment. He never hurries.", "His yam fields are the finest in Sandégué: he plans his moves like his harvests, long in advance.", "He tells a story with every move… while his seeds advance in silence.", "Top of his class, he dreams of beating every elder in Gontougo.", "In her maquis nothing is free: every seed has a price! She never gives credit.", "To the beat of his hammer, he thinks long and strikes true.", "She weaves her moves like her cloth: thread by thread, without a single slip.", "He knows every old rule and forgives no mistake.", "The strongest player in all Gontougo. Beating him opens the road north, to the kingdom of Bouna.", "At the edge of Comoé park, he reads the game like animal tracks in the sand.", "Guardian of the great savanna, he protects the elephants and lets no seed pass uncounted.", "On the throne of the country's oldest kingdom, the master of Bouna awaits champions. To beat him is to enter legend."],
+    trait: ["Patient: perfect for learning.", "Greedy: always takes the biggest capture available.", "Fast: plays almost without waiting.", "Careful: keeps his seeds safe.", "Far-sighted: sees 3 moves ahead.", "Chatty: comments on the whole game.", "Ambitious: attacks relentlessly.", "Tough bargainer: never misses a capture.", "Thoughtful: takes his time to strike hard.", "Precise: almost no mistakes.", "Formidable: calculates very far ahead.", "The strongest: calculates further than anyone.", "Tracker: he anticipates your every move.", "Impassable: he defends his seeds like a rampart.", "Legendary: he calculates further than any master."],
+    fact: ["Amanvi, land of the Abron kingdom, gave the country a great public servant: Minister of State Kobenan Kouassi Adjoumani, born here in 1963. A nod from Amanvi to one of its sons.", "By tradition, the adinkra symbols bear the name of the Gyaman king Nana Kofi Adinkra; among the Abron of Bondoukou, Adingra remains a name of the royal line.", "Akua (Akoua) is an Akan name given to a girl born on a Wednesday.", "Gouméré, also called Gombélé, is a sub-prefecture of the Bondoukou department.", "The Akan of Ghana, Côte d'Ivoire and Togo often name children after the day and order of their birth.", "Among the Fante of Ghana, a boy born on a Tuesday is named Kobena.", "Among the Akan, Kwaku (Kouakou) is the name of a boy born on a Wednesday.", "Amanvi and Tabagne are neighbours: Tabagne lies about 8 km east of Amanvi.", "In the Tanda commune, the sacred fish of Bokoré are among the sites visited during the Zanzan Festival. Amanvi is a sub-prefecture of the Tanda department.", "The Sudanese-style mosque of Sorobango is one of the eight mosques of northern Côte d'Ivoire inscribed on the UNESCO World Heritage List in 2021.", "Hérébo, a village of the Gouméré sub-prefecture, lies about 9 km from Amanvi.", "Nicknamed “the city of a thousand mosques”, Bondoukou (about 420 km north-east of Abidjan) is home to explorer Binger's house and the Museum of Arts and Traditions.", "Nassian is one of the four departments of the Bounkani region, at the gates of Comoé National Park.", "Comoé National Park, straddling Bounkani, is the largest protected area in Côte d'Ivoire and a UNESCO World Heritage Site.", "Bouna is the historic capital of the Koulango kingdom, recognised as the oldest kingdom in Côte d'Ivoire: it celebrated 400 years in 2024. The town is the cradle of the Koulango people."],
     greet: 'Hello, come and play with me!', challenge: 'Challenge', legend: 'Imaginary characters inspired by local names and the region; cultural facts are verified.', face: 'Take the challenge', factT: 'Did you know?', traitT: 'Trait',
     friend: 'Your friend', onlineT: 'Online with a friend', create: 'Create a game', join: 'Join', codeL: '6-digit code', yourCode: 'Your game code', waiting: 'Waiting for your friend… Give them this code.', share: 'Share link', copied: 'Link copied', connecting: 'Connecting…', connected: 'Friend connected! The game starts.', lost: 'Your friend disconnected.', badCode: 'Code not found or game already full.', netErr: 'Unable to connect right now. Check your internet and try again.', friendTurn: "Your friend's turn", youWin: 'You win! 🎉', friendWins: 'Your friend wins', cancel: 'Cancel', onlineNote: 'Direct connection between your two devices. No personal data, no account.',
     welcome: 'Welcome to', hint: 'Hint', hintT: "Elder's advice", tapAgain: 'Tap again to play', lands: 'Last seed', willCap: 'Capture: +',
-    opts: 'Settings', preview: 'Move preview', on: 'On', off: 'Off', amb: 'Mood', auto: 'Auto', day: 'Day', night: 'Night', freePlace: 'Bondoukou',
+    opts: 'Settings', preview: 'Move preview', on: 'On', off: 'Off', amb: 'Mood', auto: 'Auto', day: 'Day', night: 'Night', freePlace: 'Bondoukou', music: 'Music',
     rules: ['Each player owns 6 pits (you: the row on your side). Each pit starts with 4 seeds.',
       'Pick one of your pits: its seeds are sown one by one, counter-clockwise.',
       "If your last seed lands on the opponent's side and makes 2 or 3, you capture them — and the previous opponent pits with 2 or 3 too.",
@@ -76,9 +76,9 @@ const LINES = {
 };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 function say(text) { if (mode.kind !== 'level' || !text) return; const b = $('say'); b.innerHTML = `<b>${t().opp[mode.lvl]}</b>${text}`; b.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => (b.hidden = true), 2600); }
-const DEPTH = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8];
+const DEPTH = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10];
 /* style de chaque adversaire : g = gourmand (plus grosse prise), w = délai de réflexion (ms), r = part de coups au hasard */
-const STYLE = [{ w: 700, r: .35 }, { g: 1, w: 550 }, { w: 220 }, { w: 900 }, { w: 650 }, { w: 650, talk: 1 }, { w: 380 }, { g: 1, w: 500 }, { w: 1100 }, { w: 700 }, { w: 800 }, { w: 900 }];
+const STYLE = [{ w: 700, r: .35 }, { g: 1, w: 550 }, { w: 220 }, { w: 900 }, { w: 650 }, { w: 650, talk: 1 }, { w: 380 }, { g: 1, w: 500 }, { w: 1100 }, { w: 700 }, { w: 800 }, { w: 900 }, { w: 950 }, { g: 1, w: 850 }, { w: 1000 }];
 const LAST = DEPTH.length - 1;
 let L = (() => {
   try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2); if (q) return q === 'fr' ? 'fr' : 'en'; } catch (e) {}
@@ -103,6 +103,45 @@ const sfx = {
   win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.32, 'triangle', 0.14, i * 0.12)); },
   lose: () => { [392, 330, 262].forEach((f, i) => tone(f, 0.3, 'sine', 0.12, i * 0.14)); }
 };
+
+/* ---------------- Musique traditionnelle (balafon + percussions, 100% synthétisée, aucun fichier) ---------------- */
+let musicOn = store.get('awk-music', true), musicTimer = null, nextNoteTime = 0, musStep = 0;
+const musicActive = () => soundOn && musicOn;
+/* gamme pentatonique (fa pentatonique), proche du balafon ouest-africain */
+const PENT = [349.23, 392.00, 440.00, 523.25, 587.33, 698.46];
+function balafon(f, when, dur, vol) {
+  if (!musicActive()) return; const a = ac(); if (!a) return; const t0 = a.currentTime + Math.max(0, when);
+  [1, 2.76, 5.4].forEach((mult, i) => {
+    const o = a.createOscillator(), g = a.createGain(), v = (vol || 0.07) * [1, 0.32, 0.1][i];
+    o.type = 'sine'; o.frequency.value = f * mult;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.5) * [1, .6, .4][i]);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + (dur || 0.5) + 0.05);
+  });
+}
+function mdrum(f, when, vol, type) {
+  if (!musicActive()) return; const a = ac(); if (!a) return; const t0 = a.currentTime + Math.max(0, when);
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * .5, t0 + .12);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .12, t0 + .005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + .18);
+  o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + .22);
+}
+const MUS_STEP = 0.235; // feel 6/8, berceur
+const MEL = [0, 2, 4, 2, 3, 4, 5, 4, 2, 0, 2, -1, 1, 2, 0, -1];
+function scheduleMusic() {
+  if (!musicActive()) { musicTimer = null; return; }
+  const a = ac(); if (!a) { musicTimer = setTimeout(scheduleMusic, 300); return; }
+  while (nextNoteTime < a.currentTime + 0.3) {
+    const when = nextNoteTime - a.currentTime, n = MEL[musStep % MEL.length];
+    if (n >= 0) balafon(PENT[n], when, 0.5, 0.065);
+    if (musStep % 6 === 0) mdrum(92, when, 0.12);
+    else if (musStep % 3 === 0) mdrum(165, when, 0.06, 'triangle');
+    musStep++; nextNoteTime += MUS_STEP;
+  }
+  musicTimer = setTimeout(scheduleMusic, 120);
+}
+function startMusic() { if (musicTimer || !musicActive()) return; const a = ac(); if (!a) return; nextNoteTime = a.currentTime + 0.12; scheduleMusic(); }
+function stopMusic() { if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
+addEventListener('pointerdown', function go() { if (musicActive()) startMusic(); }, { once: true });
 
 /* ---------------- Rendu ---------------- */
 const canvas = $('scene');
@@ -465,6 +504,28 @@ function canoe() { const g = new THREE.Group(); const c = new THREE.Mesh(new THR
 function stool() { const g = new THREE.Group(); g.add(box(.8, .12, .5, M(0x6a4422), 0, .45, 0)); g.add(box(.5, .45, .3, M(0x5a3a1e))); return g; }
 function flag() { const g = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 6, 6), white); pole.position.y = 3; g.add(pole);
   ['#f77f00', '#ffffff', '#009e60'].forEach((c, k) => { const s = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1.4), M(new THREE.Color(c).getHex(), { side: THREE.DoubleSide })); s.position.set(.35 + k * .7, 5.2, 0); g.add(s); }); return g; }
+function acacia(scale) { /* acacia à cime plate (savane soudanaise) */
+  const g = new THREE.Group(); g.scale.setScalar(scale || 1);
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(.16, .34, 3.4, 6), palmBark); tr.position.y = 1.7; g.add(tr);
+  const c1 = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 3.0, .6, 12), leaf); c1.position.y = 3.6; g.add(c1);
+  const c2 = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.2, .5, 12), leaf2); c2.position.y = 4.05; g.add(c2);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g;
+}
+function grassTuft(col) {
+  const g = new THREE.Group(); const c = col || 0x8fae55;
+  for (let k = 0; k < 5; k++) { const bl = new THREE.Mesh(new THREE.ConeGeometry(.05, .45 + rnd() * .35, 4), M(c)); bl.position.set((rnd() - .5) * .35, (.22 + rnd() * .18), (rnd() - .5) * .35); bl.rotation.z = (rnd() - .5) * .5; g.add(bl); }
+  return g;
+}
+function elephant(scale) {
+  const g = new THREE.Group(); g.scale.setScalar(scale || 1); const gray = M(0x8a8f98), gray2 = M(0x7a7f88);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), gray); body.scale.set(1.7, 1.15, 1.05); body.position.y = 1.55; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.72, 10, 8), gray); head.position.set(1.75, 1.7, 0); g.add(head);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.14, .24, 1.7, 6), gray); trunk.position.set(2.35, .95, 0); trunk.rotation.z = .7; g.add(trunk);
+  [[-.85, .62], [-.85, -.62], [.95, .62], [.95, -.62]].forEach(([dx, dz]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.24, .2, 1.25, 6), gray); l.position.set(dx, .62, dz); g.add(l); });
+  [1, -1].forEach((s) => { const ear = new THREE.Mesh(new THREE.CircleGeometry(.6, 10), new THREE.MeshStandardMaterial({ color: 0x7a7f88, side: THREE.DoubleSide, roughness: .9 })); ear.position.set(1.35, 1.75, s * .6); ear.rotation.y = s * .55; g.add(ear); });
+  [1, -1].forEach((s) => { const tk = new THREE.Mesh(new THREE.CylinderGeometry(.04, .06, .5, 5), white); tk.position.set(2.15, 1.25, s * .18); tk.rotation.set(.3, 0, .5); g.add(tk); });
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g;
+}
 const lights = [];
 function stringLights(from, to, n) { for (let k = 0; k <= n; k++) { const u = k / n, b = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshStandardMaterial({ color: [0xffd36b, 0xff6a6a, 0x7ae0ff, 0x9dff7a][k % 4], emissive: [0xffd36b, 0xff6a6a, 0x7ae0ff, 0x9dff7a][k % 4], emissiveIntensity: 1.6 })); b.position.lerpVectors(from, to, u); b.position.y -= Math.sin(u * Math.PI) * .6; decor.add(b); lights.push(b); } }
 /* palettes : ciel (haut, milieu, horizon), brume, lumière, teinte du sol */
@@ -480,7 +541,10 @@ const THEMES = [
   { sky: [0x5a8ec8, 0xb8cce0, 0xf8d8a8], fog: 0xe8d4b0, li: [0xffe0b0, 2.6], gr: 0xffffff },   // Tanda : ville l'après-midi
   { sky: [0x7aa0c8, 0xd8c8a8, 0xf0c090], fog: 0xe8c898, li: [0xffd8a0, 2.4], gr: 0xffe0c0 },   // Sorobango : ciel d'harmattan
   { sky: [0x5a6ab0, 0xf0b0a0, 0xffd0a0], fog: 0xe8c0b0, li: [0xffc8a8, 2.2], gr: 0xf8e8d8 },   // Laoudi-Ba : aube
-  { sky: [0x4a5ea8, 0xe8a070, 0xffb860], fog: 0xe8a878, li: [0xffb070, 2.3], gr: 0xffe8d0 }    // Bondoukou : soir doré
+  { sky: [0x4a5ea8, 0xe8a070, 0xffb860], fog: 0xe8a878, li: [0xffb070, 2.3], gr: 0xffe8d0 },   // Bondoukou : soir doré
+  { sky: [0x3f86d8, 0xbcd8e8, 0xffe6b0], fog: 0xf0dcae, li: [0xfff2d0, 2.9], gr: 0xf0d49a },   // Nassian : savane aux portes du parc
+  { sky: [0x4a8ec8, 0xaad0b8, 0xffdca0], fog: 0xe8d6a8, li: [0xffe6b8, 2.7], gr: 0xd8cc90 },   // Téhini : parc de la Comoé, fin d'après-midi
+  { sky: [0x3a4a9a, 0xd98a4a, 0xffc040], fog: 0xe8b070, li: [0xffc070, 2.4], gr: 0xffe0b0 }    // Bouna : cour royale, soleil majestueux
 ];
 let themeIdx = 0;
 const groundMat = ground.material;
@@ -488,6 +552,8 @@ function hideNear(on) { village.children.forEach((o) => { const r = Math.hypot(o
 function buildDecor(k) {
   while (decor.children.length) decor.remove(decor.children[0]); lights.length = 0; decorAnim.length = 0;
   let lm = true;
+  /* touffes d'herbe au loin (côté opposé au monument) — enrichit chaque paysage */
+  for (let i = 0; i < 14; i++) { const a = LM_A + Math.PI + (i - 7) * .42 + rnd() * .25; place(grassTuft(0x93ab57), 16 + rnd() * 7, a, false); }
   if (k === 0) { /* Amanvi : la cour du chef abron */
     const pal = new THREE.Group(); pal.add(box(10, 3.4, 5, banco)); const roof = new THREE.Mesh(new THREE.BoxGeometry(11, .5, 6), thatch); roof.position.y = 3.6; pal.add(roof);
     pal.add(box(10.2, .3, 5.2, M(0xd4af37, { metalness: .6, roughness: .3 }), 0, 2.9, 0)); pal.add(box(1.6, 2.4, .1, M(0x3a1e0a), 0, 0, 2.55)); place(pal, LM_R, LM_A);
@@ -536,6 +602,26 @@ function buildDecor(k) {
     [[-.32, 6, 4, 0xe8d8b8], [-.2, 5, 4, 0xd8a878], [.36, 5, 4, 0xc8d8e0], [.48, 4.5, 3.5, 0xf0c8a0], [-.45, 4.5, 3.5, 0xe0e0c8]].forEach(([da, w, d, c]) => place(cityHouse(w, d, c), LM_R - 3, LM_A + da));
     const mus = new THREE.Group(); mus.add(box(7, 3.2, 4, M(0xd8c098))); for (let i = 0; i < 5; i++) mus.add(box(.5, 3.2, .5, white, -3 + i * 1.5, 0, 2.1)); const rf = new THREE.Mesh(new THREE.BoxGeometry(7.6, .3, 4.8), M(0x8a3a1a)); rf.position.y = 3.35; mus.add(rf);
     place(mus, LM_R - 9, LM_A - .25); const sg = plank([L === 'fr' ? 'Musée des Arts et des Traditions' : 'Museum of Arts and Traditions'], 4.4, .6); sg.position.set(0, 3.9, 2.45); mus.add(sg);
+  } else if (k === 12) { /* Nassian : la savane aux portes du parc de la Comoé */
+    for (let i = 0; i < 7; i++) place(acacia(1 + (i % 3) * .28), 19 + (i % 3) * 3, LM_A - .55 + i * .17, false);
+    for (let i = 0; i < 34; i++) place(grassTuft(0x9bb45e), 15 + rnd() * 12, LM_A - .7 + rnd() * 1.5, false);
+    for (let i = 0; i < 4; i++) { const te = new THREE.Mesh(new THREE.ConeGeometry(.55, 1.7, 7), M(0xb06a3a)); const o = place(te, 17 + rnd() * 5, LM_A - .5 + i * .22, false); o.position.y = .85; }
+  } else if (k === 13) { /* Téhini : le parc national de la Comoé et ses éléphants */
+    const riv = new THREE.Mesh(new THREE.PlaneGeometry(130, 7), water); riv.rotation.x = -Math.PI / 2; riv.position.y = .03; const rg = new THREE.Group(); rg.add(riv); place(rg, 31, LM_A);
+    for (let i = 0; i < 6; i++) place(acacia(1.1 + (i % 2) * .3), 23 + (i % 3) * 3, LM_A - .6 + i * .2, false);
+    for (let i = 0; i < 30; i++) place(grassTuft(0x8fae55), 14 + rnd() * 10, LM_A - .7 + rnd() * 1.5, false);
+    const herd = []; for (let i = 0; i < 3; i++) { const e = elephant(.85 + i * .12); const base = LM_A - .28 + i * .22, r = 21 + i * 1.3; const [x, z] = at(r, base); e.position.set(x, 0, z); e.rotation.y = -base - Math.PI / 2; decor.add(e); herd.push({ e, base, r, ph: i * 2.1 }); }
+    decorAnim.push((tm) => herd.forEach((h) => { const a = h.base + Math.sin(tm * .22 + h.ph) * .16; const [x, z] = at(h.r, a); h.e.position.set(x, Math.abs(Math.sin(tm * 1.8 + h.ph)) * .05, z); h.e.rotation.y = -a - Math.PI / 2; }));
+    decorAnim.push((tm) => { riv.material.opacity = .82 + Math.sin(tm * 1.4) * .05; });
+  } else if (k === 14) { /* Bouna : la cour royale du royaume koulango */
+    const pal = new THREE.Group(); pal.add(box(12, 4, 6, banco)); const roof = new THREE.Mesh(new THREE.BoxGeometry(13, .6, 7), thatch); roof.position.y = 4.3; pal.add(roof);
+    pal.add(box(12.2, .4, 6.2, M(0xd4af37, { metalness: .65, roughness: .28 }), 0, 3.5, 0)); pal.add(box(2, 3, .12, M(0x3a1e0a), 0, 0, 3.05)); place(pal, LM_R + 2, LM_A);
+    const dais = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.3, .5, 20), M(0x9a6a3a)); const dg = new THREE.Group(); dg.add(dais); place(dg, LM_R - 6, LM_A, false).position.y = .25;
+    const thr = stool(); thr.scale.setScalar(1.9); thr.traverse((m) => { if (m.isMesh) m.material = M(0xd4af37, { metalness: .7, roughness: .3 }); }); const to = place(thr, LM_R - 6, LM_A, false); to.position.y = .5;
+    const u = umbrella(0x7a1020, 0xd4af37); u.scale.setScalar(1.35); const uo = place(u, LM_R - 6, LM_A + .12, false); uo.position.y = .5;
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, d = drum(1.5 + (i % 3) * .4, .5, [0x6a3a1a, 0x7a4a22, 0x5a2a12][i % 3]); const [x, z] = at(LM_R - 11, LM_A); d.position.set(x + Math.cos(a) * 3.2, 0, z + Math.sin(a) * 3.2); decor.add(d); }
+    [[-.42, 5, 4, 0xc89a5a], [.42, 5, 4, 0xb98a4a], [-.55, 4.5, 3.5, 0xd8b070]].forEach(([da, w, d, c]) => place(cityHouse(w, d, c), LM_R - 2, LM_A + da));
+    place(flag(), LM_R - 9, LM_A - .32, false); place(flag(), LM_R - 9, LM_A + .32, false);
   } else lm = false;
   hideNear(lm);
 }
@@ -550,7 +636,7 @@ function applyTheme(k) {
 }
 
 /* ---------------- Panneaux des villages (région du Gontougo) ---------------- */
-const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Gouméré', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro'];
+const PLACES = ['Bondoukou', 'Amanvi', 'Tanda', 'Gouméré', 'Koun-Fao', 'Transua', 'Sandégué', 'Sorobango', 'Tabagne', 'Assuéfry', 'Kouassi-Datékro', 'Bouna', 'Nassian', 'Téhini'];
 const plankSide = new THREE.MeshStandardMaterial({ color: 0x6e4220, roughness: .9 });
 function signCanvas(lines, w, h, arrow) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
@@ -950,7 +1036,7 @@ function setLang(l) {
   $('snd').setAttribute('aria-label', soundOn ? x.sndOn : x.sndOff);
 }
 $('lang').addEventListener('click', () => setLang(L === 'fr' ? 'en' : 'fr'));
-$('snd').addEventListener('click', () => { soundOn = !soundOn; store.set('awk-sound', soundOn); $('snd').textContent = soundOn ? '🔊' : '🔇'; $('snd').setAttribute('aria-label', soundOn ? t().sndOn : t().sndOff); if (soundOn) sfx.tok(); });
+$('snd').addEventListener('click', () => { soundOn = !soundOn; store.set('awk-sound', soundOn); $('snd').textContent = soundOn ? '🔊' : '🔇'; $('snd').setAttribute('aria-label', soundOn ? t().sndOn : t().sndOff); if (soundOn) { sfx.tok(); startMusic(); } else stopMusic(); });
 $('snd').textContent = soundOn ? '🔊' : '🔇';
 
 /* ---------------- Conseil de l'ancien ---------------- */
@@ -969,8 +1055,10 @@ $('hint').addEventListener('click', async () => {
 function buildOpts() {
   const x = t(), box = $('opts'); if (!box) return;
   box.innerHTML = `<div class="optrow"><span>${x.preview}</span><button type="button" data-o="pv" class="${previewOn ? 'on' : ''}">${previewOn ? x.on : x.off}</button></div>
+  <div class="optrow"><span>${x.music}</span><button type="button" data-o="mus" class="${musicOn ? 'on' : ''}">${musicOn ? x.on : x.off}</button></div>
   <div class="optrow"><span>${x.amb}</span>${['auto', 'day', 'night'].map((k) => `<button type="button" data-amb="${k}" class="${ambiance === k ? 'on' : ''}">${x[k]}</button>`).join('')}</div>`;
   box.querySelector('[data-o="pv"]').onclick = () => { previewOn = !previewOn; store.set('awk-preview', previewOn); buildOpts(); };
+  box.querySelector('[data-o="mus"]').onclick = () => { musicOn = !musicOn; store.set('awk-music', musicOn); if (musicActive()) startMusic(); else stopMusic(); buildOpts(); };
   box.querySelectorAll('[data-amb]').forEach((b) => (b.onclick = () => { ambiance = b.dataset.amb; store.set('awk-amb', ambiance); nightNow = null; applyAmbiance(); buildOpts(); }));
 }
 
