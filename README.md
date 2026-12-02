@@ -24,13 +24,9 @@ Je m'appelle **Prosper**, alias **P.A**. Fondateur de **P.A Nation**, je conçoi
 - 🔐 Approche *security by design* : confidentialité, données minimales, code vérifié
 - 🗣️ Français (courant) · English (intermediate)
 
-## Story time — comment je code
+## Story time
 
-Soyons honnêtes : je suis **nouveau dans le code**, et je l'assume pleinement. J'apprends vite, et je code **au feeling**, à l'instinct — je pars d'une idée que je *ressens* avant même de la comprendre entièrement, puis je la construis, je la casse, je recommence et je peaufine jusqu'à ce qu'elle soit vivante. Je préfère créer quelque chose de réel et l'améliorer encore et encore plutôt que d'attendre d'être « prêt ». Chaque projet ici est une étape de ce chemin.
-
-Ce que j'apprends en ce moment : **raconter une histoire avec des images**, donner du rythme et des animations à une interface, et soigner chaque détail pour que le résultat paraisse simple… et premium. Mon dernier projet, **Le Gardien**, m'a appris à faire tenir une vraie émotion dans une seule page : une alarme de voiture qui ne hurle pas, qui prévient en silence et garde la preuve.
-
-Mon objectif est simple : que ce que je vous propose soit **utile et agréable**. J'espère sincèrement que vous prendrez plaisir à l'essayer. 🙏
+Je suis **nouveau dans le code**, et je l'assume : j'apprends vite et je code **au feeling** — une idée que je ressens, que je construis et que je peaufine jusqu'à ce qu'elle soit vivante. Mon but : que ce que je vous propose soit **utile et agréable**. 🙏
 
 ## Feuille de route
 
@@ -55,11 +51,11 @@ Les prochaines étapes sont suivies publiquement dans les [Issues](https://githu
 | **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
 | **Plateforme multiservices Afrique** | Immobilier, automobile, eau et énergie, formation et emploi, agriculture et logistique — Côte d'Ivoire d'abord. | *En conception* |
 
-## Essayez · et donnez votre avis 🎮
+## Essayez · et notez 🎮
 
-Tout est **gratuit, sans pub et sans collecte de données**. Jouez, testez, explorez — et surtout **dites-moi ce que vous en pensez** : une note, une idée, un détail à améliorer, un bug repéré… tout m'aide à progresser. Les applications et les jeux seront **bientôt publiés plus largement**, le temps de les peaufiner encore.
+Tout est **gratuit, sans pub, sans collecte de données**. Jouez, testez, et **dites-moi ce que vous en pensez** — chaque avis m'aide à progresser.
 
-👉 Un avis, une note ou une idée ? Écrivez-moi via **[Tous mes liens](https://pros98.github.io/Pros98/hub/)** ou ouvrez une [Issue](https://github.com/Pros98/Pros98/issues). Merci d'avance d'essayer ce que je construis. 🚀
+👉 **[Tous mes liens](https://pros98.github.io/Pros98/hub/)** · [Ouvrir une Issue](https://github.com/Pros98/Pros98/issues). Merci d'essayer ce que je construis. 🚀
 
 ## Formation et certificats
 
