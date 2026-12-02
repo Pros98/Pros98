@@ -45,19 +45,24 @@ Classés par type, du plus abouti au plus récent — avec l'état d'avancement.
 | **Alien Pilot 3D** | 20 missions spatiales en 3D : étoiles d'or, astéroïdes, comètes, bouclier et ralenti. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/alien-pilot/) |
 | **Zuno Compte** | Appli éducative 4 – 8 ans : compter, additionner, comparer avec la voix de Zuno, **chiffres, alphabet, mots et phrases, 26 niveaux**. Sans pub ni collecte. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/zuno-compte/) |
 | **Zuno — La pluie de graines** | Mini-jeu coloré tiré de Zuno : attraper les graines de la bonne couleur pour rallumer l'arbre. **10 niveaux** de plus en plus rapides, bilingue FR/EN, formes pour chaque couleur, sans pub ni collecte. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/zuno-jeu/) |
+
+### 🎬 Série animée (enfants)
+
+| Projet | Description | État | Essai |
+|---|---|---|---|
 | **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ✅ En ligne | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
 
 ### 🧩 Applications & outils
 
 | Projet | Description | État | Essai |
 |---|---|---|---|
-| **Le Gardien** 🔐 | Alarme de voiture nouvelle génération : alerte silencieuse au propriétaire, appel police avec position en direct, boîte noire inviolable « Trace ». Page cinématographique (histoire en 6 images), démo interactive dans un intérieur de voiture, guide téléphone, FR/EN. | 🆕 En ligne | ▶ [**Voir**](https://pros98.github.io/Pros98/alarme/) |
 | **P.A Sentinelle v2** 🛡️ | 5 moteurs (message, lien, téléphone, entreprise, en-têtes de courriel), contre-vérification multi-moteurs et plans d'action. Détecteur d'arnaques et de liens piégés, 100 % hors ligne : sosies de marques (cyrillique, punycode, fautes volontaires), liens trompeurs, ingénierie sociale FR/EN. Moteur Python + JavaScript à parité testée, 11 tests automatisés. | ✅ En ligne | ▶ [**Essayer**](https://pros98.github.io/Pros98/sentinelle/) · [`code`](tools/pa-sentinelle/) |
+| **Le Gardien** 🔐 | Alarme de voiture nouvelle génération : alerte silencieuse au propriétaire, appel police avec position en direct, boîte noire inviolable « Trace ». Page cinématographique (histoire en 6 images), démo interactive dans un intérieur de voiture, guide téléphone, FR/EN. | 🆕 En ligne | ▶ [**Voir**](https://pros98.github.io/Pros98/alarme/) |
 | **Fiche véhicule** | Achat, estimation, frais, export et bénéfice d'un véhicule : marge, rendement, prix minimum, prix pour la marge visée, alertes (historique, prêt, rappels). Imprimable et exportable. | ✅ En ligne | ▶ [**Ouvrir**](https://pros98.github.io/Pros98/auto/) |
 | **Chauffeur privé — exemple de prix** | Prix d'une course calculé à partir des vrais coûts (carburant, usure, coûts fixes, temps) avec message client prêt à envoyer. Entreprise et chiffres fictifs. | ✅ En ligne | ▶ [**Ouvrir**](https://pros98.github.io/Pros98/chauffeur/) |
 | **Alien Command** | Mon centre de commandement personnel noir et or : priorités, validations de missions, orbite des projets, registre sans mots de passe. Conçu, dirigé et développé par moi. Vitrine publique avec données fictives. | ✅ En ligne | ▶ [**Voir la vitrine**](https://pros98.github.io/Pros98/alien-command/) |
-| **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | ✅ Outil | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
 | **P.A Shop** | Ma librairie en ligne : livres pour toutes les générations (spiritualité, développement personnel, réussite, éducation). Boutique Shopify. | ✅ Boutique | 🛒 [**Visiter la boutique**](https://p-ashop-store.myshopify.com) |
+| **P.A Password Audit** | Outil Python 100 % hors ligne qui évalue la robustesse d'un mot de passe et génère des mots de passe sûrs (~116 bits). Saisie masquée, aucune journalisation, 11 tests automatisés. | ✅ Outil | [`tools/pa-password-audit/`](tools/pa-password-audit/) |
 | **Plateforme multiservices Afrique** | Immobilier, automobile, eau et énergie, formation et emploi, agriculture et logistique — Côte d'Ivoire d'abord. | 🕒 En conception | *En conception* |
 
 ## Essayez · et notez 🎮
