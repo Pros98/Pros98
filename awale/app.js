@@ -526,7 +526,8 @@ for (let k = 0; k < 4; k++) {
 const decor = new THREE.Group(); scene.add(decor);
 const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .9 }, o || {}));
 const banco = M(0xb27a4a), bancoD = M(0x8a5a32), beam = M(0x5a3a1e), white = M(0xf2efe6), tin = M(0x9aa3ad, { metalness: .5, roughness: .45 }), water = M(0x3f8fb8, { roughness: .15, metalness: .2, transparent: true, opacity: .88 });
-const LM_A = 5.5, LM_R = 28;              // zone du monument : visible en paysage comme en portrait
+const LM_A = 5.5, LM_R = 22;              // zone du monument (construite à cet angle ; orientée ensuite par monA)
+let monA = LM_A;                          // angle-monde réel du monument, recalculé selon l'orientation (voir fit)
 const place = (o, r, a, rotFace) => { const [x, z] = at(r, a); o.position.set(x, 0, z); o.rotation.y = rotFace === false ? 0 : -a - Math.PI / 2; decor.add(o); return o; };
 function box(w, h, d, m, x, y, z) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x || 0, (y || 0) + h / 2, z || 0); b.castShadow = true; return b; }
 /* Mosquée de style soudanais : terre, poutres en saillie, contreforts coiffés de pinacles */
@@ -873,11 +874,13 @@ function fit() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
   camera.aspect = w / h; portrait = w / h < 0.85;
   const fl = me === 1 ? -1 : 1;
-  const dir = portrait ? new THREE.Vector3(-0.62 * fl, 1, 0).normalize() : new THREE.Vector3(0, 0.82, fl).normalize();
+  const dir = portrait ? new THREE.Vector3(-0.62 * fl, 1, 0).normalize() : new THREE.Vector3(0, 0.74, fl).normalize();
   camera.up.set(portrait ? fl : 0, portrait ? 0 : 1, 0);
   camera.fov = portrait ? 44 : 38; camera.updateProjectionMatrix();
+  /* Oriente le décor pour que le monument/village soit DERRIÈRE le plateau, dans le champ (léger décalage pour ne pas être caché par le panneau) */
+  monA = Math.atan2(-dir.z, -dir.x); decor.rotation.y = LM_A - monA;
   /* le plateau occupe le bas de l'écran ; le haut montre le village et le ciel */
-  const yTop = Math.min(1 - 2 * hudBottom() / h, portrait ? 0.62 : 0.66), yBot = -1 + 2 * (Math.max(14, h * .03)) / h, xm = portrait ? .965 : .955;
+  const yTop = Math.min(1 - 2 * hudBottom() / h, portrait ? 0.56 : 0.58), yBot = -1 + 2 * (Math.max(14, h * .03)) / h, xm = portrait ? .92 : .9;
   target.set(0, TOP * .5, 0);
   const v = new THREE.Vector3();
   const ext = () => { let mnx = 9, mxx = -9, mny = 9, mxy = -9; for (const c of corners) { v.copy(c).project(camera); mnx = Math.min(mnx, v.x); mxx = Math.max(mxx, v.x); mny = Math.min(mny, v.y); mxy = Math.max(mxy, v.y); } return { mnx, mxx, mny, mxy }; };
@@ -895,7 +898,7 @@ function fit() {
   }
   camFinal.copy(camera.position);
   /* panneau d'accueil : derrière le plateau, face à la caméra */
-  postL.visible = !portrait || fl < 0; postR.visible = !portrait || fl > 0;
+  postL.visible = false; postR.visible = false;   // panneaux directionnels masqués (ils s'emmêlaient avec le panneau d'accueil)
   if (portrait) { welcome.position.set(8.6 * fl, 0, 0); welcome.rotation.y = -Math.PI / 2 * fl; } else { welcome.position.set(0, 0, -5.3 * fl); welcome.rotation.y = fl > 0 ? 0 : Math.PI; }
   layoutButtons();
 }
@@ -1246,7 +1249,7 @@ function frame(now) {
   fade(hintRing, hintPit >= 0 && ms.includes(hintPit), .7 + Math.sin(time * 4) * .25);
   pitsDiv.style.visibility = tour > 0 || introT0 > 0 ? 'hidden' : '';
   if (tour > 0) { /* visite du paysage pendant la présentation de l'adversaire */
-    const w = (now - tour) / 1000, sw = Math.sin(w * .25) * .35, [lx, lz] = at(LM_R, LM_A + sw * .4), [cx, cz] = at(9, LM_A + Math.PI + sw);
+    const w = (now - tour) / 1000, sw = Math.sin(w * .25) * .35, [lx, lz] = at(LM_R, monA + sw * .4), [cx, cz] = at(9, monA + Math.PI + sw);
     camera.up.set(0, 1, 0); const fv = portrait ? 64 : 50; if (camera.fov !== fv) { camera.fov = fv; camera.updateProjectionMatrix(); }
     camera.position.set(cx, 5.5 + Math.sin(w * .3) * .8, cz); camera.lookAt(lx, portrait ? 5.5 : 4.5, lz);
   } else if (introT0 > 0) {
