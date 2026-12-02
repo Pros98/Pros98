@@ -237,7 +237,7 @@ const woodTex = canvasTex(1024, 512, (g, w, h) => {
 });
 woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(1 / BW, 1 / BD * 0.55); woodTex.offset.set(.5, .5);
 const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: .55, metalness: 0 });
-const innerMat = new THREE.MeshStandardMaterial({ color: 0x3a1c09, roughness: .85, side: THREE.BackSide });
+const innerMat = new THREE.MeshStandardMaterial({ color: 0x241003, roughness: .9, side: THREE.BackSide });
 
 /* Silhouette du plateau — varie selon le niveau (les trous restent fixes) */
 function boardOutline(s, v) {
@@ -293,6 +293,12 @@ const bowlGeo = new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, Math.PI / 2,
 function bowl(p, rx, rz) { const m = new THREE.Mesh(bowlGeo, innerMat); m.position.copy(p); m.scale.set(rx, DEPTH_P * (rx > 1 ? 1.25 : 1), rz); m.receiveShadow = true; scene.add(m); }
 pitPos.forEach((p) => bowl(p, PIT_R, PIT_R));
 storePos.forEach((p) => bowl(p, STORE_A, STORE_B));
+/* Lisière sombre autour de chaque creux : le trou se détache nettement du bois */
+const rimMat = new THREE.MeshBasicMaterial({ color: 0x1a0d03, transparent: true, opacity: .34, depthWrite: false });
+const rimGeo = new THREE.RingGeometry(PIT_R - .02, PIT_R + .12, 48); rimGeo.rotateX(-Math.PI / 2);
+pitPos.forEach((p) => { const m = new THREE.Mesh(rimGeo, rimMat); m.position.copy(p).y += .004; m.renderOrder = 1; scene.add(m); });
+const rimGeoS = new THREE.RingGeometry(1, 1.12, 56); rimGeoS.rotateX(-Math.PI / 2);
+storePos.forEach((p) => { const m = new THREE.Mesh(rimGeoS, rimMat); m.position.copy(p).y += .004; m.scale.set(STORE_A, 1, STORE_B); m.renderOrder = 1; scene.add(m); });
 /* Pieds */
 for (const x of [-5.6, 5.6]) for (const z of [-1.7, 1.7]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(.32, .4, LIFT + BEV + .02, 16), woodMat); f.position.set(x, (LIFT + BEV) / 2, z); f.castShadow = true; scene.add(f); }
 /* Motif gravé (losanges dorés) le long des bords */
@@ -307,8 +313,13 @@ const ringGeo = new THREE.TorusGeometry(PIT_R + .07, .032, 12, 64); ringGeo.rota
 const rings = pitPos.map((p) => { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xffd36b, transparent: true, opacity: 0, depthWrite: false })); m.position.copy(p).y += .02; scene.add(m); return m; });
 
 /* ---------------- Graines ---------------- */
-const seedGeo = new THREE.SphereGeometry(0.158, 20, 14); seedGeo.scale(1, 0.74, 0.86);
-const seedMats = ['#d8d2c0', '#c7bfa8', '#b8b3a1', '#e6dfcc', '#aaa48f'].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: .34, metalness: .02 }));
+const seedGeo = new THREE.SphereGeometry(0.164, 24, 16); seedGeo.scale(1, 0.78, 0.9);
+/* Graines « pierres polies » : plus brillantes, palette contrastée, et une très légère auto-illumination
+   pour qu'elles restent lisibles même au fond d'un creux à l'ombre. */
+const seedMats = ['#f2ead6', '#e8d4a4', '#dab67e', '#c89a5f', '#d7ccb4'].map((c) => {
+  const col = new THREE.Color(c);
+  return new THREE.MeshStandardMaterial({ color: col, roughness: .24, metalness: .06, emissive: col.clone().multiplyScalar(.16) });
+});
 const seeds = []; // {m, loc, rot}
 const HAND = 14;
 const contents = Array.from({ length: 15 }, () => []);
@@ -866,7 +877,7 @@ function fit() {
   camera.up.set(portrait ? fl : 0, portrait ? 0 : 1, 0);
   camera.fov = portrait ? 44 : 38; camera.updateProjectionMatrix();
   /* le plateau occupe le bas de l'écran ; le haut montre le village et le ciel */
-  const yTop = Math.min(1 - 2 * hudBottom() / h, portrait ? 0.6 : 0.62), yBot = -1 + 2 * (Math.max(14, h * .03)) / h, xm = portrait ? .94 : .92;
+  const yTop = Math.min(1 - 2 * hudBottom() / h, portrait ? 0.62 : 0.66), yBot = -1 + 2 * (Math.max(14, h * .03)) / h, xm = portrait ? .965 : .955;
   target.set(0, TOP * .5, 0);
   const v = new THREE.Vector3();
   const ext = () => { let mnx = 9, mxx = -9, mny = 9, mxy = -9; for (const c of corners) { v.copy(c).project(camera); mnx = Math.min(mnx, v.x); mxx = Math.max(mxx, v.x); mny = Math.min(mny, v.y); mxy = Math.max(mxy, v.y); } return { mnx, mxx, mny, mxy }; };
