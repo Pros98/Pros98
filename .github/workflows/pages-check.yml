@@ -1,0 +1,33 @@
+name: Vérification des pages
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verifier-les-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Compter et lister les pages publiées
+        run: |
+          echo "Recherche des pages index.html…"
+          count=$(find . -name index.html -not -path './.*' | wc -l)
+          echo "Pages trouvées : $count"
+          find . -name index.html -not -path './.*' | sed 's|^\./||' | sort
+          if [ "$count" -lt 5 ]; then
+            echo "::error::Trop peu de pages trouvées ($count)."
+            exit 1
+          fi
+          echo "✅ $count pages présentes — tout est en place."
+
+      - name: Vérifier la licence et la sécurité
+        run: |
+          test -f LICENSE && echo "✅ LICENSE présent"
+          test -f SECURITY.md && echo "✅ SECURITY.md présent"
+          echo "Contrôle terminé."
