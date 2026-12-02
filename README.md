@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/avatar-prosper.png" width="160" alt="Emblème de Prosper (P.A) — pilote Alien Command">
+<img src="assets/avatar-prosper-anim.gif" width="170" alt="Emblème animé de Prosper (P.A) — pilote Alien Command">
 
 # Prosper (P.A) — Fondateur de P.A Nation
 
