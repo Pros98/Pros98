@@ -239,15 +239,55 @@ woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(1 / BW,
 const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: .55, metalness: 0 });
 const innerMat = new THREE.MeshStandardMaterial({ color: 0x3a1c09, roughness: .85, side: THREE.BackSide });
 
-const shape = new THREE.Shape();
-(function rr(s, w, d, r) { const x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); })(shape, BW, BD, BR);
-for (const p of pitPos) { const h = new THREE.Path(); h.absarc(p.x, -p.z, PIT_R, 0, Math.PI * 2, true); shape.holes.push(h); }
-for (const p of storePos) { const h = new THREE.Path(); h.absellipse(p.x, -p.z, STORE_A, STORE_B, 0, Math.PI * 2, true, 0); shape.holes.push(h); }
-const boardGeo = new THREE.ExtrudeGeometry(shape, { depth: THICK, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelSegments: 4, curveSegments: 40 });
-boardGeo.rotateX(-Math.PI / 2);
-const board = new THREE.Mesh(boardGeo, woodMat);
-board.position.y = LIFT + BEV; board.castShadow = true; board.receiveShadow = true;
-scene.add(board);
+/* Silhouette du plateau — varie selon le niveau (les trous restent fixes) */
+function boardOutline(s, v) {
+  const W = BW, D = BD, x = -W / 2, y = -D / 2;
+  if (v === 1) {                         // stade : extrémités en demi-cercle
+    const r = D / 2;
+    s.moveTo(x + r, y); s.lineTo(x + W - r, y);
+    s.absarc(x + W - r, y + r, r, -Math.PI / 2, Math.PI / 2, false);
+    s.lineTo(x + r, y + D);
+    s.absarc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5, false);
+  } else if (v === 2) {                   // bords biseautés (hexagone allongé)
+    const c = 1.5;
+    s.moveTo(x + c, y); s.lineTo(x + W - c, y); s.lineTo(x + W, y + c);
+    s.lineTo(x + W, y + D - c); s.lineTo(x + W - c, y + D); s.lineTo(x + c, y + D);
+    s.lineTo(x, y + D - c); s.lineTo(x, y + c); s.closePath();
+  } else if (v === 3) {                   // tonneau : longs côtés légèrement bombés
+    const r = 1.1, b = 0.55;
+    s.moveTo(x + r, y);
+    s.quadraticCurveTo(0, y - b, x + W - r, y);
+    s.quadraticCurveTo(x + W, y, x + W, y + r);
+    s.lineTo(x + W, y + D - r);
+    s.quadraticCurveTo(x + W, y + D, x + W - r, y + D);
+    s.quadraticCurveTo(0, y + D + b, x + r, y + D);
+    s.quadraticCurveTo(x, y + D, x, y + D - r);
+    s.lineTo(x, y + r);
+    s.quadraticCurveTo(x, y, x + r, y);
+  } else {                               // 0 : rectangle arrondi (par défaut)
+    const r = BR;
+    s.moveTo(x + r, y); s.lineTo(x + W - r, y); s.quadraticCurveTo(x + W, y, x + W, y + r);
+    s.lineTo(x + W, y + D - r); s.quadraticCurveTo(x + W, y + D, x + W - r, y + D);
+    s.lineTo(x + r, y + D); s.quadraticCurveTo(x, y + D, x, y + D - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  }
+}
+const BOARD_TINTS = [0xffffff, 0xcf9f78, 0xb98a66, 0xe6c196, 0x9c7356];
+let board = null, boardVariant = -1;
+function buildBoard(k) {
+  woodMat.color.setHex(BOARD_TINTS[((k % BOARD_TINTS.length) + BOARD_TINTS.length) % BOARD_TINTS.length]);
+  const v = ((k % 4) + 4) % 4;
+  if (board && boardVariant === v) return;   // géométrie reconstruite seulement si la forme change
+  boardVariant = v;
+  const s = new THREE.Shape(); boardOutline(s, v);
+  for (const p of pitPos) { const h = new THREE.Path(); h.absarc(p.x, -p.z, PIT_R, 0, Math.PI * 2, true); s.holes.push(h); }
+  for (const p of storePos) { const h = new THREE.Path(); h.absellipse(p.x, -p.z, STORE_A, STORE_B, 0, Math.PI * 2, true, 0); s.holes.push(h); }
+  const g = new THREE.ExtrudeGeometry(s, { depth: THICK, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelSegments: 4, curveSegments: 40 });
+  g.rotateX(-Math.PI / 2);
+  if (board) { board.geometry.dispose(); board.geometry = g; }
+  else { board = new THREE.Mesh(g, woodMat); board.position.y = LIFT + BEV; board.castShadow = true; board.receiveShadow = true; scene.add(board); }
+}
+buildBoard(0);
 /* Bols creusés */
 const bowlGeo = new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
 function bowl(p, rx, rz) { const m = new THREE.Mesh(bowlGeo, innerMat); m.position.copy(p); m.scale.set(rx, DEPTH_P * (rx > 1 ? 1.25 : 1), rz); m.receiveShadow = true; scene.add(m); }
@@ -259,11 +299,11 @@ for (const x of [-5.6, 5.6]) for (const z of [-1.7, 1.7]) { const f = new THREE.
 {
   const gm = new THREE.MeshStandardMaterial({ color: 0xe2b252, roughness: .35, metalness: .55 });
   const dg = new THREE.OctahedronGeometry(0.09, 0); dg.scale(1.6, .25, 1);
-  for (let k = 0; k < 15; k++) for (const z of [-BD / 2 + .33, BD / 2 - .33]) { const d = new THREE.Mesh(dg, gm); d.position.set(-4.9 + k * .7, TOP + .005, z); scene.add(d); }
+  for (let k = 0; k < 13; k++) for (const z of [-BD / 2 + .36, BD / 2 - .36]) { const d = new THREE.Mesh(dg, gm); d.position.set(-4.2 + k * .7, TOP + .005, z); scene.add(d); }
 }
 
 /* Anneaux de sélection */
-const ringGeo = new THREE.TorusGeometry(PIT_R + .05, .045, 10, 64); ringGeo.rotateX(Math.PI / 2);
+const ringGeo = new THREE.TorusGeometry(PIT_R + .07, .032, 12, 64); ringGeo.rotateX(Math.PI / 2);
 const rings = pitPos.map((p) => { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xffd36b, transparent: true, opacity: 0, depthWrite: false })); m.position.copy(p).y += .02; scene.add(m); return m; });
 
 /* ---------------- Graines ---------------- */
@@ -567,6 +607,7 @@ function hideNear(on) { village.children.forEach((o) => { const r = Math.hypot(o
 function buildDecor(k) {
   while (decor.children.length) decor.remove(decor.children[0]); lights.length = 0; decorAnim.length = 0;
   let lm = true;
+  buildBoard(k);   // forme + teinte du plateau selon le niveau
   /* touffes d'herbe au loin (côté opposé au monument) — enrichit chaque paysage */
   for (let i = 0; i < 14; i++) { const a = LM_A + Math.PI + (i - 7) * .42 + rnd() * .25; place(grassTuft(0x93ab57), 16 + rnd() * 7, a, false); }
   if (k === 0) { /* Amanvi : la cour du chef abron */
@@ -1188,10 +1229,10 @@ function frame(now) {
   const fade = (m, on, op) => { const tg = on ? op : 0; m.material.opacity += (tg - m.material.opacity) * Math.min(1, dt * 12); m.visible = m.material.opacity > .01; };
   const lastPit = pv && pv.path.length ? pv.path[pv.path.length - 1] : -1;
   if (lastPit >= 0) landRing.position.copy(pitPos[lastPit]).y += .03;
-  fade(landRing, lastPit >= 0, .55 + Math.sin(time * 6) * .25);
-  capRings.forEach((r, i) => { r.position.copy(pitPos[i]).y += .04; fade(r, !!pv && pv.captured.includes(i), .75 + Math.sin(time * 8) * .2); });
+  fade(landRing, lastPit >= 0, .62 + Math.sin(time * 3) * .08);
+  capRings.forEach((r, i) => { r.position.copy(pitPos[i]).y += .04; fade(r, !!pv && pv.captured.includes(i), .82 + Math.sin(time * 3) * .1); });
   if (hintPit >= 0) hintRing.position.copy(pitPos[hintPit]).y += .05;
-  fade(hintRing, hintPit >= 0 && ms.includes(hintPit), .6 + Math.sin(time * 5) * .35);
+  fade(hintRing, hintPit >= 0 && ms.includes(hintPit), .7 + Math.sin(time * 4) * .25);
   pitsDiv.style.visibility = tour > 0 || introT0 > 0 ? 'hidden' : '';
   if (tour > 0) { /* visite du paysage pendant la présentation de l'adversaire */
     const w = (now - tour) / 1000, sw = Math.sin(w * .25) * .35, [lx, lz] = at(LM_R, LM_A + sw * .4), [cx, cz] = at(9, LM_A + Math.PI + sw);
@@ -1204,7 +1245,15 @@ function frame(now) {
     camera.position.copy(target).add(rel); camera.lookAt(target);
     if (u >= 1) { introT0 = 0; camera.position.copy(camFinal); camera.lookAt(target); }
   }
-  rings.forEach((r, i) => { const on = ms.includes(i); const target = on ? (hover === i ? .95 : .45 + Math.sin(time * 4) * .2) : (i === last && busy ? .7 : 0); r.material.opacity += (target - r.material.opacity) * Math.min(1, dt * 10); r.material.color.set(on ? 0xffd36b : 0xffffff); r.visible = r.material.opacity > .01; });
+  rings.forEach((r, i) => {
+    const on = ms.includes(i);
+    // Repère épuré : trous jouables = anneau fin et discret ; survolé = anneau net ; coup de l'IA = bref éclat
+    const target = on ? (hover === i ? .92 : .2) : (i === last && busy ? .6 : 0);
+    r.material.opacity += (target - r.material.opacity) * Math.min(1, dt * 10);
+    r.material.color.set(on ? (hover === i ? 0xffd36b : 0xe9c98a) : 0xffffff);
+    r.scale.setScalar(hover === i && on ? 1.04 : 1);
+    r.visible = r.material.opacity > .01;
+  });
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
