@@ -1301,6 +1301,8 @@ function frame(now) {
     r.scale.setScalar(hover === i && on ? 1.04 : 1);
     r.visible = r.material.opacity > .01;
   });
+  /* les boutons/chiffres HTML suivent la caméra à chaque image : ils restent toujours pile sur les trous */
+  if (!(tour > 0 || introT0 > 0)) { camera.updateMatrixWorld(); layoutButtons(); }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
