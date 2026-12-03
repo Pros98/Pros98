@@ -52,6 +52,12 @@ Classés par type, du plus abouti au plus récent — avec l'état d'avancement.
 |---|---|---|---|
 | **Zuno et les Graines de Lumière — Épisode 1** | Série animée éducative pour les 4–8 ans (ALIEN KIDS STUDIO) : langues du monde, jour et nuit, émotions. Bilingue FR/EN, interactive, sans collecte de données. | ✅ En ligne | ▶ [**Regarder en ligne**](https://pros98.github.io/Pros98/zuno/) · [code](zuno/) |
 
+### 📖 Livre
+
+| Projet | Description | État | Lecture |
+|---|---|---|---|
+| **L'éveil de conscience** | Mon premier livre : un récit philosophique et autobiographique sur la conscience, la chute, la reconstruction et l'amour de soi. Version française et anglaise, à feuilleter page par page. | 🔒 Lecture privée (mot de passe sur invitation) | 📖 [**Ouvrir**](https://pros98.github.io/Pros98/lecture-ytbys768/) |
+
 ### 🧩 Applications & outils
 
 | Projet | Description | État | Essai |
