@@ -71,9 +71,36 @@ const T = {
 /* Accueil en koulango : à remplir avec la phrase exacte fournie par le créateur (aucune traduction inventée). */
 const GREET_KOULANGO = '';
 const LINES = {
-  fr: { cpuCap: ['Ces graines sont à moi !', 'Merci pour le cadeau !', "Tu ne l'as pas vue venir, celle-là !"], youCap: ['Bien joué !', 'Aïe… tu apprends vite !', 'Je vais m\'en souvenir !'], tale: ['Écoute bien cette histoire…', 'Patience, mon ami.', "Une graine après l'autre, on remplit le grenier."], cpuWin: 'Reviens quand tu veux, je t\'attends !', youWin: (v) => `Bravo ! ${v} s'incline devant toi.` },
-  en: { cpuCap: ['These seeds are mine!', 'Thanks for the gift!', "You didn't see that one coming!"], youCap: ['Well played!', 'Ouch… you learn fast!', "I'll remember that!"], tale: ['Listen to this story…', 'Patience, my friend.', 'One seed at a time fills the granary.'], cpuWin: 'Come back any time, I\'ll be waiting!', youWin: (v) => `Well done! ${v} bows to you.` }
+  fr: { cpuCap: ['Ces graines sont à moi !', 'Merci pour le cadeau !', "Tu ne l'as pas vue venir, celle-là !"], youCap: ['Bien joué !', 'Aïe… tu apprends vite !', 'Je vais m\'en souvenir !'], tale: ['Écoute bien cette histoire…', 'Patience, mon ami.', "Une graine après l'autre, on remplit le grenier."], cpuWin: 'Reviens quand tu veux, je t\'attends !', youWin: (v) => `Bravo ! ${v} s'incline devant toi.`,
+    adj: {
+      greet: 'Akwaba à Amanvi ! Jouons — et je t\'apprendrai un peu des nôtres.',
+      praise: ['Bien joué, mon enfant !', "Ah ! L'œil d'un vrai joueur.", 'Un coup digne de la cour du chef.', 'Tu apprends vite. Continue.'],
+      teach: [
+        "Chez les Abron, on dit : une seule main ne ramasse pas la farine. Joue avec patience.",
+        "Les Akan nomment l'enfant selon son jour : Kouassi, né un dimanche ; Kouadio, un lundi.",
+        "L'awalé enseigne la vie : la graine que tu sèmes revient un jour dans ton grenier.",
+        "Le royaume abron est né du grand Gyaman. Ici, le jeu se joue avec honneur.",
+        "Chez les Akan, l'or et la parole se pèsent avec soin. Pèse donc ton coup.",
+        "Le tabouret d'or des Akan n'est pas un siège : c'est l'âme du peuple.",
+        "Un bon chef, comme un bon joueur, sait attendre le bon moment."
+      ]
+    } },
+  en: { cpuCap: ['These seeds are mine!', 'Thanks for the gift!', "You didn't see that one coming!"], youCap: ['Well played!', 'Ouch… you learn fast!', "I'll remember that!"], tale: ['Listen to this story…', 'Patience, my friend.', 'One seed at a time fills the granary.'], cpuWin: 'Come back any time, I\'ll be waiting!', youWin: (v) => `Well done! ${v} bows to you.`,
+    adj: {
+      greet: 'Akwaba to Amanvi! Let\'s play — and I\'ll teach you a little of ours.',
+      praise: ['Well played, my child!', 'Ah! The eye of a true player.', "A move worthy of the chief's court.", 'You learn fast. Keep going.'],
+      teach: [
+        "Among the Abron we say: one hand alone cannot gather the flour. Play with patience.",
+        "The Akan name a child by the day of birth: Kouassi, born on a Sunday; Kouadio, on a Monday.",
+        "Awalé teaches life: the seed you sow returns one day to your granary.",
+        "The Abron kingdom was born of the great Gyaman. Here the game is played with honour.",
+        "Among the Akan, gold and words are weighed with care. So weigh your move.",
+        "The Akan golden stool is no mere seat: it is the soul of the people.",
+        "A good chief, like a good player, waits for the right moment."
+      ]
+    } }
 };
+const ADJ_LVL = 18;  // niveau Nanan Adjoumani (parlant)
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 function say(text) { if (mode.kind !== 'level' || !text) return; const b = $('say'); b.innerHTML = `<b>${t().opp[mode.lvl]}</b>${text}`; b.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => (b.hidden = true), 2600); }
 const DEPTH = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10, 8, 9, 9, 9, 9, 10, 10, 9, 9, 9, 9, 10, 10, 10, 10];
@@ -932,6 +959,7 @@ function layoutButtons() {
 /* ---------------- Jeu ---------------- */
 let st = A.newGame(), busy = false, mode = { kind: 'level', lvl: 0 }, last = -1, gen = 0, playing = false;
 let progress = store.get('awk-progress', 0);  // nombre de niveaux réussis
+let teachTick = 0;  // compteur pour les enseignements de Nanan Adjoumani
 const isTwo = () => mode.kind === 'free' && mode.depth === '2p';
 const isOnline = () => mode.kind === 'online';
 let me = 0; // côté du joueur local (1 = invité en ligne)
@@ -989,7 +1017,15 @@ async function doMove(i) {
   }
   st = r.state;
   /* captures et fin de partie : on rapproche les graines de l'état final */
-  if (r.captured.length && mode.kind === 'level' && Math.random() < .7) say(pick(LINES[L][stBefore && stBefore.turn === 1 ? 'cpuCap' : 'youCap']));
+  if (mode.kind === 'level') {
+    const humanMoved = stBefore && stBefore.turn === 0;
+    if (r.captured.length) {
+      if (mode.lvl === ADJ_LVL) say(humanMoved ? pick(LINES[L].adj.praise) : (Math.random() < .7 ? pick(LINES[L].cpuCap) : ''));
+      else if (Math.random() < .7) say(pick(LINES[L][humanMoved ? 'youCap' : 'cpuCap']));
+    } else if (mode.lvl === ADJ_LVL && humanMoved && ++teachTick % 3 === 0) {
+      say(pick(LINES[L].adj.teach));
+    }
+  }
   if (r.captured.length) { sfx.cap(); r.captured.forEach((c) => { cnt[c].classList.remove('cap'); void cnt[c].offsetWidth; cnt[c].classList.add('cap'); }); }
   await sync(); if (my !== gen) return;
   busy = false;
@@ -1052,7 +1088,7 @@ function finished() {
   $('end').hidden = false; render(); setTimeout(() => $('endA').focus(), 50);
 }
 function start(m) {
-  gen++; mode = m; st = A.newGame(); busy = false; last = -1; playing = true; stBefore = null;
+  gen++; mode = m; st = A.newGame(); busy = false; last = -1; playing = true; stBefore = null; teachTick = 0;
   hintPit = -1; armed = -1; hintsLeft = m.kind === 'level' ? 3 : Infinity; updateHint();
   if (m.kind !== 'online') { me = 0; } remoteQ.length = 0; fit();
   setWelcome(m.kind === 'level' ? t().lv[m.lvl] : t().freePlace);
@@ -1060,7 +1096,7 @@ function start(m) {
   $('end').hidden = true; closeMenu(); resetSeeds(st); render();
   if (m.kind === 'level') { const x = t(), k = m.lvl, ib = $('intro');
     ib.innerHTML = `<div class="av av${k % 6}" aria-hidden="true">${k === 11 || k === 18 ? '<i>👑</i>' : ''}${x.opp[k].replace('Nanan ', '').replace('Tanti ', '').replace('Auntie ', '').charAt(0)}</div><small>${x.challenge} ${k + 1} · ${x.lv[k]}</small><b>${x.opp[k]}</b><em>${x.title[k]}</em><span>${x.story[k]}</span><p class="tr"><strong>${x.traitT}</strong> ${x.trait[k]}</p><p class="ft"><strong>${x.factT}</strong> ${x.fact[k]}</p><button type="button" class="cta" id="faceBtn">${x.face}</button>`;
-    ib.hidden = false; tour = performance.now(); $('faceBtn').onclick = () => { ib.hidden = true; tour = 0; fit(); introT0 = performance.now(); say(L === 'fr' ? 'Akwaba ! À toi de commencer.' : 'Akwaba! You go first.'); }; setTimeout(() => $('faceBtn').focus(), 60);
+    ib.hidden = false; tour = performance.now(); $('faceBtn').onclick = () => { ib.hidden = true; tour = 0; fit(); introT0 = performance.now(); say(k === ADJ_LVL ? LINES[L].adj.greet : (L === 'fr' ? 'Akwaba ! À toi de commencer.' : 'Akwaba! You go first.')); }; setTimeout(() => $('faceBtn').focus(), 60);
   } else $('intro').hidden = true;
   window.__awk = { get state() { return st; }, get busy() { return busy; }, mode };
 }
@@ -1178,8 +1214,8 @@ function buildLevels() {
   $('greetK').textContent = GREET_KOULANGO; $('greetK').hidden = !GREET_KOULANGO; $('greetT').textContent = x.greet;
   x.lv.forEach((name, k) => {
     const b = document.createElement('button'); b.type = 'button';
-    const open = k <= progress; b.disabled = !open; b.classList.toggle('done', k < progress);
-    b.innerHTML = `<b>${k < progress ? '⭐' : open ? k + 1 : '🔒'}</b><small>${name}</small><small class="op">${x.opp[k]}</small>`;
+    const open = k <= progress || k === ADJ_LVL; b.disabled = !open; b.classList.toggle('done', k < progress);
+    b.innerHTML = `<b>${k < progress ? '⭐' : k === ADJ_LVL ? '👑' : open ? k + 1 : '🔒'}</b><small>${name}</small><small class="op">${x.opp[k]}</small>`;
     b.title = x.opp[k] + ' — ' + x.title[k];
     b.setAttribute('aria-label', `${x.level} ${k + 1} · ${name} · ${x.challenge} ${x.opp[k]}${open ? '' : ' · ' + x.locked}`);
     b.addEventListener('click', () => start({ kind: 'level', lvl: k })); box.appendChild(b);

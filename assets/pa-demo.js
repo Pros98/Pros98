@@ -21,39 +21,37 @@
 
   var SPEC = {
     awale: {
-      fr: "🌍 Ce que l'Awalé deviendra : bien plus de niveaux et de villes à visiter. En jouant, tu apprends l'histoire et tu découvres les cultures qui forment la Côte d'Ivoire — pas seulement Bondoukou, mais du Nord à l'Ouest jusqu'à l'Est, un peu de tout le pays.",
-      en: "🌍 Where Awalé is heading: many more levels and towns to visit. As you play, you learn the history and discover the cultures that make up Côte d'Ivoire — not only Bondoukou, but from the North to the West and East, a bit of the whole country."
+      fr: "🌍 À venir : plus de villes à visiter, pour découvrir l'histoire et les cultures de toute la Côte d'Ivoire.",
+      en: "🌍 Coming soon: more towns to visit, discovering the history and cultures of all Côte d'Ivoire."
     },
     zuno: {
-      fr: "🚀 Ce que Zuno deviendra : une première saison de 12 épisodes, en cours d'écriture et de perfectionnement. Rien n'est facile, mais j'aime coder et j'apprends sur le tas, l'esprit ouvert à beaucoup d'univers — avec l'envie de mettre tout ça au service de l'éducation et de l'apprentissage.",
-      en: "🚀 Where Zuno is heading: a first season of 12 episodes, still being written and refined. Nothing is easy, but I love coding and I learn as I go, with an open mind to many universes — aiming to put it all at the service of education and learning."
+      fr: "🚀 À venir : saison 1 en 12 épisodes, pour apprendre en s'amusant.",
+      en: "🚀 Coming soon: season 1 in 12 episodes, learning through play."
     }
   };
 
   var TXT = {
     fr: {
       badge: "DÉMO · EN DÉVELOPPEMENT",
-      intro: "Bienvenue 👋 Ceci est une démonstration, encore en développement. Rien n'est figé : l'idée est de te montrer la direction, l'esprit et la façon dont tout doit normalement fonctionner et se dérouler. Je partage ici mon innovation et une partie de mes projets.",
-      licence: "🛡️ Projet P.A Nation sous licence et vérification. P.A Nation est une bibliothèque à idées — et c'est en marche. Merci de respecter l'originalité du travail : pas de copie conforme, pas d'emprunt d'idées.",
-      usage: "Tu peux l'essayer librement pour les parties qui fonctionnent déjà, et surtout me laisser ton avis et tes commentaires pour l'améliorer.",
-      rate: "Ton appréciation :",
+      intro: "Démo en développement : elle montre l'idée et le fonctionnement. Essaie, puis laisse ton avis pour l'améliorer.",
+      licence: "🛡️ Projet P.A Nation sous licence. Une bibliothèque à idées — merci de ne pas copier.",
+      rate: "Ton avis :",
       thanks: "Merci 🙏",
-      feedback: "Laisser un avis",
+      feedback: "Donner mon avis",
       start: "Commencer",
       reopen: "Démo · infos",
-      foot: "P.A Nation · Think beyond. Create differently. Build your legacy."
+      foot: "Prosper K. Adjoumani · P.A Nation"
     },
     en: {
       badge: "DEMO · IN DEVELOPMENT",
-      intro: "Welcome 👋 This is a demo, still in development. Nothing is final: the goal is to show you the direction, the spirit and how it should normally work and unfold. I'm sharing my innovation and part of my projects here.",
-      licence: "🛡️ A P.A Nation project, under licence and verification. P.A Nation is a library of ideas — and it's in motion. Please respect the originality of the work: no exact copies, no borrowing of ideas.",
-      usage: "Feel free to try the parts that already work, and above all leave me your feedback and comments so I can improve it.",
+      intro: "A demo in development: it shows the idea and how it works. Try it, then leave feedback to improve it.",
+      licence: "🛡️ A P.A Nation project under licence. A library of ideas — please don't copy.",
       rate: "Your rating:",
       thanks: "Thank you 🙏",
-      feedback: "Leave feedback",
+      feedback: "Give feedback",
       start: "Start",
       reopen: "Demo · info",
-      foot: "P.A Nation · Think beyond. Create differently. Build your legacy."
+      foot: "Prosper K. Adjoumani · P.A Nation"
     }
   };
   var t = TXT[FR ? "fr" : "en"];
@@ -100,7 +98,6 @@
       '<p>' + t.intro + '</p>' +
       (spec ? '<p class="pademo-spec">' + spec + '</p>' : '') +
       '<p class="pademo-lic">' + t.licence + '</p>' +
-      '<p>' + t.usage + '</p>' +
       '<div class="pademo-rate"><span class="lbl">' + t.rate + '</span>' +
       '<div class="pademo-stars">' +
       [1, 2, 3, 4, 5].map(function (n) { return '<button class="pademo-star" data-n="' + n + '" aria-label="' + n + '/5">★</button>'; }).join("") +
