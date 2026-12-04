@@ -69,6 +69,17 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .free{display:flex;flex-wrap:wrap;gap:8px}
 .free button,.cta{border-radius:14px;min-height:44px;padding:8px 14px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-weight:600}
 .free button:hover{background:rgba(255,255,255,.18)}
+.mainmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.mainmenu .mm{display:flex;align-items:center;gap:12px;text-align:left;min-height:66px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.mainmenu .mm:hover{background:rgba(244,198,90,.14);border-color:rgba(244,198,90,.45)}
+.mm .mm-ic{font-size:26px;line-height:1}
+.mm .mm-tx{display:flex;flex-direction:column;gap:2px}
+.mm .mm-tx b{font-size:15px;font-weight:700}
+.mm .mm-tx small{font-size:11.5px;color:var(--mut);line-height:1.15}
+.mm-full{grid-column:1/-1;min-height:48px;text-align:center;justify-content:center}
+.panel{margin:4px 0}
+.panel .back{background:transparent;border:0;color:var(--gold);font-weight:700;padding:6px 2px;margin-bottom:2px;cursor:pointer}
+.panel .back:hover{text-decoration:underline}
 .cta{background:linear-gradient(180deg,#ffe08f,var(--gold2));color:#2a1606;border:0;font-weight:800}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
@@ -129,30 +140,48 @@ details li{color:var(--mut);margin:4px 0;font-size:14px}
     <div class="greet"><b id="greetK" hidden></b><span id="greetT">Bonjour, viens jouer avec moi !</span></div>
     <h1 id="mt">Awalé <span>Koulango</span></h1>
     <p class="tag" data-t="tag">Le jeu des graines, au cœur du village. Un clin d'œil à ma langue, le koulango.</p>
-    <h2 data-t="path">Parcours du village</h2>
-    <div class="lv" id="levels"></div>
-    <p class="note" id="legend"></p>
-    <h2 data-t="freeT">Partie libre</h2>
-    <div class="free">
-      <button type="button" data-free="0" data-t="easy">Facile</button>
-      <button type="button" data-free="3" data-t="mid">Moyen</button>
-      <button type="button" data-free="6" data-t="hard">Difficile</button>
-      <button type="button" data-free="2p" data-t="two">2 joueurs</button>
-      <button type="button" class="cta" id="resume" data-t="resume" hidden>Reprendre</button>
+    <div class="mainmenu" id="mainmenu">
+      <button type="button" class="cta mm-full" id="resume" data-t="resume" hidden>Reprendre</button>
+      <button type="button" class="mm" data-panel="cpu"><span class="mm-ic">🎮</span><span class="mm-tx"><b data-t="mPlay">Partie ordinateur</b><small data-t="mPlaySub">Joue contre l'ordinateur</small></span></button>
+      <button type="button" class="mm" data-free="2p"><span class="mm-ic">👥</span><span class="mm-tx"><b data-t="mTwo">Partie à deux</b><small data-t="mTwoSub">Sur le même appareil</small></span></button>
+      <button type="button" class="mm" data-panel="story"><span class="mm-ic">🗺️</span><span class="mm-tx"><b data-t="mStory">Mode Histoire</b><small data-t="mStorySub">30 niveaux · Côte d'Ivoire</small></span></button>
+      <button type="button" class="mm" data-panel="online"><span class="mm-ic">🌐</span><span class="mm-tx"><b data-t="mOnline">En ligne</b><small data-t="mOnlineSub">Avec un ami</small></span></button>
+      <button type="button" class="mm" data-panel="settings"><span class="mm-ic">⚙️</span><span class="mm-tx"><b data-t="mSettings">Réglages</b><small data-t="rules_t">Règles du jeu</small></span></button>
     </div>
-    <h2 data-t="onlineT">En ligne avec un ami</h2>
-    <div class="online">
-      <button type="button" class="cta" id="onCreate" data-t="create">Créer une partie</button>
-      <div class="joinrow"><input id="onIn" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" aria-label="Code"><button type="button" id="onJoin" data-t="join">Rejoindre</button></div>
-      <div id="onCode" hidden><small data-t="yourCode">Ton code de partie</small><b id="onCodeV">— —</b><button type="button" id="onShare" data-t="share">Partager le lien</button></div>
-      <p id="onStatus" aria-live="polite"></p>
-      <p class="note" data-t="onlineNote">Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.</p>
+    <div class="panel" id="panel-cpu" hidden>
+      <button type="button" class="back" data-back data-t="mBack">← Retour</button>
+      <h2 data-t="cpuT">Choisis la difficulté</h2>
+      <div class="free">
+        <button type="button" data-free="0" data-t="easy">Facile</button>
+        <button type="button" data-free="3" data-t="mid">Moyen</button>
+        <button type="button" data-free="6" data-t="hard">Difficile</button>
+      </div>
     </div>
-    <h2 data-t="opts">Réglages</h2>
-    <div id="opts"></div>
-    <details><summary data-t="rules_t">Règles du jeu</summary><ul id="rules"></ul></details>
+    <div class="panel" id="panel-story" hidden>
+      <button type="button" class="back" data-back data-t="mBack">← Retour</button>
+      <h2 data-t="path">Parcours du village</h2>
+      <div class="lv" id="levels"></div>
+      <p class="note" id="legend"></p>
+    </div>
+    <div class="panel" id="panel-online" hidden>
+      <button type="button" class="back" data-back data-t="mBack">← Retour</button>
+      <h2 data-t="onlineT">En ligne avec un ami</h2>
+      <div class="online">
+        <button type="button" class="cta" id="onCreate" data-t="create">Créer une partie</button>
+        <div class="joinrow"><input id="onIn" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" aria-label="Code"><button type="button" id="onJoin" data-t="join">Rejoindre</button></div>
+        <div id="onCode" hidden><small data-t="yourCode">Ton code de partie</small><b id="onCodeV">— —</b><button type="button" id="onShare" data-t="share">Partager le lien</button></div>
+        <p id="onStatus" aria-live="polite"></p>
+        <p class="note" data-t="onlineNote">Connexion directe entre vos deux appareils. Aucune donnée personnelle, aucun compte.</p>
+      </div>
+    </div>
+    <div class="panel" id="panel-settings" hidden>
+      <button type="button" class="back" data-back data-t="mBack">← Retour</button>
+      <h2 data-t="opts">Réglages</h2>
+      <div id="opts"></div>
+      <details><summary data-t="rules_t">Règles du jeu</summary><ul id="rules"></ul></details>
+    </div>
     <div class="foot">
-      <span>© 2026 P.A Nation · Prosper K. Adjoumani · Code sous licence MIT</span><span class="pa-motto" translate="no" style="display:block;width:100%;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:700;opacity:.85;margin-top:4px">THINK BEYOND. CREATE DIFFERENTLY. BUILD YOUR LEGACY.</span>
+      <span>© 2026 P.A Nation · Prosper K. Adjoumani · Tous droits réservés</span><span class="pa-motto" translate="no" style="display:block;width:100%;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:700;opacity:.85;margin-top:4px">THINK BEYOND. CREATE DIFFERENTLY. BUILD YOUR LEGACY.</span>
       <a href="../univers/" data-t="more">Mes autres créations</a>
       <a href="classique/" data-t="classic">Version classique</a>
       <a href="confidentialite.html" data-t="priv">Confidentialité</a>
@@ -166,6 +195,18 @@ details li{color:var(--mut);margin:4px 0;font-size:14px}
 <div id="say" class="glass" hidden aria-live="polite"></div>
 <div id="end" class="glass" hidden><p id="endMsg"></p><button class="cta" id="endA" type="button"></button><button class="free-b cta" id="endB" type="button" style="background:rgba(255,255,255,.12);color:inherit;border:1px solid var(--line)"></button></div>
 <div id="load">KOULANGO AWALÉ</div>
+<script>
+(function(){
+  var menu=document.getElementById('menu'),mm=document.getElementById('mainmenu');
+  var panels=['cpu','story','online','settings'].map(function(k){return document.getElementById('panel-'+k);});
+  function showMain(){if(mm)mm.hidden=false;panels.forEach(function(p){if(p)p.hidden=true;});}
+  function showPanel(k){if(mm)mm.hidden=true;panels.forEach(function(p){if(p)p.hidden=(p.id!=='panel-'+k);});}
+  document.querySelectorAll('[data-panel]').forEach(function(b){b.addEventListener('click',function(){showPanel(b.dataset.panel);});});
+  document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',showMain);});
+  if(menu){new MutationObserver(function(){if(!menu.hidden)showMain();}).observe(menu,{attributes:true,attributeFilter:['hidden']});}
+  showMain();
+})();
+</script>
 <script src="engine.js"></script>
 <script type="module" src="app.js"></script>
 <noscript>Active JavaScript pour jouer. · Enable JavaScript to play.</noscript>

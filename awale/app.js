@@ -13,7 +13,7 @@ const store = {
 const T = {
   fr: {
     menu: 'Menu', tag: "Le jeu des graines, au cœur du village. Un clin d'œil à ma langue, le koulango.",
-    path: 'Parcours du village', freeT: 'Partie libre', easy: 'Facile', mid: 'Moyen', hard: 'Difficile', two: '2 joueurs',
+    path: 'Parcours du village', freeT: 'Partie libre', easy: 'Facile', mid: 'Moyen', hard: 'Difficile', two: '2 joueurs', mPlay: 'Partie ordinateur', mPlaySub: "Joue contre l'ordinateur", mTwo: 'Partie à deux', mTwoSub: 'Sur le même appareil', mStory: 'Mode Histoire', mStorySub: "30 niveaux · tour de la Côte d'Ivoire", mOnline: 'En ligne', mOnlineSub: 'Avec un ami', mSettings: 'Réglages', mBack: '← Retour', cpuT: 'Choisis la difficulté',
     resume: 'Reprendre', rules_t: 'Règles du jeu', more: 'Mes autres créations', classic: 'Version classique',
     priv: 'Confidentialité', free: 'Gratuit · sans pub · sans compte',
     you: 'Toi', cpu: 'Ordinateur', p1: 'Joueur 1', p2: 'Joueur 2', yourTurn: 'À toi de jouer', thinking: 'Réflexion…',
@@ -41,7 +41,7 @@ const T = {
   },
   en: {
     menu: 'Menu', tag: 'The seed game, in the heart of the village. A nod to my language, Koulango.',
-    path: 'Village journey', freeT: 'Free play', easy: 'Easy', mid: 'Medium', hard: 'Hard', two: '2 players',
+    path: 'Village journey', freeT: 'Free play', easy: 'Easy', mid: 'Medium', hard: 'Hard', two: '2 players', mPlay: 'Play vs computer', mPlaySub: 'Play against the computer', mTwo: 'Two players', mTwoSub: 'On the same device', mStory: 'Story mode', mStorySub: "30 levels · tour of Côte d'Ivoire", mOnline: 'Online', mOnlineSub: 'With a friend', mSettings: 'Settings', mBack: '← Back', cpuT: 'Choose difficulty',
     resume: 'Resume', rules_t: 'How to play', more: 'More of my creations', classic: 'Classic version',
     priv: 'Privacy', free: 'Free · no ads · no account',
     you: 'You', cpu: 'Computer', p1: 'Player 1', p2: 'Player 2', yourTurn: 'Your turn', thinking: 'Thinking…',
