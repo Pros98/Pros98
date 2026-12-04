@@ -12,7 +12,7 @@ const store = {
 /* ---------------- Textes FR / EN ---------------- */
 const T = {
   fr: {
-    menu: 'Menu', tag: "Le jeu des graines, au cœur du village. Un clin d'œil à ma langue, le koulango.",
+    menu: 'Menu', tag: "Un voyage à travers la Côte d'Ivoire, graine après graine. 30 villages, 30 adversaires, une légende à écrire.", adv: 'Commencer mon aventure', quick: 'Partie rapide', twoS: 'À deux', rulesShort: 'Règles',
     path: 'Parcours du village', freeT: 'Partie libre', easy: 'Facile', mid: 'Moyen', hard: 'Difficile', two: '2 joueurs', mPlay: 'Partie ordinateur', mPlaySub: "Joue contre l'ordinateur", mTwo: 'Partie à deux', mTwoSub: 'Sur le même appareil', mStory: 'Mode Histoire', mStorySub: "30 niveaux · tour de la Côte d'Ivoire", mOnline: 'En ligne', mOnlineSub: 'Avec un ami', mSettings: 'Réglages', mBack: '← Retour', cpuT: 'Choisis la difficulté',
     resume: 'Reprendre', rules_t: 'Règles du jeu', more: 'Mes autres créations', classic: 'Version classique',
     priv: 'Confidentialité', free: 'Gratuit · sans pub · sans compte',
@@ -40,7 +40,7 @@ const T = {
       'Le premier à 25 graines gagne. Si plus personne ne peut nourrir l’autre, chacun garde les graines de son camp.']
   },
   en: {
-    menu: 'Menu', tag: 'The seed game, in the heart of the village. A nod to my language, Koulango.',
+    menu: 'Menu', tag: 'A journey across Côte d\'Ivoire, seed by seed. 30 villages, 30 opponents, a legend to write.', adv: 'Start my adventure', quick: 'Quick game', twoS: 'Two players', rulesShort: 'Rules',
     path: 'Village journey', freeT: 'Free play', easy: 'Easy', mid: 'Medium', hard: 'Hard', two: '2 players', mPlay: 'Play vs computer', mPlaySub: 'Play against the computer', mTwo: 'Two players', mTwoSub: 'On the same device', mStory: 'Story mode', mStorySub: "30 levels · tour of Côte d'Ivoire", mOnline: 'Online', mOnlineSub: 'With a friend', mSettings: 'Settings', mBack: '← Back', cpuT: 'Choose difficulty',
     resume: 'Resume', rules_t: 'How to play', more: 'More of my creations', classic: 'Classic version',
     priv: 'Privacy', free: 'Free · no ads · no account',
