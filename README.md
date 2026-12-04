@@ -40,7 +40,7 @@ Classés par type, du plus abouti au plus récent — avec l'état d'avancement.
 
 | Projet | Description | État | Essai |
 |---|---|---|---|
-| **Awalé Koulango 3D** | L'awalé en 3D dans un village animé du Gontougo (Bondoukou, Amanvi, Tanda, Goumère…) : parcours de 12 villages avec un adversaire nommé dans chacun (Haiku, Akissi, Kouadio… Opus), aperçu du coup, conseil, jour/nuit, **jeu en ligne par code à 6 chiffres**, contre l'ordinateur (facile, moyen, difficile) ou à deux. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/awale/) |
+| **Awalé Koulango 3D** | L'awalé en 3D dans des villages animés : **parcours de 30 niveaux**, un vrai tour de la Côte d'Ivoire (du Nord à l'Ouest jusqu'à l'Est) — chaque niveau raconte l'origine d'un prénom et d'une ville. Menu rangé : **Partie ordinateur** (facile, moyen, difficile), **Partie à deux**, **Mode Histoire**, ou **en ligne par code à 6 chiffres**. Aperçu du coup, conseil, jour/nuit. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/awale/) |
 | **P.A Parking 3D** | Gare le SUV noir et or : **30 niveaux en 3D** vérifiés par solveur, aide de trajectoire, radar de recul, vue suivie, FR/EN. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/parking/) |
 | **Alien Pilot 3D** | 20 missions spatiales en 3D : étoiles d'or, astéroïdes, comètes, bouclier et ralenti. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/alien-pilot/) |
 | **Zuno Compte** | Appli éducative 4 – 8 ans : compter, additionner, comparer avec la voix de Zuno, **chiffres, alphabet, mots et phrases, 26 niveaux**. Sans pub ni collecte. | ✅ En ligne | ▶ [**Jouer**](https://pros98.github.io/Pros98/zuno-compte/) |
@@ -62,7 +62,7 @@ Classés par type, du plus abouti au plus récent — avec l'état d'avancement.
 
 | Projet | Description | État | Essai |
 |---|---|---|---|
-| **P.A Sentinelle v2** 🛡️ | 5 moteurs (message, lien, téléphone, entreprise, en-têtes de courriel), contre-vérification multi-moteurs et plans d'action. Détecteur d'arnaques et de liens piégés, 100 % hors ligne : sosies de marques (cyrillique, punycode, fautes volontaires), liens trompeurs, ingénierie sociale FR/EN. Moteur Python + JavaScript à parité testée, 11 tests automatisés. | ✅ En ligne | ▶ [**Essayer**](https://pros98.github.io/Pros98/sentinelle/) · [`code`](tools/pa-sentinelle/) |
+| **P.A Sentinelle v2** 🛡️ | 5 moteurs (message, lien, téléphone, entreprise, en-têtes de courriel), contre-vérification multi-moteurs et plans d'action. Détecteur d'arnaques et de liens piégés, 100 % hors ligne : sosies de marques (cyrillique, punycode, fautes volontaires), liens trompeurs, ingénierie sociale FR/EN. Moteur Python + JavaScript à parité testée, 11 tests automatisés. En évolution vers une version **Enterprise** (vérification d'entreprises, 4 formules). | ✅ En ligne | ▶ [**Essayer**](https://pros98.github.io/Pros98/sentinelle/) · [`code`](tools/pa-sentinelle/) |
 | **Le Gardien** 🔐 | Alarme de voiture nouvelle génération : alerte silencieuse au propriétaire, appel police avec position en direct, boîte noire inviolable « Trace ». Page cinématographique (histoire en 6 images), démo interactive dans un intérieur de voiture, guide téléphone, FR/EN. | 🆕 En ligne | ▶ [**Voir**](https://pros98.github.io/Pros98/alarme/) |
 | **Fiche véhicule** | Achat, estimation, frais, export et bénéfice d'un véhicule : marge, rendement, prix minimum, prix pour la marge visée, alertes (historique, prêt, rappels). Imprimable et exportable. | ✅ En ligne | ▶ [**Ouvrir**](https://pros98.github.io/Pros98/auto/) |
 | **Chauffeur privé — exemple de prix** | Prix d'une course calculé à partir des vrais coûts (carburant, usure, coûts fixes, temps) avec message client prêt à envoyer. Entreprise et chiffres fictifs. | ✅ En ligne | ▶ [**Ouvrir**](https://pros98.github.io/Pros98/chauffeur/) |
@@ -106,4 +106,4 @@ Chaque dépôt applique : aucune donnée personnelle collectée, dépendances mi
 
 ---
 
-<sub>© 2026 P.A Nation. Contenus créatifs (dont Zuno, ses personnages et Alien Command) : tous droits réservés — voir [LICENSE](LICENSE). Outil Python : licence MIT.</sub>
+<sub>© 2026 P.A Nation. Mes projets (dont Zuno, Alien Command et P.A Sentinelle) : tous droits réservés — voir [LICENSE](LICENSE). Exception : l'outil P.A Password Audit reste sous licence MIT ; composants tiers dans [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).</sub>
