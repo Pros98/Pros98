@@ -21,6 +21,8 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .shield{width:56px;height:56px;flex:none;filter:drop-shadow(0 6px 18px rgba(212,175,55,.25))}
 h1{margin:0;font-size:24px;letter-spacing:.22em;color:var(--gold)}
 .tag{color:var(--mut);font-size:13px;letter-spacing:.04em}
+.brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ent{font-size:10.5px;letter-spacing:.18em;font-weight:800;color:#0d0d12;background:linear-gradient(180deg,#fbe7a1,#c8992f);padding:3px 9px;border-radius:999px;text-transform:uppercase}
 .top-r{margin-left:auto;display:flex;gap:6px;align-items:center}
 button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#16161d;color:var(--txt);padding:9px 14px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:42px}
 button:hover,.btn:hover{border-color:var(--gold)}
@@ -100,7 +102,7 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;line-height:1.7;border-to
     <path d="M32 4 56 14v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#0d0d12" stroke="url(#g)" stroke-width="2.6"/>
     <circle cx="32" cy="30" r="10" fill="none" stroke="url(#g)" stroke-width="2.4"/><circle cx="32" cy="30" r="3.6" fill="url(#g)"/>
     <path d="M18 30c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z" fill="none" stroke="url(#g)" stroke-width="1.6"/></svg>
-  <div><h1>P.A SENTINELLE</h1><div class="tag" data-t="tag">P.A Nation · ça fonctionne vraiment, essayez</div></div>
+  <div><div class="brandline"><h1>P.A SENTINELLE</h1><span class="ent">Enterprise</span></div><div class="tag" data-t="tag">P.A Nation · ça fonctionne vraiment, essayez</div></div>
   <div class="top-r"><a class="btn" href="#guide" data-t="guideBtn">Guide</a><button id="bFr" class="on" type="button">FR</button><button id="bEn" type="button">EN</button></div>
 </header>
 
@@ -119,7 +121,7 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;line-height:1.7;border-to
 </style>
 <div class="usearch">
   <input id="uq" type="text" autocomplete="off" spellcheck="false" aria-label="Recherche universelle" placeholder="Collez un lien, un numéro, un courriel ou un message…">
-  <button class="gold" id="uGo" type="button" data-t="uGo">🔎 Vérifier</button>
+  <button class="gold" id="uGo" type="button" data-t="uGo">Lancer la vérification</button>
 </div>
 <div class="usearch-hint" id="uHint" data-t="uHint">Barre unique : Sentinelle devine si c'est un lien, un numéro, un courriel ou un message, et lance la bonne analyse.</div>
 <div class="trynow"><b data-t="tryT">✅ Ça fonctionne : essayez tout de suite.</b><span data-t="tryP">Un clic sur un exemple, le verdict s'affiche en moins d'une seconde.</span><button type="button" class="gold" data-demo="msg" data-t="d1">Message piégé</button><button type="button" data-demo="tel" data-t="d2">Numéro surtaxé</button><button type="button" data-demo="biz" data-t="d3">Faux fournisseur</button><button type="button" data-demo="hdr" data-t="d4">Faux courriel de banque</button></div>
@@ -748,7 +750,7 @@ var SentinelleX = (function () {
 "use strict";
 (function(){
 const $=s=>document.querySelector(s), X=SentinelleX;
-const T={fr:{tag:"P.A Nation · ça fonctionne vraiment, essayez",guideBtn:"Guide",heroT:"Votre garde du corps <em>contre les arnaques</em>.",heroP:"Collez un message, un lien, un numéro ou le courriel d'un fournisseur : Sentinelle donne un verdict clair, explique chaque raison et vous dit quoi faire. Pour les particuliers comme pour les entreprises.",st1:"moteurs d'analyse",st2:"vérificateurs externes",st3:"donnée envoyée",uPh:"Collez un lien, un numéro, un courriel ou un message…",uGo:"🔎 Vérifier",uHint:"Une seule barre : Sentinelle devine si c'est un lien, un numéro, un courriel ou un message, et lance la bonne analyse.",
+const T={fr:{tag:"P.A Nation · ça fonctionne vraiment, essayez",guideBtn:"Guide",heroT:"Votre garde du corps <em>contre les arnaques</em>.",heroP:"Collez un message, un lien, un numéro ou le courriel d'un fournisseur : Sentinelle donne un verdict clair, explique chaque raison et vous dit quoi faire. Pour les particuliers comme pour les entreprises.",st1:"moteurs d'analyse",st2:"vérificateurs externes",st3:"donnée envoyée",uPh:"Collez un lien, un numéro, un courriel ou un message…",uGo:"Lancer la vérification",uHint:"Une seule barre : Sentinelle devine si c'est un lien, un numéro, un courriel ou un message, et lance la bonne analyse.",
  privacy:"🔒 Analyse 100 % locale : votre texte reste dans ce navigateur. Les boutons « contre-vérifier » n'ouvrent un service externe que si vous cliquez dessus.",
  t1:"💬 Message ou lien",t2:"📞 Numéro de téléphone",t3:"🏢 Entreprise ou fournisseur",t4:"🆘 J'ai un problème",t5:"📧 En-têtes de courriel",hdrT:"En-têtes complets du courriel",hdrHow:"Gmail : ⋮ › Afficher l'original. Outlook : … › Afficher › Afficher la source. Apple Mail : Présentation › Message › Toutes les en-têtes.",hdrEx:"Exemple : faux Desjardins",hdrNeed:"Collez des en-têtes contenant au moins une ligne « From: ».",hdrAdv:["Ne répondez pas et ne cliquez sur rien dans ce courriel.","Contactez l'organisation par son site officiel tapé vous-même.","En entreprise : transférez le courriel en pièce jointe à votre responsable informatique."],fromL:"Expéditeur",rtL:"Réponse vers",tryT:"✅ Ça fonctionne : essayez tout de suite.",tryP:"Un clic sur un exemple, le verdict s'affiche en moins d'une seconde.",d1:"Message piégé",d2:"Numéro surtaxé",d3:"Faux fournisseur",d4:"Faux courriel de banque",
  in:"Message ou lien à vérifier",go:"Analyser",clr:"Effacer",try:"Exemples fictifs :",e0:"Colis",e2:"Banque",e3:"Lien sosie",e4:"Normal",e5:"Faux fournisseur",
@@ -769,7 +771,7 @@ const T={fr:{tag:"P.A Nation · ça fonctionne vraiment, essayez",guideBtn:"Guid
  crN:"P.A — fondateur de P.A Nation",crP:"Entrepreneur entre le Québec et la Côte d'Ivoire. J'ai conçu Sentinelle pour protéger les familles, les commerçants et les petites entreprises contre les arnaques qui visent notre communauté, avec des explications que tout le monde comprend.",crU:"Découvrir P.A Universe",crF:"Donner mon avis",
  helped:"Cette analyse vous a aidé ?",yes:"👍 Oui",no:"👎 Pas vraiment",thanks:"Merci ! Votre avis reste sur cet appareil. Pour aider à améliorer Sentinelle :",thanksL:"laisser un commentaire",
  foot:"5 moteurs locaux (message, lien, téléphone, entreprise, en-têtes de courriel) · règles partagées Python + JavaScript, mêmes tests · code propriétaire, Tous droits réservés",disc:"Outil d'aide à la décision, sans garantie : il ne remplace ni votre banque, ni la police, ni le Centre antifraude du Canada (1-888-495-8501)."},
- en:{tag:"P.A Nation · it really works, try it",guideBtn:"Guide",heroT:"Your bodyguard <em>against scams</em>.",heroP:"Paste a message, a link, a phone number or a supplier's email: Sentinelle gives a clear verdict, explains every reason and tells you what to do. For individuals and businesses alike.",st1:"analysis engines",st2:"external checkers",st3:"data sent",uPh:"Paste a link, a number, an email or a message…",uGo:"🔎 Check",uHint:"One single bar: Sentinelle detects whether it's a link, a number, an email or a message, and runs the right analysis.",
+ en:{tag:"P.A Nation · it really works, try it",guideBtn:"Guide",heroT:"Your bodyguard <em>against scams</em>.",heroP:"Paste a message, a link, a phone number or a supplier's email: Sentinelle gives a clear verdict, explains every reason and tells you what to do. For individuals and businesses alike.",st1:"analysis engines",st2:"external checkers",st3:"data sent",uPh:"Paste a link, a number, an email or a message…",uGo:"Run the check",uHint:"One single bar: Sentinelle detects whether it's a link, a number, an email or a message, and runs the right analysis.",
  privacy:"🔒 100% local analysis: your text stays in this browser. The « cross-check » buttons open an external service only if you click them.",
  t1:"💬 Message or link",t2:"📞 Phone number",t3:"🏢 Business or supplier",t4:"🆘 I have a problem",t5:"📧 Email headers",hdrT:"Full email headers",hdrHow:"Gmail: ⋮ › Show original. Outlook: … › View › View message source. Apple Mail: View › Message › All Headers.",hdrEx:"Example: fake Desjardins",hdrNeed:"Paste headers containing at least a « From: » line.",hdrAdv:["Don't reply and don't click anything in this email.","Contact the organisation through its official site, typed yourself.","At work: forward the email as an attachment to your IT contact."],fromL:"Sender",rtL:"Replies to",tryT:"✅ It works: try it right now.",tryP:"One click on an example, the verdict appears in under a second.",d1:"Trap message",d2:"Premium number",d3:"Fake supplier",d4:"Fake bank email",
  in:"Message or link to check",go:"Analyse",clr:"Clear",try:"Fictional examples:",e0:"Parcel",e2:"Bank",e3:"Look-alike link",e4:"Normal",e5:"Fake supplier",
