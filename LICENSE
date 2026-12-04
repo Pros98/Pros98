@@ -14,4 +14,9 @@ Except where a sub-folder states otherwise, all content of this repository, incl
 P.A Nation. Personal viewing is permitted; any reproduction, modification, redistribution
 or commercial use is prohibited without prior written permission.
 
-Exception : tools/pa-password-audit/ est publié sous licence MIT (voir son fichier LICENSE).
+Exceptions :
+- tools/pa-password-audit/ est publié sous licence MIT (voir son fichier LICENSE).
+- assets/vendor/three/ est une bibliothèque tierce (three.js) sous licence MIT
+  (voir THIRD_PARTY_NOTICES).
+Tout le reste — y compris tools/pa-sentinelle/ (P.A Sentinelle) — est « Tous droits
+réservés » et soumis aux conditions ci-dessus.

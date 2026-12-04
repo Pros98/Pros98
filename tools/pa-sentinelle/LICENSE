@@ -1,21 +1,20 @@
-MIT License
+Copyright (c) 2026 P.A Nation. Tous droits réservés. All rights reserved.
 
-Copyright (c) 2026 P.A Nation
+P.A Sentinelle — moteur de détection d'arnaques, de vérification de liens et
+d'entreprises — est la propriété exclusive de P.A Nation
+(fondateur : Prosper K. Adjoumani / Adjoumani Koffi Kouman Prosper).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Le visionnage et l'essai en ligne sont autorisés à titre personnel. Toute
+reproduction, modification, redistribution, revente ou utilisation commerciale,
+totale ou partielle — du code, des règles de détection (rules.json), des
+interfaces et des contenus — est interdite sans autorisation écrite préalable
+de P.A Nation.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+P.A Sentinelle — a scam-detection, link-verification and business-verification
+engine — is the exclusive property of P.A Nation (founder: Prosper K. Adjoumani).
+Personal viewing and online trial are permitted; any reproduction, modification,
+redistribution, resale or commercial use, in whole or in part, is prohibited
+without prior written permission from P.A Nation.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Les dépendances tierces éventuelles conservent leur propre licence
+(voir le fichier THIRD_PARTY_NOTICES à la racine du dépôt).

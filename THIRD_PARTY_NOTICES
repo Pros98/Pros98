@@ -1,0 +1,21 @@
+P.A NATION — THIRD-PARTY NOTICES / MENTIONS DES TIERS
+=====================================================
+
+Ce dépôt inclut des composants tiers qui conservent leur propre licence. Ces
+composants ne sont PAS couverts par la licence « Tous droits réservés » de
+P.A Nation ; leurs licences respectives s'appliquent.
+
+This repository includes third-party components under their own licenses. These
+components are NOT covered by P.A Nation's "all rights reserved" license.
+
+-----------------------------------------------------
+1. three.js
+   - Emplacement / Location : assets/vendor/three/
+   - Licence / License      : MIT — The MIT License
+   - Copyright              : © 2010-2026 three.js authors
+   - Texte complet / Full text : assets/vendor/three/LICENSE
+   - Rôle / Role            : rendu 3D (jeux P.A Nation : alien-pilot, etc.)
+-----------------------------------------------------
+
+Pour toute autre ressource tierce ajoutée ultérieurement (polices, images,
+sons, bibliothèques), l'inscrire ici avec sa licence et sa source.
