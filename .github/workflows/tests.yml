@@ -21,7 +21,7 @@ jobs:
       - name: Tests P.A Password Audit
         working-directory: tools/pa-password-audit
         run: python -m unittest -v
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Tests P.A Sentinelle (Python + parité JavaScript)
