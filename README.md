@@ -12,6 +12,8 @@
 
 🪐 **[P.A Universe — tout mon travail](https://pros98.github.io/Pros98/univers/)** · 🔗 **[Tous mes liens · All my links](https://pros98.github.io/Pros98/hub/)** — FR · EN · ES · 中文 · 日本語
 
+📖 **[Hépysceptique — le mot que j'ai créé (18 juillet 2026)](https://pros98.github.io/Pros98/hepysceptique/)**
+
 </div>
 
 ---
