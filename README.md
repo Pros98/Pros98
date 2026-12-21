@@ -56,10 +56,17 @@ Classés par type, du plus abouti au plus récent — avec l'état d'avancement.
 
 ### 📖 Livres
 
-| Projet | Description | État | Lecture |
-|---|---|---|---|
-| **L'éveil de conscience** | Mon premier livre : un récit philosophique et autobiographique sur la conscience, la chute, la reconstruction et l'amour de soi. Version française et anglaise, à feuilleter page par page. | 🔒 Lecture privée (mot de passe sur invitation) | 📖 [**Ouvrir**](https://pros98.github.io/Pros98/lecture-ytbys768/) |
-| **Hépysceptique** | Mon deuxième livre : *Du noir de mon être à la lumière du discernement*. Un essai philosophique et autobiographique autour d'un mot que j'ai créé le 18 juillet 2026 : examiner, vérifier, puis choisir le bien. Éditions française et anglaise prêtes à l'impression. | 🛠️ En préparation (publication Amazon à venir) | 📖 [**Le mot**](https://pros98.github.io/Pros98/hepysceptique/) |
+Tous mes livres, dans l'ordre. Les livres sont vendus : ici, seulement leur fiche. Les textes complets ne sont pas en accès libre. 👉 **[Ma page d'auteur](https://pros98.github.io/Pros98/auteur/)**
+
+| # | Livre | De quoi ça parle | État | Lien |
+|---|---|---|---|---|
+| I | **L'éveil de conscience** | Récit philosophique et autobiographique : la conscience, l'amour de soi, l'éducation, la foi, la recherche de soi. FR et EN. | ✅ En vente sur Amazon (FR) · version anglaise en relecture | 🛒 [**Amazon**](https://www.amazon.ca/dp/B0HWZRCM2H) · 🔒 [Lecture privée](https://pros98.github.io/Pros98/lecture-ytbys768/) |
+| II | **Hépysceptique** | *Du noir de mon être à la lumière du discernement* : un essai autour d'un mot que j'ai créé le 18 juillet 2026. Examiner, vérifier, puis choisir le bien. | 🟡 Envoyé à Amazon, mise en vente en cours (FR) · anglais en réserve | 📖 [**Le mot**](https://pros98.github.io/Pros98/hepysceptique/) |
+| — | **Les Recettes de la vie, tome I** : *Recettes du bien-être* | Prendre soin de son corps au quotidien. | 🟡 Envoyé à Amazon, mise en vente en cours | — |
+| — | **Les Recettes de la vie, tome II** : *Recettes de la santé mentale* | Protéger son esprit. | 📝 Écrit · publication prévue fin décembre 2026 | — |
+| — | **Les Recettes de la vie, tome III** : *Recettes des cuisines du monde* | Voyage gastronomique, avec les plats de mon enfance (héritage koulango). | 📝 Écrit · recettes à tester · publication prévue | — |
+| III | **Le Grand Basculement** | Le nouvel ordre mondial, les blessures de l'histoire, l'Afrique et l'intelligence artificielle. | 🛠️ En préparation | — |
+| IV | **Discernement, la vraie histoire** | Les origines de l'humanité, l'Égypte antique, les religions et les migrations. | 💡 Idées en cours de collecte | — |
 
 ### 🧩 Applications & outils
 
